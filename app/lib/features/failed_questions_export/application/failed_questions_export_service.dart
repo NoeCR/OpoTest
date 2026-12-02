@@ -81,6 +81,10 @@ class FailedQuestionsExportService {
     };
   }
 
+  Future<int> clearCurrentFails({required String userId, DateTime? at}) {
+    return _collector.clearCurrentFails(userId: userId, at: at);
+  }
+
   Future<FailedQuestionsCollectResult> preview({
     required String userId,
     required FailedQuestionsRange range,
