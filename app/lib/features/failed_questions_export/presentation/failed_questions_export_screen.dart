@@ -6,6 +6,7 @@ import '../../../theme/app_theme.dart';
 import '../../../utils/user_facing_error.dart';
 import '../../../widgets/app_decorations.dart';
 import '../application/failed_questions_export_service.dart';
+import 'clear_failed_questions_dialog.dart';
 import '../domain/failed_question_item.dart';
 import '../domain/failed_questions_range.dart';
 import 'open_html_report.dart';
@@ -286,6 +287,29 @@ class _FailedQuestionsExportScreenState extends State<FailedQuestionsExportScree
                     icon: const Icon(Icons.language_outlined),
                     label: Text(_exporting ? 'Preparando…' : 'ABRIR INFORME'),
                   ),
+                ),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: _loading
+                      ? null
+                      : () async {
+                          final cleared = await clearFailedQuestions(context);
+                          if (cleared && mounted) await _refreshPreview();
+                        },
+                  icon: const Icon(Icons.restart_alt),
+                  label: const Text('Limpiar fallos'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.red.shade700,
+                    side: BorderSide(color: Colors.red.shade200),
+                    minimumSize: const Size.fromHeight(48),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Limpiar fallos deja la lista y el repaso a cero. El historial se conserva.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.black.withValues(alpha: 0.5), fontSize: 12, height: 1.3),
                 ),
                 const SizedBox(height: 10),
                 Text(

@@ -79,6 +79,30 @@ void main() {
       expect(row['box'], 4);
       expect(row['user_id'], 'u');
     });
+
+    test('una limpieza más reciente deja el repaso del otro lado fuera', () {
+      final merged = merger.merge(
+        local: {
+          'fails_cleared_at': '2026-08-21T09:00:00.000',
+          'question_review_states': [
+            {'user_id': 'a', 'test_id': 't', 'question_index': 2, 'box': 1, 'next_due': '2026-08-22'},
+          ],
+        },
+        remote: {
+          'question_review_states': [
+            {'user_id': 'b', 'test_id': 't', 'question_index': 0, 'box': 4, 'next_due': '2026-09-01'},
+          ],
+        },
+        userId: 'u',
+        displayName: 'Ana',
+        createdAt: created,
+      );
+
+      final reviews = (merged['question_review_states'] as List).cast<Map>();
+      expect(reviews, hasLength(1));
+      expect(reviews.first['question_index'], 2);
+      expect(merged['fails_cleared_at'], '2026-08-21T09:00:00.000');
+    });
   });
 
   group('ProfileSyncCipher', () {

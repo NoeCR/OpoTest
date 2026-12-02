@@ -256,6 +256,7 @@ class AppDatabase {
     await db.delete('marked_questions', where: 'user_id = ?', whereArgs: [userId]);
     await db.delete('recovered_questions', where: 'user_id = ?', whereArgs: [userId]);
     await db.delete('question_review_state', where: 'user_id = ?', whereArgs: [userId]);
+    await clearFailsClearedAt(userId);
     await db.delete('in_progress_sessions', where: 'user_id = ?', whereArgs: [userId]);
     await db.delete('user_profile_sync', where: 'user_id = ?', whereArgs: [userId]);
     await db.delete('users', where: 'id = ?', whereArgs: [userId]);
@@ -1113,6 +1114,15 @@ class AppDatabase {
         : await attemptsForUser(userId);
     final activeId = await activeUserId();
 
+    final clears = <String, dynamic>{};
+    if (userId == null) {
+      final byUser = await failsClearedAtByUser();
+      if (byUser.isNotEmpty) clears['fails_cleared_at_by_user'] = byUser;
+    } else {
+      final at = await failsClearedAt(userId);
+      if (at != null) clears['fails_cleared_at'] = at.toIso8601String();
+    }
+
     return {
       'users': users.map((u) => u.toMap()).toList(),
       'active_user_id': activeId,
@@ -1120,6 +1130,7 @@ class AppDatabase {
       'marked_questions': await _markedQuestionsForExport(userId),
       'recovered_questions': await _recoveredQuestionsForExport(userId),
       'question_review_states': await _questionReviewsForExport(userId),
+      ...clears,
     };
   }
 
@@ -1247,6 +1258,53 @@ class AppDatabase {
     await batch.commit(noResult: true);
   }
 
+  static const failsClearedPrefix = 'fails_cleared_at:';
+
+  Future<DateTime?> failsClearedAt(String userId) async {
+    final raw = await getSyncMeta('$failsClearedPrefix$userId');
+    if (raw == null || raw.isEmpty) return null;
+    return DateTime.tryParse(raw);
+  }
+
+  Future<void> setFailsClearedAt(String userId, DateTime at) {
+    return setSyncMeta('$failsClearedPrefix$userId', at.toIso8601String());
+  }
+
+  Future<void> clearFailsClearedAt(String userId) async {
+    await db.delete(
+      'sync_meta',
+      where: 'key = ?',
+      whereArgs: ['$failsClearedPrefix$userId'],
+    );
+  }
+
+  Future<Map<String, String>> failsClearedAtByUser() async {
+    final rows = await db.query('sync_meta');
+    final out = <String, String>{};
+    for (final row in rows) {
+      final key = row['key'] as String? ?? '';
+      if (!key.startsWith(failsClearedPrefix)) continue;
+      final id = key.substring(failsClearedPrefix.length);
+      final value = row['value'] as String? ?? '';
+      if (id.isEmpty || DateTime.tryParse(value) == null) continue;
+      out[id] = value;
+    }
+    return out;
+  }
+
+  Future<void> deleteQuestionReviewsForUser(String userId) async {
+    await db.delete('question_review_state', where: 'user_id = ?', whereArgs: [userId]);
+  }
+
+  /// Si [incoming] es posterior al borrado guardado, vacía el repaso de ese perfil.
+  Future<bool> applyNewerFailsClearedAt(String userId, DateTime incoming) async {
+    final current = await failsClearedAt(userId);
+    if (current != null && !incoming.isAfter(current)) return false;
+    await setFailsClearedAt(userId, incoming);
+    await deleteQuestionReviewsForUser(userId);
+    return true;
+  }
+
   Future<List<Map<String, dynamic>>> _recoveredQuestionsForExport(String? userId) async {
     return userId == null
         ? db.query('recovered_questions', orderBy: 'recovered_at DESC')
@@ -1367,6 +1425,7 @@ class AppDatabase {
         await db.delete('recovered_questions', where: 'user_id = ?', whereArgs: [user.id]);
         await db.delete('question_review_state', where: 'user_id = ?', whereArgs: [user.id]);
         await db.delete('in_progress_sessions', where: 'user_id = ?', whereArgs: [user.id]);
+        await clearFailsClearedAt(user.id);
       }
       await upsertUser(user);
       users++;
@@ -1419,6 +1478,10 @@ class AppDatabase {
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
       recoveredQuestions++;
+    }
+
+    for (final entry in _failsClearedFromBackup(backup).entries) {
+      await applyNewerFailsClearedAt(entry.key, entry.value);
     }
 
     final reviewRows = backup['question_review_states'] as List? ?? [];
@@ -1533,6 +1596,11 @@ class AppDatabase {
       );
     }
 
+    final cleared = DateTime.tryParse(payload['fails_cleared_at']?.toString() ?? '');
+    if (cleared != null) {
+      await applyNewerFailsClearedAt(userId, cleared);
+    }
+
     final reviewRows = payload['question_review_states'] as List? ?? [];
     for (final raw in reviewRows) {
       final row = Map<String, dynamic>.from(raw as Map);
@@ -1546,4 +1614,26 @@ class AppDatabase {
   }
 
   TestAttempt _attemptFromBackupRow(Map<String, dynamic> row) => TestAttempt.fromMap(row);
+}
+
+Map<String, DateTime> _failsClearedFromBackup(Map<String, dynamic> backup) {
+  final out = <String, DateTime>{};
+  final byUser = backup['fails_cleared_at_by_user'];
+  if (byUser is Map) {
+    for (final entry in byUser.entries) {
+      final at = DateTime.tryParse(entry.value?.toString() ?? '');
+      final id = entry.key.toString();
+      if (at == null || id.isEmpty) continue;
+      out[id] = at;
+    }
+  }
+  final single = DateTime.tryParse(backup['fails_cleared_at']?.toString() ?? '');
+  if (single != null) {
+    final users = backup['users'] as List? ?? [];
+    if (users.length == 1 && users.first is Map) {
+      final id = (users.first as Map)['id']?.toString() ?? '';
+      if (id.isNotEmpty) out[id] = single;
+    }
+  }
+  return out;
 }

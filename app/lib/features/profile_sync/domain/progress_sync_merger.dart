@@ -31,8 +31,9 @@ class ProgressSyncMerger {
       'marked_questions': _mergeMarked(_asMaps(localN['marked_questions']), _asMaps(remoteN['marked_questions'])),
       'recovered_questions':
           _mergeRecovered(_asMaps(localN['recovered_questions']), _asMaps(remoteN['recovered_questions'])),
-      'question_review_states':
-          _mergeReviews(_asMaps(localN['question_review_states']), _asMaps(remoteN['question_review_states'])),
+      'question_review_states': _reviewsAfterClear(localN, remoteN),
+      if (_winningClear(localN['fails_cleared_at'], remoteN['fails_cleared_at']) case final cleared?)
+        'fails_cleared_at': cleared,
     };
   }
 
@@ -126,6 +127,33 @@ class ProgressSyncMerger {
       if (at.isAfter(currentAt)) byKey[key] = row;
     }
     return byKey.values.toList();
+  }
+
+  /// Si un lado limpió los fallos más tarde, su cola de repaso sustituye a la otra.
+  List<Map<String, dynamic>> _reviewsAfterClear(
+    Map<String, dynamic> local,
+    Map<String, dynamic> remote,
+  ) {
+    final localReviews = _asMaps(local['question_review_states']);
+    final remoteReviews = _asMaps(remote['question_review_states']);
+    final localClear = DateTime.tryParse(local['fails_cleared_at']?.toString() ?? '');
+    final remoteClear = DateTime.tryParse(remote['fails_cleared_at']?.toString() ?? '');
+    if (localClear == null && remoteClear == null) {
+      return _mergeReviews(localReviews, remoteReviews);
+    }
+    if (localClear == null) return remoteReviews;
+    if (remoteClear == null || localClear.isAfter(remoteClear)) return localReviews;
+    if (remoteClear.isAfter(localClear)) return remoteReviews;
+    return _mergeReviews(localReviews, remoteReviews);
+  }
+
+  String? _winningClear(Object? local, Object? remote) {
+    final localAt = DateTime.tryParse(local?.toString() ?? '');
+    final remoteAt = DateTime.tryParse(remote?.toString() ?? '');
+    if (localAt == null && remoteAt == null) return null;
+    if (localAt == null) return remote?.toString();
+    if (remoteAt == null || !remoteAt.isAfter(localAt)) return local?.toString();
+    return remote?.toString();
   }
 
   List<Map<String, dynamic>> _mergeReviews(

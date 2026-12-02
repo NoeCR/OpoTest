@@ -4,6 +4,7 @@ import 'package:opotest/features/failed_questions_export/application/failed_ques
 import 'package:opotest/features/failed_questions_export/application/failed_questions_html_report.dart';
 import 'package:opotest/features/failed_questions_export/domain/failed_question_item.dart';
 import 'package:opotest/features/failed_questions_export/domain/failed_questions_range.dart';
+import 'package:opotest/features/spaced_review/domain/question_review_state.dart';
 import 'package:opotest/models/local_user.dart';
 import 'package:opotest/models/question.dart';
 
@@ -209,6 +210,63 @@ void main() {
       expect(result.items, hasLength(1));
       expect(result.items.single.userAnswer, 3);
     });
+
+    test('limpiar fallos vacía la lista y el repaso, y un fallo posterior vuelve', () async {
+      final failedAt = DateTime.parse('2026-08-20T10:00:00');
+      await saveAttempt(
+        id: 'att-fail',
+        finishedAt: failedAt,
+        answers: const {0: 2, 1: 2},
+      );
+      await db.upsertQuestionReviews([
+        QuestionReviewState(
+          userId: user.id,
+          testId: '1001',
+          questionIndex: 0,
+          box: 1,
+          nextDue: DateTime(2026, 8, 21),
+          lastResultCorrect: false,
+        ),
+      ]);
+
+      final clearedAt = DateTime.parse('2026-08-21T09:00:00');
+      expect(await collector.clearCurrentFails(userId: user.id, at: clearedAt), 1);
+      expect(await db.attemptsForUser(user.id), hasLength(1));
+      expect(await db.questionReviewsForUser(user.id), isEmpty);
+
+      final afterClear = await collector.collect(userId: user.id, range: rangeAround(failedAt));
+      expect(afterClear.items, isEmpty);
+
+      final snapshot = await db.exportProgressSnapshot(userId: user.id);
+      expect(snapshot['fails_cleared_at'], clearedAt.toIso8601String());
+
+      await db.clearFailsClearedAt(user.id);
+      await db.upsertQuestionReviews([
+        QuestionReviewState(
+          userId: user.id,
+          testId: '1001',
+          questionIndex: 0,
+          box: 3,
+          nextDue: DateTime(2026, 9, 1),
+          lastResultCorrect: false,
+        ),
+      ]);
+      await db.importProgressSnapshot(snapshot);
+      expect(await db.questionReviewsForUser(user.id), isEmpty);
+      expect(await db.failsClearedAt(user.id), clearedAt);
+
+      await saveAttempt(
+        id: 'att-again',
+        finishedAt: clearedAt.add(const Duration(hours: 2)),
+        answers: const {0: 4},
+      );
+      final again = await collector.collect(
+        userId: user.id,
+        range: rangeAround(clearedAt.add(const Duration(hours: 2))),
+      );
+      expect(again.items, hasLength(1));
+      expect(again.items.single.userAnswer, 4);
+    });
   });
 
   group('FailedQuestionsHtmlReport', () {
@@ -234,6 +292,7 @@ void main() {
               answers: ['El Rey', 'El pueblo', 'Las Cortes', 'El Gobierno'],
               solution: 2,
               clarificationHtml: 'Artículo 1.2 CE',
+              sourceHtml: '<p><strong>Artículo 1.2 CE.</strong> La soberanía nacional reside en el pueblo español.</p>',
             ),
             userAnswer: 1,
             failedAt: DateTime(2026, 8, 20, 12),
@@ -250,6 +309,8 @@ void main() {
       expect(html, contains('Tu respuesta'));
       expect(html, contains('Correcta'));
       expect(html, contains('Artículo 1.2 CE'));
+      expect(html, contains('Texto del que sale la respuesta'));
+      expect(html, contains('La soberanía nacional reside en el pueblo español.'));
       expect(html, contains('CE · Constitución'));
       expect(html, contains('Derechos fundamentales'));
       expect(html, contains('Ana'));

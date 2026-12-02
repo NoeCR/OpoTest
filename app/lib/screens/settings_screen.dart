@@ -7,6 +7,7 @@ import '../models/test_options.dart';
 import '../features/backup/presentation/backup_section.dart';
 import '../features/failed_questions_export/application/failed_questions_export_service.dart';
 import '../features/failed_questions_export/domain/failed_questions_reminder.dart';
+import '../features/failed_questions_export/presentation/clear_failed_questions_dialog.dart';
 import '../features/profile_sync/application/profile_sync_service.dart';
 import '../services/content_importer.dart';
 import '../services/sync_service.dart';
@@ -251,6 +252,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             'Pasados 7 días, si hay fallos, te preguntará si generar el informe.',
                         },
                         style: const TextStyle(fontSize: 12, color: Colors.black54, height: 1.35),
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: () => clearFailedQuestions(context),
+                        icon: const Icon(Icons.restart_alt),
+                        label: const Text('Limpiar fallos'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: Colors.red.shade700,
+                          side: BorderSide(color: Colors.red.shade200),
+                          minimumSize: const Size.fromHeight(44),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Vacía la lista de fallos y el repaso espaciado para empezar de cero. El historial y las marcas se quedan.',
+                        style: TextStyle(fontSize: 12, color: Colors.black54, height: 1.35),
                       ),
                     ],
                   ),
