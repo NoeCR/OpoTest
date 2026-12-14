@@ -144,6 +144,12 @@ class TestDefinition {
     return map['1'] as List? ?? map[1] as List? ?? [];
   }
 
+  /// Preguntas en bruto del JSON, en el mismo orden que [questions].
+  static List<dynamic> rawQuestionItems(Map<String, dynamic> json) {
+    final test = json['test'] as Map<String, dynamic>? ?? {};
+    return _questionsListFromRawQ(test['q']);
+  }
+
   factory TestDefinition.fromApiJson(Map<String, dynamic> json) {
     final test = json['test'] as Map<String, dynamic>? ?? {};
     final list = _questionsListFromRawQ(test['q']);
