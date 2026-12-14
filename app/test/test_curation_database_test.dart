@@ -14,11 +14,7 @@ void main() {
 
     setUp(() async {
       db = await setUpTestDatabase();
-      user = LocalUser(
-        id: 'user-1',
-        name: 'Usuario',
-        createdAt: DateTime.parse('2026-01-01T00:00:00'),
-      );
+      user = LocalUser(id: 'user-1', name: 'Usuario', createdAt: DateTime.parse('2026-01-01T00:00:00'));
       await db.upsertUser(user);
     });
 
@@ -70,7 +66,9 @@ void main() {
         ],
         'qByLawNew': {
           '10': {
-            'mainLevel': {'test': ['1001', '1002']},
+            'mainLevel': {
+              'test': ['1001', '1002'],
+            },
           },
         },
       });

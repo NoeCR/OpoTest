@@ -36,6 +36,7 @@ class HierarchyScreen extends StatefulWidget {
 
 class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
   Set<String> _attempted = {};
+  Set<String> _hidden = {};
 
   bool get _isChapter => widget.chapterId != null;
 
@@ -61,10 +62,20 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
   Future<void> _loadProgress() async {
     final userId = context.read<AppState>().activeUser?.id;
     if (userId == null) return;
-    final attempted = await context.read<AppDatabase>().attemptedTestIds(userId);
+    final db = context.read<AppDatabase>();
+    final attempted = await db.attemptedTestIds(userId);
+    final hidden = await db.hiddenTestIds();
     if (!mounted) return;
-    setState(() => _attempted = attempted);
+    setState(() {
+      _attempted = attempted;
+      _hidden = hidden;
+    });
   }
+
+  List<String> _visible(List<String> ids) => [
+        for (final id in ids)
+          if (!_hidden.contains(id)) id,
+      ];
 
   String _folderLabel(Map<String, dynamic> folder) {
     final code = cleanText(folder['code']);
@@ -153,9 +164,9 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
   List<String> _folderTestIds(Map<String, dynamic> folder) {
     final id = folder['id']?.toString() ?? '';
     if (_isChapter) {
-      return allTestIdsFromQMap(widget.payload['qBySection'], id);
+      return _visible(allTestIdsFromQMap(widget.payload['qBySection'], id));
     }
-    return allTestIdsFromQMap(widget.payload['qByChapter'], id);
+    return _visible(allTestIdsFromQMap(widget.payload['qByChapter'], id));
   }
 
   List<String> get _looseTitleTests {
@@ -166,7 +177,7 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
     }
     return [
       for (final id in titleLevelTestIds(widget.payload, widget.titleId))
-        if (!inChapters.contains(id)) id,
+        if (!inChapters.contains(id) && !_hidden.contains(id)) id,
     ];
   }
 
@@ -195,7 +206,9 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
 
   @override
   Widget build(BuildContext context) {
-    final articles = articleTestGroups(widget.payload);
+    final articles = articleTestGroups(widget.payload)
+        .where((article) => _visible(article.testIds).isNotEmpty)
+        .toList();
     final folders = _folders;
     final loose = _looseTitleTests;
 
@@ -224,7 +237,7 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
                         TopicProgressCard(
                           title: article.code,
                           footerLabel: '',
-                          progress: progressCounts(article.testIds, _attempted),
+                          progress: progressCounts(_visible(article.testIds), _attempted),
                           onTap: () => _openArticle(article),
                         ),
                       for (final folder in folders)

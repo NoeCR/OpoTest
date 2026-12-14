@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../models/test_stats.dart';
 import '../theme/app_theme.dart';
@@ -18,12 +19,18 @@ class TestPickerCard extends StatelessWidget {
     required this.index,
     required this.stats,
     required this.onTap,
+    this.onLongPress,
+    this.isFavorite = false,
     this.compact = false,
   });
 
   final int index;
   final TestStats stats;
   final VoidCallback onTap;
+
+  /// Abre el menú de acciones; también se dispara con clic derecho en escritorio.
+  final VoidCallback? onLongPress;
+  final bool isFavorite;
   final bool compact;
 
   @override
@@ -51,6 +58,8 @@ class TestPickerCard extends StatelessWidget {
         ),
         child: InkWell(
           onTap: onTap,
+          onLongPress: onLongPress,
+          onSecondaryTap: onLongPress,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -67,6 +76,10 @@ class TestPickerCard extends StatelessWidget {
                         color: Colors.black.withValues(alpha: 0.45),
                       ),
                     ),
+                    if (isFavorite) ...[
+                      const SizedBox(width: 4),
+                      Icon(Icons.star_rounded, size: 15, color: Colors.amber.shade700),
+                    ],
                     const Spacer(),
                     if (perfect)
                       _PerfectBadge()
@@ -111,7 +124,7 @@ class TestPickerCard extends StatelessWidget {
   }
 
   String get _semanticsLabel {
-    final base = 'Test ${index.toString().padLeft(2, '0')}';
+    final base = 'Test ${index.toString().padLeft(2, '0')}${isFavorite ? ', favorito' : ''}';
     if (!stats.hasAttempts) return '$base, sin realizar';
     if (stats.lastPerfect) return '$base, último intento perfecto al cien por cien';
     return '$base, último ${stats.lastLabel}, mejor ${stats.bestLabel}, media ${stats.avgLabel}, '
@@ -250,12 +263,18 @@ class TestPickerGrid extends StatelessWidget {
     required this.ids,
     required this.stats,
     required this.onOpen,
+    this.favorites = const {},
+    this.onActions,
     this.emptyLabel = 'No hay tests en esta sección',
   });
 
   final List<String> ids;
   final Map<String, TestStats> stats;
   final Future<void> Function(String testId) onOpen;
+  final Set<String> favorites;
+
+  /// Recibe el id y el número que se muestra en la tarjeta.
+  final Future<void> Function(String testId, int displayIndex)? onActions;
   final String emptyLabel;
 
   @override
@@ -295,7 +314,14 @@ class TestPickerGrid extends StatelessWidget {
               index: i + 1,
               stats: stats[id] ?? const TestStats(),
               compact: width >= 520,
+              isFavorite: favorites.contains(id),
               onTap: () => onOpen(id),
+              onLongPress: onActions == null
+                  ? null
+                  : () {
+                      HapticFeedback.mediumImpact();
+                      onActions!(id, i + 1);
+                    },
             );
           },
         );

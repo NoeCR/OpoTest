@@ -6,6 +6,12 @@ Este formato sigue una estructura inspirada en [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+### Added
+- Mantener pulsada una tarjeta de test (o clic derecho en escritorio) abre un menú con: añadir o quitar de favoritos (estrella en la tarjeta), ver detalles (nombre, ubicación, preguntas, origen y notas), editar y eliminar.
+- Editar sirve para tests importados y propios: nombre, enunciados, respuestas, solución y aclaraciones, y añadir o borrar preguntas. Se conserva el texto legal de cada pregunta, las marcas y respuestas guardadas se recolocan, y reimportar el pack no pisa tus cambios.
+- Eliminar oculta el test de listas, aleatorios y buscador sin borrar el historial; se puede deshacer al momento o restaurar en Configuración › Tests eliminados. Reimportar el pack no lo vuelve a mostrar.
+- Favoritos y tests eliminados viajan en las copias de seguridad; los favoritos, también en la sincronización de perfil.
+
 ---
 
 ## [1.21.0] - 2026-09-03

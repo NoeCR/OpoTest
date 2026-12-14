@@ -9,6 +9,8 @@ import '../features/failed_questions_export/application/failed_questions_export_
 import '../features/failed_questions_export/domain/failed_questions_reminder.dart';
 import '../features/failed_questions_export/presentation/clear_failed_questions_dialog.dart';
 import '../features/profile_sync/application/profile_sync_service.dart';
+import '../features/test_actions/presentation/hidden_tests_screen.dart';
+import '../navigation/app_navigation.dart';
 import '../services/content_importer.dart';
 import '../services/sync_service.dart';
 import '../services/test_preferences.dart';
@@ -268,6 +270,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       const Text(
                         'Vacía la lista de fallos y el repaso espaciado para empezar de cero. El historial y las marcas se quedan.',
                         style: TextStyle(fontSize: 12, color: Colors.black54, height: 1.35),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                SectionCard(
+                  label: 'Tests eliminados',
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Text(
+                        'Los tests que eliminas desde su tarjeta (mantener pulsado) se ocultan de las listas, los aleatorios y el buscador. Aquí puedes restaurarlos.',
+                        style: TextStyle(fontSize: 12, color: Colors.black54, height: 1.35),
+                      ),
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        onPressed: () => context.pushPage(const HiddenTestsScreen()),
+                        icon: const Icon(Icons.restore_from_trash_outlined),
+                        label: const Text('Ver tests eliminados'),
+                        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
                       ),
                     ],
                   ),
