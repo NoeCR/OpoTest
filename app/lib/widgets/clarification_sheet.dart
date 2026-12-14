@@ -22,6 +22,12 @@ class ClarificationSheet extends StatelessWidget {
       lineHeight: LineHeight.number(1.5),
       color: AppTheme.cardDark,
     ),
+    'h3': Style(
+      fontSize: FontSize(15),
+      fontWeight: FontWeight.w800,
+      margin: Margins.only(top: 8, bottom: 8),
+      color: AppTheme.cardDark,
+    ),
     'p': Style(
       margin: Margins.only(bottom: 12),
       fontSize: FontSize(15.5),

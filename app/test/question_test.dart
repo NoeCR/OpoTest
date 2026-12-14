@@ -96,6 +96,47 @@ void main() {
       expect(def.questions.single.solution, 3);
     });
 
+    test('fusiona formato legacy con una clave numérica por pregunta', () {
+      final def = TestDefinition.fromApiJson({
+        'test': {
+          'id': '91032',
+          'name': 'Examen parcial',
+          'type': 'test',
+          'q': {
+            '1': [
+              {
+                'order': '1',
+                'q': {
+                  'text_es': 'P1',
+                  'answer1_es': 'A',
+                  'answer2_es': 'B',
+                  'answer3_es': 'C',
+                  'answer4_es': 'D',
+                  'solution': '1',
+                },
+              },
+            ],
+            '2': [
+              {
+                'order': '2',
+                'q': {
+                  'text_es': 'P2',
+                  'answer1_es': 'A',
+                  'answer2_es': 'B',
+                  'answer3_es': 'C',
+                  'answer4_es': 'D',
+                  'solution': '2',
+                },
+              },
+            ],
+          },
+        },
+      });
+
+      expect(def.questions, hasLength(2));
+      expect(def.questions.map((q) => q.text).toList(), ['P1', 'P2']);
+    });
+
     test('toApiJson roundtrip conserva id, nombre y preguntas', () {
       final original = TestDefinition.fromApiJson({
         'test': {
@@ -150,6 +191,27 @@ void main() {
       final restored = TestDefinition.fromApiJson(original.toApiJson());
       expect(restored.questions.single.sourceTestId, '1001');
       expect(restored.questions.single.sourceQuestionIndex, 2);
+    });
+
+    test('toApiJson roundtrip conserva el texto legal de origen', () {
+      const original = TestDefinition(
+        id: 't1',
+        name: 'T',
+        type: 'test',
+        questions: [
+          Question(
+            order: 1,
+            text: 'P1',
+            answers: ['A', 'B', 'C', 'D'],
+            solution: 2,
+            clarificationHtml: 'Nota',
+            sourceHtml: '<p>Art. 1</p>',
+          ),
+        ],
+      );
+      final restored = TestDefinition.fromApiJson(original.toApiJson());
+      expect(restored.questions.single.sourceHtml, '<p>Art. 1</p>');
+      expect(restored.questions.single.studyHtml, contains('Texto legal'));
     });
   });
 

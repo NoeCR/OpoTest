@@ -158,6 +158,33 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
     return allTestIdsFromQMap(widget.payload['qByChapter'], id);
   }
 
+  List<String> get _looseTitleTests {
+    if (_isChapter) return const [];
+    final inChapters = <String>{};
+    for (final folder in mapsOf(widget.payload['arChapters'])) {
+      inChapters.addAll(_folderTestIds(folder));
+    }
+    return [
+      for (final id in titleLevelTestIds(widget.payload, widget.titleId))
+        if (!inChapters.contains(id)) id,
+    ];
+  }
+
+  Future<void> _openLooseTests() async {
+    final ids = _looseTitleTests;
+    if (ids.isEmpty) return;
+    await context.pushPage(
+      TitleTestsScreen(
+        lawId: widget.lawId,
+        titleId: widget.titleId,
+        headerTitle: 'Otros',
+        headerSubtitle: 'Tests aún no clasificados por tema',
+        testIds: ids,
+      ),
+    );
+    if (mounted) await _loadProgress();
+  }
+
   String _folderFooter(Map<String, dynamic> folder) {
     final subtitle = _folderSubtitle(folder);
     if (subtitle != null && subtitle.isNotEmpty) return subtitle;
@@ -170,6 +197,7 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
   Widget build(BuildContext context) {
     final articles = articleTestGroups(widget.payload);
     final folders = _folders;
+    final loose = _looseTitleTests;
 
     return Scaffold(
       backgroundColor: AppTheme.pageBlue,
@@ -182,7 +210,7 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
             gradient: AppDecorations.darkHeaderGradient,
           ),
           Expanded(
-            child: folders.isEmpty && articles.isEmpty
+            child: folders.isEmpty && articles.isEmpty && loose.isEmpty
                 ? const Center(
                     child: Padding(
                       padding: EdgeInsets.all(24),
@@ -205,6 +233,13 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
                           footerLabel: _folderFooter(folder),
                           progress: progressCounts(_folderTestIds(folder), _attempted),
                           onTap: () => _isChapter ? _openSection(folder) : _openChapter(folder),
+                        ),
+                      if (loose.isNotEmpty)
+                        TopicProgressCard(
+                          title: 'Otros',
+                          footerLabel: 'Tests aún no clasificados por tema',
+                          progress: progressCounts(loose, _attempted),
+                          onTap: _openLooseTests,
                         ),
                     ],
                   ),

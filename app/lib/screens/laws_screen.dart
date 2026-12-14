@@ -380,6 +380,7 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
   ContentKind _kind = ContentKind.tests;
   Set<String> _attempted = {};
   List<Map<String, dynamic>> _titles = [];
+  Map<String, List<String>> _titleTestIds = {};
   List<String> _examIds = [];
   List<String> _officialIds = [];
   List<String> _ownIds = [];
@@ -403,6 +404,15 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
     final db = context.read<AppDatabase>();
     final userId = context.read<AppState>().activeUser?.id;
     final titles = await db.getTitlesForLaw(widget.lawId);
+    final titleTestIds = <String, List<String>>{};
+    for (final t in titles) {
+      final titleId = t['id'] as String;
+      Map<String, dynamic>? extra;
+      try {
+        extra = jsonDecode(t['payload'] as String) as Map<String, dynamic>;
+      } catch (_) {}
+      titleTestIds[titleId] = await db.testIdsForTitle(titleId, extra);
+    }
     final lawTestIds = await db.testIdsForLawType(widget.lawId, ContentKind.tests.dbType);
     final examIds = await db.testIdsForLawType(widget.lawId, ContentKind.exams.dbType);
     final officialIds = await db.testIdsForLawType(widget.lawId, ContentKind.official.dbType);
@@ -417,6 +427,7 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
     if (!mounted) return;
     setState(() {
       _titles = titles;
+      _titleTestIds = titleTestIds;
       _lawTestIds = lawTestIds;
       _examIds = examIds;
       _officialIds = officialIds;
@@ -449,7 +460,7 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
         ? cleanText(title?['name_es'])
         : cleanText(titleRow['name']);
 
-    final titleTests = titleLevelTestIds(payload, titleId);
+    final titleTests = await db.testIdsForTitle(titleId, payload);
 
     if (titleUsesHierarchy(payload, titleId)) {
       await context.pushPage(

@@ -4,6 +4,8 @@ class Question {
   final List<String> answers;
   final int solution;
   final String clarificationHtml;
+  /// Extracto normativo del que sale la respuesta (HTML).
+  final String sourceHtml;
   /// Origen en el temario, si la pregunta se clonó a un test sintético.
   final String? sourceTestId;
   final int? sourceQuestionIndex;
@@ -14,9 +16,22 @@ class Question {
     required this.answers,
     required this.solution,
     required this.clarificationHtml,
+    this.sourceHtml = '',
     this.sourceTestId,
     this.sourceQuestionIndex,
   });
+
+  bool get hasStudyMaterial =>
+      clarificationHtml.trim().isNotEmpty || sourceHtml.trim().isNotEmpty;
+
+  /// HTML para la hoja de estudio: nota + texto legal si existe.
+  String get studyHtml {
+    final note = clarificationHtml.trim();
+    final source = sourceHtml.trim();
+    if (source.isEmpty) return note;
+    if (note.isEmpty) return '<h3>Texto legal</h3>$source';
+    return '$note<h3>Texto legal</h3>$source';
+  }
 
   factory Question.fromApiMap(Map<String, dynamic> item) {
     final q = item['q'] as Map<String, dynamic>? ?? {};
@@ -31,6 +46,7 @@ class Question {
       ],
       solution: int.tryParse(q['solution']?.toString() ?? '') ?? 0,
       clarificationHtml: q['textClarification_es']?.toString() ?? '',
+      sourceHtml: q['textSource_es']?.toString() ?? '',
       sourceTestId: item['source_test_id']?.toString(),
       sourceQuestionIndex: int.tryParse(item['source_question_index']?.toString() ?? ''),
     );
@@ -46,6 +62,7 @@ class Question {
           'answer4_es': answers.length > 3 ? answers[3] : '',
           'solution': '$solution',
           'textClarification_es': clarificationHtml,
+          if (sourceHtml.trim().isNotEmpty) 'textSource_es': sourceHtml,
         },
         if (sourceTestId != null) 'source_test_id': sourceTestId,
         if (sourceQuestionIndex != null) 'source_question_index': sourceQuestionIndex,
@@ -101,15 +118,35 @@ class TestDefinition {
     required this.questions,
   });
 
+  /// Orden canónico: todas las preguntas bajo la clave `"1"`.
+  /// Algunos packs legacy usan una clave numérica por pregunta (`"1"`…`"n"`).
+  static List<dynamic> _questionsListFromRawQ(dynamic rawQ) {
+    if (rawQ is List && rawQ.length > 1) {
+      return rawQ[1] as List? ?? [];
+    }
+    if (rawQ is! Map) {
+      return [];
+    }
+    final map = Map<dynamic, dynamic>.from(rawQ);
+    final numericKeys = map.keys
+        .map((k) => int.tryParse(k.toString()))
+        .whereType<int>()
+        .toList()
+      ..sort();
+    if (numericKeys.length > 1) {
+      final merged = <dynamic>[];
+      for (final k in numericKeys) {
+        final part = map[k.toString()] as List? ?? map[k] as List? ?? [];
+        merged.addAll(part);
+      }
+      return merged;
+    }
+    return map['1'] as List? ?? map[1] as List? ?? [];
+  }
+
   factory TestDefinition.fromApiJson(Map<String, dynamic> json) {
     final test = json['test'] as Map<String, dynamic>? ?? {};
-    final rawQ = test['q'];
-    List<dynamic> list = [];
-    if (rawQ is Map) {
-      list = rawQ['1'] as List? ?? rawQ[1] as List? ?? [];
-    } else if (rawQ is List && rawQ.length > 1) {
-      list = rawQ[1] as List? ?? [];
-    }
+    final list = _questionsListFromRawQ(test['q']);
     return TestDefinition(
       id: test['id']?.toString() ?? '',
       name: test['name']?.toString() ?? 'Test',

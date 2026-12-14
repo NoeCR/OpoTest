@@ -37,6 +37,7 @@ Question cloneQuestion(
     answers: source.answers,
     solution: source.solution,
     clarificationHtml: source.clarificationHtml,
+    sourceHtml: source.sourceHtml,
     sourceTestId: sourceTestId ?? source.sourceTestId,
     sourceQuestionIndex: sourceQuestionIndex ?? source.sourceQuestionIndex,
   );

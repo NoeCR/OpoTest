@@ -3,11 +3,11 @@
   "exportedAt": "2026-08-17T07:58:51.434Z",
   "schemaVersion": 1,
   "stats": {
-    "laws": 31,
-    "testIds": 833,
-    "testsExported": 833,
+    "laws": 32,
+    "testIds": 843,
+    "testsExported": 843,
     "testsFailed": 0,
-    "questionsApprox": 14508
+    "questionsApprox": 14622
   },
   "sync": {
     "recommendedIntervalDays": 7,

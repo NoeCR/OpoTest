@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import '../features/backup/domain/backup_constants.dart';
 import '../features/in_progress_session/domain/in_progress_session.dart';
 import '../features/profile_sync/domain/profile_sync_link.dart';
 import '../features/spaced_review/domain/question_review_state.dart';
@@ -16,6 +17,230 @@ import '../models/marked_question.dart';
 import '../models/question.dart';
 import '../models/test_stats.dart';
 import '../utils/qmap.dart';
+
+List<String> _idsFromLevel(dynamic level) {
+  if (level is List) {
+    return [
+      for (final item in level)
+        if (item.toString().isNotEmpty) item.toString(),
+    ];
+  }
+  if (level is Map) {
+    final ids = <String>[];
+    for (final value in level.values) {
+      if (value is! List) continue;
+      for (final item in value) {
+        final id = item.toString();
+        if (id.isNotEmpty && !ids.contains(id)) ids.add(id);
+      }
+    }
+    return ids;
+  }
+  return const [];
+}
+
+List<String> _mergeTestIdLists(List<String> existing, List<String> incoming) {
+  if (incoming.isEmpty) return existing;
+  final out = List<String>.from(existing);
+  for (final id in incoming) {
+    if (id.isEmpty || out.contains(id)) continue;
+    out.add(id);
+  }
+  return out;
+}
+
+dynamic _mapValueById(Map<dynamic, dynamic> map, String id) {
+  final direct = map[id];
+  if (direct != null) return direct;
+  for (final entry in map.entries) {
+    if (entry.key.toString() == id) return entry.value;
+  }
+  return null;
+}
+
+bool _sameIdList(List<String> a, List<String> b) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
+}
+
+Map<String, dynamic> _mergeQNode(Map existing, Map incoming) {
+  final inNode = Map<String, dynamic>.from(incoming);
+  inNode['mainLevel'] = _mergeTestIdLists(
+    _idsFromLevel(existing['mainLevel']),
+    _idsFromLevel(incoming['mainLevel']),
+  );
+  inNode['subLevel'] = _mergeTestIdLists(
+    _idsFromLevel(existing['subLevel']),
+    _idsFromLevel(incoming['subLevel']),
+  );
+  return inNode;
+}
+
+Map<String, dynamic> _mergeQMaps(dynamic existing, dynamic incoming) {
+  final ex = asStringMap(existing) ?? {};
+  final inn = asStringMap(incoming) ?? {};
+  final keys = <String>{
+    ...ex.keys.map((k) => k.toString()),
+    ...inn.keys.map((k) => k.toString()),
+  };
+  final out = <String, dynamic>{};
+  for (final key in keys) {
+    final exRaw = _mapValueById(ex, key);
+    final inRaw = _mapValueById(inn, key);
+    if (exRaw is Map && inRaw is Map) {
+      out[key] = _mergeQNode(Map<String, dynamic>.from(exRaw), Map<String, dynamic>.from(inRaw));
+    } else if (inRaw is Map) {
+      out[key] = Map<String, dynamic>.from(inRaw);
+    } else if (exRaw is Map) {
+      out[key] = Map<String, dynamic>.from(exRaw);
+    }
+  }
+  return out;
+}
+
+List<Map<String, dynamic>> _mergeChapterArrays(dynamic existing, dynamic incoming) {
+  final byId = <String, Map<String, dynamic>>{};
+  for (final ch in mapsOf(existing)) {
+    final id = ch['id']?.toString() ?? '';
+    if (id.isNotEmpty) byId[id] = ch;
+  }
+  for (final ch in mapsOf(incoming)) {
+    final id = ch['id']?.toString() ?? '';
+    if (id.isEmpty) continue;
+    byId[id] = ch;
+  }
+  final list = byId.values.toList();
+  list.sort(
+    (a, b) => (int.tryParse(a['order']?.toString() ?? '0') ?? 0).compareTo(
+      int.tryParse(b['order']?.toString() ?? '0') ?? 0,
+    ),
+  );
+  return list;
+}
+
+Set<String> _testIdsInQMap(dynamic qMap) {
+  final ids = <String>{};
+  final map = asStringMap(qMap);
+  if (map == null) return ids;
+  for (final value in map.values) {
+    if (value is! Map) continue;
+    ids.addAll(_idsFromLevel(value['mainLevel']));
+    ids.addAll(_idsFromLevel(value['subLevel']));
+  }
+  return ids;
+}
+
+void _stripChapterIdsFromTitleLevels(Map<String, dynamic> qByTitle, Set<String> chapterIds) {
+  if (chapterIds.isEmpty) return;
+  for (final entry in qByTitle.entries) {
+    if (entry.value is! Map) continue;
+    final node = Map<String, dynamic>.from(entry.value as Map);
+    node['mainLevel'] = [
+      for (final id in _idsFromLevel(node['mainLevel']))
+        if (!chapterIds.contains(id)) id,
+    ];
+    node['subLevel'] = [
+      for (final id in _idsFromLevel(node['subLevel']))
+        if (!chapterIds.contains(id)) id,
+    ];
+    qByTitle[entry.key] = node;
+  }
+}
+
+bool _replacesTitleOnImport(Map<String, dynamic> incoming) {
+  final flag = incoming['replace_on_import'];
+  return flag == true || flag?.toString() == 'true';
+}
+
+/// En importaciones parciales (`merge: true`), une listas de tests del título y capítulos sin borrar los ya presentes.
+Map<String, dynamic> _mergeTitlePayloadOnImport(
+  Map<String, dynamic> existing,
+  Map<String, dynamic> incoming,
+) {
+  if (_replacesTitleOnImport(incoming)) return Map<String, dynamic>.from(incoming);
+  final out = Map<String, dynamic>.from(incoming);
+  out['qByTitle'] = _mergeQMaps(existing['qByTitle'], incoming['qByTitle']);
+  out['qByChapter'] = _mergeQMaps(existing['qByChapter'], incoming['qByChapter']);
+  out['arChapters'] = _mergeChapterArrays(existing['arChapters'], incoming['arChapters']);
+  _stripChapterIdsFromTitleLevels(
+    out['qByTitle'] as Map<String, dynamic>,
+    _testIdsInQMap(out['qByChapter']),
+  );
+  return out;
+}
+
+/// Añade al título plano los tests que ya están en la tabla `tests` y el paquete no lista.
+Map<String, dynamic> _attachTestIdsToFlatTitle(
+  Map<String, dynamic> payload,
+  String titleId,
+  List<String> extraIds,
+) {
+  if (extraIds.isEmpty || titleUsesHierarchy(payload, titleId)) return payload;
+  final qRaw = payload['qByTitle'];
+  final qByTitle = qRaw is Map ? Map<String, dynamic>.from(qRaw) : <String, dynamic>{};
+  final nodeRaw = _mapValueById(qByTitle, titleId);
+  final node = nodeRaw is Map ? Map<String, dynamic>.from(nodeRaw) : <String, dynamic>{};
+  final main = _idsFromLevel(node['mainLevel']);
+  final sub = _idsFromLevel(node['subLevel']);
+  final extra = [
+    for (final id in extraIds)
+      if (!sub.contains(id)) id,
+  ];
+  final merged = _mergeTestIdLists(extra, main);
+  if (_sameIdList(merged, main)) return payload;
+  node['mainLevel'] = merged;
+  qByTitle[titleId] = node;
+  final out = Map<String, dynamic>.from(payload);
+  out['qByTitle'] = qByTitle;
+  return out;
+}
+
+/// Tras un `purge_law_ids`, vuelve a enganchar en el título los tests que el paquete no trae.
+/// Una lista entrante vacía sí sustituye: así se retiran bloques antiguos dejados a propósito en blanco.
+List<String> _keepPreservedTitleTests(
+  Map<String, dynamic> payload,
+  String titleId,
+  List<String> preserved,
+) {
+  if (preserved.isEmpty) return const [];
+  final incoming = allTestIdsForTitlePayload(payload, titleId);
+  if (incoming.isEmpty) return const [];
+  if (titleUsesHierarchy(payload, titleId)) {
+    final missing = [
+      for (final id in preserved)
+        if (!incoming.contains(id)) id,
+    ];
+    if (missing.isEmpty) return incoming;
+    final qRaw = payload['qByTitle'];
+    final qByTitle = qRaw is Map ? Map<String, dynamic>.from(qRaw) : <String, dynamic>{};
+    final nodeRaw = _mapValueById(qByTitle, titleId);
+    final node = nodeRaw is Map ? Map<String, dynamic>.from(nodeRaw) : <String, dynamic>{};
+    node['mainLevel'] = _mergeTestIdLists(_idsFromLevel(node['mainLevel']), missing);
+    qByTitle[titleId] = node;
+    payload['qByTitle'] = qByTitle;
+    return [...incoming, ...missing];
+  }
+
+  final qRaw = payload['qByTitle'];
+  final qByTitle = qRaw is Map ? Map<String, dynamic>.from(qRaw) : <String, dynamic>{};
+  final nodeRaw = _mapValueById(qByTitle, titleId);
+  final node = nodeRaw is Map ? Map<String, dynamic>.from(nodeRaw) : <String, dynamic>{};
+  final main = _idsFromLevel(node['mainLevel']);
+  final sub = _idsFromLevel(node['subLevel']);
+  final merged = _mergeTestIdLists(preserved, [...main, ...sub]);
+  if (main.isNotEmpty || sub.isEmpty) {
+    node['mainLevel'] = merged;
+    node['subLevel'] = sub;
+  } else {
+    node['subLevel'] = merged;
+  }
+  qByTitle[titleId] = node;
+  payload['qByTitle'] = qByTitle;
+  return merged;
+}
 
 class AppDatabase {
   static const testSourceOfficial = 'official';
@@ -302,15 +527,26 @@ class AppDatabase {
 
   Future<void> importTitle(String lawId, Map<String, dynamic> titleData) async {
     final title = titleData['title'] as Map<String, dynamic>? ?? {};
+    final titleId = title['id'].toString();
+    var payload = Map<String, dynamic>.from(titleData);
+    final prev = await db.query('titles', where: 'id = ?', whereArgs: [titleId], limit: 1);
+    if (prev.isNotEmpty) {
+      try {
+        final existingPayload = Map<String, dynamic>.from(
+          jsonDecode(prev.first['payload'] as String) as Map,
+        );
+        payload = _mergeTitlePayloadOnImport(existingPayload, payload);
+      } catch (_) {}
+    }
     await db.insert(
       'titles',
       {
-        'id': title['id'].toString(),
+        'id': titleId,
         'law_id': lawId,
         'code': title['code']?.toString() ?? '',
         'name': title['name_es']?.toString() ?? '',
         'order_idx': int.tryParse(title['order']?.toString() ?? '0') ?? 0,
-        'payload': jsonEncode(titleData),
+        'payload': jsonEncode(payload),
       },
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
@@ -511,15 +747,93 @@ class AppDatabase {
     return jsonDecode(await file.readAsString()) as Map<String, dynamic>;
   }
 
+  Future<List<String>> _storedTestIdsForTitle(String titleId) async {
+    final rows = await db.query(
+      'tests',
+      columns: ['id'],
+      where: 'title_id = ?',
+      whereArgs: [titleId],
+      orderBy: 'index_num, CAST(id AS INTEGER)',
+    );
+    return [for (final row in rows) row['id'] as String];
+  }
+
+  Map<String, dynamic> _attachStoredTestsToHierarchyTitle(
+    Map<String, dynamic> payload,
+    String titleId,
+    List<Map<String, Object?>> testRows,
+  ) {
+    final byChapter = <String, List<String>>{};
+    for (final row in testRows) {
+      final chapterId = row['chapter_id']?.toString() ?? '';
+      if (chapterId.isEmpty || chapterId == '0') continue;
+      final testId = row['id']?.toString() ?? '';
+      if (testId.isEmpty) continue;
+      byChapter.putIfAbsent(chapterId, () => []).add(testId);
+    }
+    if (byChapter.isEmpty) return payload;
+
+    final out = Map<String, dynamic>.from(payload);
+    final qRaw = out['qByChapter'];
+    final qByChapter = qRaw is Map ? Map<String, dynamic>.from(qRaw) : <String, dynamic>{};
+    var changed = false;
+    for (final entry in byChapter.entries) {
+      final existingRaw = _mapValueById(qByChapter, entry.key);
+      final node = existingRaw is Map ? Map<String, dynamic>.from(existingRaw) : <String, dynamic>{};
+      final merged = _mergeTestIdLists(_idsFromLevel(node['mainLevel']), entry.value);
+      if (!_sameIdList(merged, _idsFromLevel(node['mainLevel']))) {
+        changed = true;
+        node['mainLevel'] = merged;
+        qByChapter[entry.key] = node;
+      }
+    }
+    if (!changed) return payload;
+    out['qByChapter'] = qByChapter;
+    return out;
+  }
+
+  Future<void> _reattachStoredTestsToTitle(String titleId) async {
+    final prev = await db.query('titles', where: 'id = ?', whereArgs: [titleId], limit: 1);
+    if (prev.isEmpty) return;
+    Map<String, dynamic> payload;
+    try {
+      payload = Map<String, dynamic>.from(jsonDecode(prev.first['payload'] as String) as Map);
+    } catch (_) {
+      return;
+    }
+    if (titleUsesHierarchy(payload, titleId)) {
+      final rows = await db.query(
+        'tests',
+        where: 'title_id = ?',
+        whereArgs: [titleId],
+        orderBy: 'index_num, CAST(id AS INTEGER)',
+      );
+      final next = _attachStoredTestsToHierarchyTitle(payload, titleId, rows);
+      if (identical(next, payload)) return;
+      await db.update(
+        'titles',
+        {'payload': jsonEncode(next)},
+        where: 'id = ?',
+        whereArgs: [titleId],
+      );
+      return;
+    }
+    final stored = await _storedTestIdsForTitle(titleId);
+    final next = _attachTestIdsToFlatTitle(payload, titleId, stored);
+    if (identical(next, payload)) return;
+    await db.update(
+      'titles',
+      {'payload': jsonEncode(next)},
+      where: 'id = ?',
+      whereArgs: [titleId],
+    );
+  }
+
   Future<List<String>> testIdsForTitle(String titleId, Map<String, dynamic>? titlePayload) async {
-    if (titlePayload == null) return [];
-    final ids = allTestIdsForTitlePayload(titlePayload, titleId);
-    if (ids.isNotEmpty) return ids;
-    final chapters = mapsOf(titlePayload['arChapters']);
-    final articles = articleTestGroups(titlePayload);
-    if (chapters.isNotEmpty || articles.isNotEmpty) return [];
-    final rows = await db.query('tests', where: 'title_id = ?', whereArgs: [titleId]);
-    return rows.map((r) => r['id'] as String).toList();
+    if (titlePayload == null) return _storedTestIdsForTitle(titleId);
+    final fromPayload = allTestIdsForTitlePayload(titlePayload, titleId);
+    final stored = await _storedTestIdsForTitle(titleId);
+    return _mergeTestIdLists(stored, fromPayload);
   }
 
   Future<List<String>> testIdsForChapter(String chapterId, Map<String, dynamic>? chapterPayload) async {
@@ -1027,12 +1341,62 @@ class AppDatabase {
     };
   }
 
+  Future<void> _deleteTestsInChapters(List<String> chapterIds) async {
+    if (chapterIds.isEmpty) return;
+    for (final chapterId in chapterIds) {
+      final rows = await db.query('tests', where: 'chapter_id = ?', whereArgs: [chapterId]);
+      for (final row in rows) {
+        final testId = row['id']?.toString() ?? '';
+        if (testId.isEmpty) continue;
+        await db.delete('attempts', where: 'test_id = ?', whereArgs: [testId]);
+        await db.delete('tests', where: 'id = ?', whereArgs: [testId]);
+      }
+    }
+  }
+
   Future<Map<String, int>> importContentSnapshot(Map<String, dynamic> backup) async {
     var laws = 0;
     var titles = 0;
     var testsOfficial = 0;
     var testsCustom = 0;
     var testsSkipped = 0;
+
+    final mergePack = backup['kind']?.toString() == contentPackKind || backup['merge'] == true;
+    final purgeChapterIds = [
+      for (final raw in backup['purge_chapter_ids'] as List? ?? []) raw.toString(),
+    ].where((id) => id.isNotEmpty).toList();
+    await _deleteTestsInChapters(purgeChapterIds);
+    final purgeIds = [
+      for (final raw in backup['purge_law_ids'] as List? ?? []) raw.toString(),
+    ].where((id) => id.isNotEmpty).toList();
+    final preservedTitleTests = <String, List<String>>{};
+    final preservedTestRows = <String, Map<String, Object?>>{};
+    if (mergePack) {
+      for (final lawId in purgeIds) {
+        final titleRows = await db.query('titles', where: 'law_id = ?', whereArgs: [lawId]);
+        for (final row in titleRows) {
+          final titleId = row['id']?.toString() ?? '';
+          if (titleId.isEmpty) continue;
+          try {
+            final existingPayload = Map<String, dynamic>.from(
+              jsonDecode(row['payload'] as String) as Map,
+            );
+            preservedTitleTests[titleId] = allTestIdsForTitlePayload(existingPayload, titleId);
+          } catch (_) {}
+        }
+        final testRows = await db.query('tests', where: 'law_id = ?', whereArgs: [lawId]);
+        for (final row in testRows) {
+          final id = row['id']?.toString() ?? '';
+          if (id.isEmpty) continue;
+          preservedTestRows[id] = Map<String, Object?>.from(row);
+        }
+      }
+    }
+    for (final lawId in purgeIds) {
+      await db.delete('tests', where: 'law_id = ?', whereArgs: [lawId]);
+      await db.delete('titles', where: 'law_id = ?', whereArgs: [lawId]);
+      await db.delete('laws', where: 'id = ?', whereArgs: [lawId]);
+    }
 
     for (final raw in backup['laws'] as List? ?? []) {
       final row = Map<String, dynamic>.from(raw as Map);
@@ -1050,17 +1414,37 @@ class AppDatabase {
       laws++;
     }
 
+    final idsToRestore = <String>{};
+    final importedTitleIds = <String>[];
     for (final raw in backup['titles'] as List? ?? []) {
       final row = Map<String, dynamic>.from(raw as Map);
+      final titleId = row['id'].toString();
+      importedTitleIds.add(titleId);
+      var payload = Map<String, dynamic>.from(row['payload'] as Map? ?? {});
+      if (mergePack) {
+        final prev = await db.query('titles', where: 'id = ?', whereArgs: [titleId], limit: 1);
+        if (prev.isNotEmpty) {
+          try {
+            final existingPayload = Map<String, dynamic>.from(
+              jsonDecode(prev.first['payload'] as String) as Map,
+            );
+            payload = _mergeTitlePayloadOnImport(existingPayload, payload);
+          } catch (_) {}
+        }
+        final preserved = preservedTitleTests[titleId];
+        if (preserved != null && !_replacesTitleOnImport(payload)) {
+          idsToRestore.addAll(_keepPreservedTitleTests(payload, titleId, preserved));
+        }
+      }
       await db.insert(
         'titles',
         {
-          'id': row['id'].toString(),
+          'id': titleId,
           'law_id': row['law_id']?.toString() ?? '',
           'code': row['code']?.toString() ?? '',
           'name': row['name']?.toString() ?? '',
           'order_idx': (row['order_idx'] as num?)?.toInt() ?? 0,
-          'payload': jsonEncode(row['payload'] ?? {}),
+          'payload': jsonEncode(payload),
         },
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
@@ -1084,13 +1468,55 @@ class AppDatabase {
       }
     }
 
+    for (final id in idsToRestore) {
+      final row = preservedTestRows[id];
+      if (row == null) continue;
+      final existing = await db.query(
+        'tests',
+        columns: ['id'],
+        where: 'id = ?',
+        whereArgs: [id],
+        limit: 1,
+      );
+      if (existing.isNotEmpty) continue;
+      await db.insert('tests', row);
+      final source = row['source']?.toString() ?? testSourceOfficial;
+      if (source == testSourceCustom) {
+        testsCustom++;
+      } else {
+        testsOfficial++;
+      }
+    }
+
+    if (mergePack) {
+      for (final titleId in importedTitleIds) {
+        await _reattachStoredTestsToTitle(titleId);
+      }
+    }
+
     final meta = backup['sync_meta'] as Map<String, dynamic>? ?? {};
     final qByLaw = meta['q_by_law'];
     if (qByLaw != null) {
-      await setSyncMeta('q_by_law', jsonEncode(qByLaw));
+      final incoming = Map<String, dynamic>.from(qByLaw as Map);
+      final existingRaw = await getSyncMeta('q_by_law');
+      Map<String, dynamic> existing = {};
+      if (existingRaw != null && existingRaw.isNotEmpty) {
+        try {
+          existing = Map<String, dynamic>.from(jsonDecode(existingRaw) as Map);
+        } catch (_) {}
+      }
+      final merge = backup['kind']?.toString() == contentPackKind ||
+          backup['merge'] == true ||
+          (existing.isNotEmpty && incoming.length < existing.length);
+      if (merge && existing.isNotEmpty) {
+        existing.addAll(incoming);
+        await setSyncMeta('q_by_law', jsonEncode(existing));
+      } else {
+        await setSyncMeta('q_by_law', jsonEncode(incoming));
+      }
     }
     final questionCount = meta['question_count'];
-    if (questionCount != null) {
+    if (questionCount != null && !mergePack) {
       await setSyncMeta('question_count', questionCount.toString());
     } else {
       await _invalidateQuestionCountCache();

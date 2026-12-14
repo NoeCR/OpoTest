@@ -177,7 +177,7 @@ class _FailedQuestionsExportScreenState extends State<FailedQuestionsExportScree
         children: [
           const GradientHeader(
             title: 'Exportar fallos',
-            subtitle: 'Informe HTML para estudiar en el navegador',
+            subtitle: 'Pregunta, respuesta correcta, nota y texto legal',
             showBack: true,
           ),
           Expanded(

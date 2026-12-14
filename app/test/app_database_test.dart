@@ -202,6 +202,21 @@ void main() {
       expect(ids.toSet(), {'5001', '5002'});
     });
 
+    test('testIdsForTitle une tests en BD aunque qByTitle solo liste uno', () async {
+      await db.upsertOfficialTest(sampleTestJson(id: '91017', lawId: '62', titleId: '9108'));
+      await db.upsertOfficialTest(sampleTestJson(id: '91018', lawId: '62', titleId: '9108'));
+      await db.upsertOfficialTest(sampleTestJson(id: '91019', lawId: '62', titleId: '9108'));
+      final payload = {
+        'qByTitle': {
+          '9108': {'mainLevel': ['91019'], 'subLevel': []},
+        },
+        'arChapters': [],
+        'qByChapter': {},
+      };
+      final ids = await db.testIdsForTitle('9108', payload);
+      expect(ids, containsAll(['91017', '91018', '91019']));
+    });
+
     test('testIdsGroupedByLaw agrupa tests por ley', () async {
       await db.upsertOfficialTest(sampleTestJson(id: '6001', lawId: '10'));
       await db.upsertOfficialTest(sampleTestJson(id: '6002', lawId: '10'));

@@ -135,7 +135,7 @@ class _MarkedQuestionStudyScreenState extends State<MarkedQuestionStudyScreen> {
                     '${_question.order}. ${_question.text}',
                     style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, height: 1.35),
                   ),
-                  if (_question.clarificationHtml.isNotEmpty)
+                  if (_question.hasStudyMaterial)
                     Align(
                       alignment: Alignment.centerLeft,
                       child: TextButton.icon(
@@ -146,7 +146,7 @@ class _MarkedQuestionStudyScreenState extends State<MarkedQuestionStudyScreen> {
                           shape: const RoundedRectangleBorder(
                             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
                           ),
-                          builder: (_) => ClarificationSheet(html: _question.clarificationHtml),
+                          builder: (_) => ClarificationSheet(html: _question.studyHtml),
                         ),
                         icon: const Icon(Icons.info_outline, size: 18),
                         label: const Text('Nota aclaratoria'),
@@ -158,11 +158,12 @@ class _MarkedQuestionStudyScreenState extends State<MarkedQuestionStudyScreen> {
           ),
           const SizedBox(height: 12),
           for (var i = 0; i < _question.answers.length; i++)
-            _StudyAnswerTile(
-              text: _question.answers[i],
-              state: _answerState(i + 1),
-              onTap: () => setState(() => _selectedOption = i + 1),
-            ),
+            if (_question.answers[i].trim().isNotEmpty)
+              _StudyAnswerTile(
+                text: _question.answers[i],
+                state: _answerState(i + 1),
+                onTap: () => setState(() => _selectedOption = i + 1),
+              ),
           if (_selectedOption == null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
