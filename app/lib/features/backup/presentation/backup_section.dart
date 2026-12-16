@@ -48,7 +48,7 @@ class _BackupSectionState extends State<BackupSection> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Exporta o importa temario y progreso. Un paquete JSON de DAVANTE sustituye el bloque antiguo T4-DAVANTE y conserva los tests de Presenciales (ahora agrupados por tema: Tema 1, Tema 2, etc.).',
+            'Exporta o importa temario y progreso. Importar temario añade o actualiza tests y nunca borra los que ya tienes; para quitar uno, mantén pulsada su tarjeta y elige Eliminar.',
             style: TextStyle(color: Colors.black.withValues(alpha: 0.55), height: 1.35),
           ),
           if (_busy) ...[
