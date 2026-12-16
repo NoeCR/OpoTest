@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -18,6 +20,7 @@ import 'features/profile_sync/application/profile_sync_service.dart';
 import 'features/profile_sync/data/profile_sync_repository_factory.dart';
 import 'features/profile_sync/data/profile_sync_settings.dart';
 import 'features/random_tests/application/random_test_service.dart';
+import 'features/scheduled_backup/application/scheduled_backup_service.dart';
 import 'features/temario_search/application/temario_search_service.dart';
 import 'features/weak_points/application/weak_points_service.dart';
 import 'services/test_preferences.dart';
@@ -52,6 +55,11 @@ Future<void> main() async {
   final dailyStreakService = DailyStreakService(db);
   final temarioSearchService = TemarioSearchService(db);
   final weakPointsService = WeakPointsService(db);
+  final scheduledBackupService = ScheduledBackupService(
+    contentRepository: ContentBackupRepositoryImpl(db),
+    progressRepository: ProgressBackupRepositoryImpl(db),
+  );
+  await scheduledBackupService.load();
   runApp(
     MultiProvider(
       providers: [
@@ -69,8 +77,23 @@ Future<void> main() async {
         Provider<WeakPointsService>.value(value: weakPointsService),
         ChangeNotifierProvider<TestPreferences>.value(value: testPrefs),
         ChangeNotifierProvider<AppState>.value(value: state),
+        ChangeNotifierProvider<ScheduledBackupService>.value(value: scheduledBackupService),
       ],
       child: const OpoTestApp(),
     ),
   );
+  unawaited(_runStartupBackups(scheduledBackupService));
+}
+
+Future<void> _runStartupBackups(ScheduledBackupService service) async {
+  // Deja pintar la primera pantalla antes de leer toda la base.
+  await Future<void>.delayed(const Duration(seconds: 3));
+  final results = await service.runDue();
+  if (results.isEmpty) return;
+  final failed = results.where((r) => !r.ok).toList();
+  final message = failed.isEmpty
+      ? 'Copia automática guardada: ${results.map((r) => r.kind.label.toLowerCase()).join(' y ')}.'
+      : 'La copia automática falló (${failed.map((r) => r.kind.label.toLowerCase()).join(' y ')}). '
+          'Revisa Configuración › Copias automáticas.';
+  appMessengerKey.currentState?.showSnackBar(SnackBar(content: Text(message)));
 }

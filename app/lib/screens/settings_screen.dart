@@ -9,6 +9,7 @@ import '../features/failed_questions_export/application/failed_questions_export_
 import '../features/failed_questions_export/domain/failed_questions_reminder.dart';
 import '../features/failed_questions_export/presentation/clear_failed_questions_dialog.dart';
 import '../features/profile_sync/application/profile_sync_service.dart';
+import '../features/scheduled_backup/presentation/scheduled_backup_section.dart';
 import '../features/test_actions/presentation/hidden_tests_screen.dart';
 import '../navigation/app_navigation.dart';
 import '../services/content_importer.dart';
@@ -331,6 +332,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ],
                   ),
                 ),
+                const SizedBox(height: 12),
+                ScheduledBackupSection(onChanged: (message) => setState(() => status = message)),
                 const SizedBox(height: 12),
                 BackupSection(onChanged: (message) => setState(() => status = message)),
                 const SizedBox(height: 12),

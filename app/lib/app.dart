@@ -6,6 +6,9 @@ import '../theme/app_theme.dart';
 import 'screens/main_shell.dart';
 import 'screens/users_screen.dart';
 
+/// Para avisos que no nacen de una pantalla concreta (p. ej. copias automáticas al arrancar).
+final appMessengerKey = GlobalKey<ScaffoldMessengerState>();
+
 class OpoTestApp extends StatelessWidget {
   const OpoTestApp({super.key});
 
@@ -13,6 +16,7 @@ class OpoTestApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'OpoTest',
+      scaffoldMessengerKey: appMessengerKey,
       theme: AppTheme.light(),
       home: const _RootGate(),
       debugShowCheckedModeBanner: false,
