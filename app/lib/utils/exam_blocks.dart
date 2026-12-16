@@ -144,7 +144,7 @@ class ExamBlockGrouping {
   }) {
     final labels = [for (final s in blockSections) s.label];
     final blockPart = labels.isEmpty ? 'todos los bloques' : labels.join(', ');
-    return '$totalExams examen${totalExams == 1 ? '' : 'es'} · $blockPart';
+    return '${totalExams == 1 ? '1 examen' : '$totalExams exámenes'} · $blockPart';
   }
 
   static Future<_FinalsTitle?> _findFinalsTitle(AppDatabase db, String lawId) async {
