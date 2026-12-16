@@ -6,6 +6,9 @@ Este formato sigue una estructura inspirada en [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+### Added
+- Copias automáticas en Configuración: eliges una carpeta y, para progreso y temario por separado, la frecuencia (cada día, semana o mes) y cuántas copias guardar. Al abrir la app se hacen las que han vencido, se borran las más antiguas y un aviso confirma el resultado. En Android, la carpeta debe estar dentro de Documentos o Descargas.
+
 ---
 
 ## [1.22.0] - 2026-12-16
