@@ -42,7 +42,7 @@ class ExamBlockGrouping {
     final labels = {for (final c in chapters) c.id: c.label};
     final order = [for (final c in chapters) c.id];
 
-    final rows = await db.query(
+    final rows = await AppDatabase.db.query(
       'tests',
       columns: ['id', 'chapter_id', 'name'],
       where: 'id IN (${List.filled(examIds.length, '?').join(',')})',
