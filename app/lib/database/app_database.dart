@@ -830,6 +830,65 @@ class AppDatabase {
     return out;
   }
 
+  /// Exámenes sin `chapter_id` pasan al capítulo indicado (p. ej. Bloque 1 al importar estructura nueva).
+  Future<void> _assignOrphanExamsToChapter({
+    required String lawId,
+    required String chapterId,
+  }) async {
+    final titleId = await _titleIdContainingChapter(chapterId);
+    if (titleId == null) return;
+
+    final where = StringBuffer('type = ? AND (chapter_id IS NULL OR chapter_id = ? OR chapter_id = ?)');
+    final args = <Object?>['exam', '', '0'];
+    if (lawId.isNotEmpty) {
+      where.write(' AND law_id = ?');
+      args.add(lawId);
+    }
+    final rows = await db.query('tests', where: where.toString(), whereArgs: args);
+    if (rows.isEmpty) return;
+
+    for (final row in rows) {
+      final id = row['id']?.toString() ?? '';
+      if (id.isEmpty) continue;
+      Map<String, dynamic> payload;
+      try {
+        payload = Map<String, dynamic>.from(jsonDecode(row['payload'] as String) as Map);
+      } catch (_) {
+        continue;
+      }
+      final testMap = Map<String, dynamic>.from(payload['test'] as Map? ?? {});
+      testMap['idTitle'] = titleId;
+      testMap['idChapter'] = chapterId;
+      payload['test'] = testMap;
+      await db.update(
+        'tests',
+        {
+          'title_id': titleId,
+          'chapter_id': chapterId,
+          'payload': jsonEncode(payload),
+        },
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+    }
+    await _reattachStoredTestsToTitle(titleId);
+  }
+
+  Future<String?> _titleIdContainingChapter(String chapterId) async {
+    final rows = await db.query('titles');
+    for (final row in rows) {
+      try {
+        final payload = jsonDecode(row['payload'] as String) as Map<String, dynamic>;
+        for (final ch in mapsOf(payload['arChapters'])) {
+          if (ch['id']?.toString() == chapterId) {
+            return row['id']?.toString();
+          }
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
   Future<void> _reattachStoredTestsToTitle(String titleId) async {
     final prev = await db.query('titles', where: 'id = ?', whereArgs: [titleId], limit: 1);
     if (prev.isEmpty) return;
@@ -1738,6 +1797,12 @@ class AppDatabase {
       for (final titleId in importedTitleIds) {
         await _reattachStoredTestsToTitle(titleId);
       }
+    }
+
+    final orphanChapter = backup['assign_orphan_exams_to_chapter_id']?.toString();
+    if (mergePack && orphanChapter != null && orphanChapter.isNotEmpty) {
+      final orphanLaw = backup['assign_orphan_exams_law_id']?.toString() ?? '';
+      await _assignOrphanExamsToChapter(lawId: orphanLaw, chapterId: orphanChapter);
     }
 
     final meta = backup['sync_meta'] as Map<String, dynamic>? ?? {};

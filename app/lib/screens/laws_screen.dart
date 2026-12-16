@@ -15,6 +15,7 @@ import '../services/test_launcher.dart';
 import '../state/app_state.dart';
 import '../state/progress_reload.dart';
 import '../theme/app_theme.dart';
+import '../utils/exam_blocks.dart';
 import '../utils/law_sort.dart';
 import '../utils/qmap.dart';
 import '../widgets/app_decorations.dart';
@@ -383,6 +384,7 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
   List<Map<String, dynamic>> _titles = [];
   Map<String, List<String>> _titleTestIds = {};
   List<String> _examIds = [];
+  List<ExamBlockSection>? _examSections;
   List<String> _officialIds = [];
   List<String> _ownIds = [];
   List<String> _lawTestIds = [];
@@ -418,6 +420,11 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
     }
     final lawTestIds = await db.testIdsForLawType(widget.lawId, ContentKind.tests.dbType);
     final examIds = await db.testIdsForLawType(widget.lawId, ContentKind.exams.dbType);
+    final examSections = await ExamBlockGrouping.sectionsForLaw(
+      db: db,
+      lawId: widget.lawId,
+      examIds: examIds,
+    );
     final officialIds = await db.testIdsForLawType(widget.lawId, ContentKind.official.dbType);
     final ownIds = await db.testIdsForLawSource(widget.lawId, AppDatabase.testSourceCustom);
     final attempted = userId == null ? <String>{} : await db.attemptedTestIds(userId);
@@ -437,6 +444,7 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
       _titleTestIds = titleTestIds;
       _lawTestIds = lawTestIds;
       _examIds = examIds;
+      _examSections = examSections;
       _officialIds = officialIds;
       _ownIds = ownIds;
       _attempted = attempted;
@@ -497,6 +505,22 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
     await TestLauncher.start(context, testId: testId);
     if (mounted) await _load();
   }
+
+  Future<void> _openExamSection(ExamBlockSection section) async {
+    await context.pushPage(
+      TitleTestsScreen(
+        lawId: widget.lawId,
+        titleId: section.key,
+        headerTitle: section.label,
+        headerSubtitle: section.subtitle,
+        testIds: section.testIds,
+      ),
+    );
+    if (mounted) await _load();
+  }
+
+  ProgressCounts _sectionProgress(List<String> ids) =>
+      progressCounts([for (final id in ids) if (!_hidden.contains(id)) id], _attempted);
 
   int get _testsTabCount {
     if (_lawTestIds.isNotEmpty && _titles.isEmpty) return _lawTestIds.length;
@@ -570,6 +594,33 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
     if (_loading) return const Center(child: CircularProgressIndicator());
 
     if (_kind == ContentKind.exams) {
+      final sections = _examSections;
+      if (sections != null && sections.isNotEmpty) {
+        return ListView.builder(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+          itemCount: sections.length,
+          itemBuilder: (context, i) {
+            final section = sections[i];
+            final visible = [
+              for (final id in section.testIds)
+                if (!_hidden.contains(id)) id,
+            ];
+            final disabled = visible.isEmpty;
+            return Padding(
+              padding: EdgeInsets.only(bottom: i == sections.length - 1 ? 0 : 10),
+              child: Opacity(
+                opacity: disabled ? 0.55 : 1,
+                child: TopicProgressCard(
+                  title: section.label,
+                  footerLabel: section.subtitle ?? '${visible.length} exámenes',
+                  progress: _sectionProgress(section.testIds),
+                  onTap: disabled ? () {} : () => _openExamSection(section),
+                ),
+              ),
+            );
+          },
+        );
+      }
       return TestPickerGrid(
         ids: _examIds,
         stats: _stats,
