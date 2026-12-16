@@ -151,8 +151,8 @@ void _stripChapterIdsFromTitleLevels(Map<String, dynamic> qByTitle, Set<String> 
 }
 
 bool _replacesTitleOnImport(Map<String, dynamic> incoming) {
-  final flag = incoming['replace_on_import'];
-  return flag == true || flag?.toString() == 'true';
+  // Obsoleto: los packs ya no pueden sustituir un título entero al importar.
+  return false;
 }
 
 /// En importaciones parciales (`merge: true`), une listas de tests del título y capítulos sin borrar los ya presentes.
@@ -160,8 +160,8 @@ Map<String, dynamic> _mergeTitlePayloadOnImport(
   Map<String, dynamic> existing,
   Map<String, dynamic> incoming,
 ) {
-  if (_replacesTitleOnImport(incoming)) return Map<String, dynamic>.from(incoming);
   final out = Map<String, dynamic>.from(incoming);
+  out.remove('replace_on_import');
   out['qByTitle'] = _mergeQMaps(existing['qByTitle'], incoming['qByTitle']);
   out['qByChapter'] = _mergeQMaps(existing['qByChapter'], incoming['qByChapter']);
   out['arChapters'] = _mergeChapterArrays(existing['arChapters'], incoming['arChapters']);
@@ -269,6 +269,15 @@ class AppDatabase {
     databaseFactory = databaseFactoryFfi;
     await disposeForTest();
     _db = await _openDatabase(inMemoryDatabasePath);
+  }
+
+  /// Abre un `opotest.db` existente (copia de tablet/PC) para exportar backups.
+  @visibleForTesting
+  static Future<void> initFromFileForTest(String filePath) async {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+    await disposeForTest();
+    _db = await _openDatabase(filePath);
   }
 
   @visibleForTesting
@@ -1565,19 +1574,6 @@ class AppDatabase {
     };
   }
 
-  Future<void> _deleteTestsInChapters(List<String> chapterIds) async {
-    if (chapterIds.isEmpty) return;
-    for (final chapterId in chapterIds) {
-      final rows = await db.query('tests', where: 'chapter_id = ?', whereArgs: [chapterId]);
-      for (final row in rows) {
-        final testId = row['id']?.toString() ?? '';
-        if (testId.isEmpty) continue;
-        await db.delete('attempts', where: 'test_id = ?', whereArgs: [testId]);
-        await db.delete('tests', where: 'id = ?', whereArgs: [testId]);
-      }
-    }
-  }
-
   Future<Map<String, int>> importContentSnapshot(Map<String, dynamic> backup) async {
     var laws = 0;
     var titles = 0;
@@ -1587,10 +1583,8 @@ class AppDatabase {
 
     final mergePack = backup['kind']?.toString() == contentPackKind || backup['merge'] == true;
     final localEditedRows = await db.query('tests', where: 'edited = 1');
-    final purgeChapterIds = [
-      for (final raw in backup['purge_chapter_ids'] as List? ?? []) raw.toString(),
-    ].where((id) => id.isNotEmpty).toList();
-    await _deleteTestsInChapters(purgeChapterIds);
+    // `purge_chapter_ids` en backups antiguos se ignora: importar un pack no debe borrar tests
+    // de otros capítulos (usar la gestión de tests en la app si hace falta vaciar un bloque).
     final purgeIds = [
       for (final raw in backup['purge_law_ids'] as List? ?? []) raw.toString(),
     ].where((id) => id.isNotEmpty).toList();

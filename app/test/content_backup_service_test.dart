@@ -543,7 +543,7 @@ void main() {
       expect((qByChapter['9195'] as Map)['mainLevel'], ['91007']);
     });
 
-    test('replace_on_import sustituye Presenciales y deja fuera los tests de Campus', () async {
+    test('replace_on_import en el pack ya no sustituye Presenciales (siempre merge)', () async {
       await db.importLawIndex({
         'laws': [
           {'id': '62', 'code': 'DAVANTE', 'name_es': 'DAVANTE', 'order': '32'},
@@ -617,10 +617,10 @@ void main() {
       final row = await AppDatabase.db.query('titles', where: 'id = ?', whereArgs: ['9190']);
       final payload = jsonDecode(row.first['payload'] as String) as Map<String, dynamic>;
       final chapters = (payload['arChapters'] as List).map((e) => (e as Map)['id']).toList();
-      expect(chapters, ['9193', '9195']);
+      expect(chapters, containsAll(['9191', '9193', '9195']));
       final qByChapter = payload['qByChapter'] as Map;
-      expect(qByChapter.containsKey('9191'), isFalse);
-      expect((qByChapter['9193'] as Map)['mainLevel'], ['91009']);
+      expect((qByChapter['9191'] as Map)['mainLevel'], ['91001']);
+      expect((qByChapter['9193'] as Map)['mainLevel'], containsAll(['91003', '91009']));
       expect((qByChapter['9195'] as Map)['mainLevel'], ['91007']);
     });
 
@@ -695,7 +695,7 @@ void main() {
       expect(visible, containsAll(allIds));
     });
 
-    test('purge_chapter_ids borra tests del capítulo y deja la jerarquía vacía', () async {
+    test('purge_chapter_ids en el pack ya no borra tests del capítulo', () async {
       await db.importLawIndex({
         'laws': [
           {'id': '62', 'code': 'DAVANTE', 'name_es': 'DAVANTE', 'order': '32'},
@@ -796,12 +796,120 @@ void main() {
 
       await ContentBackupRepositoryImpl(db).importPayload(pack);
       final refuerzo = await AppDatabase.db.query('tests', where: 'chapter_id = ?', whereArgs: ['9291']);
-      expect(refuerzo, isEmpty);
+      expect(refuerzo.length, 2);
       final row = await AppDatabase.db.query('titles', where: 'id = ?', whereArgs: ['9151']);
       final payload = jsonDecode(row.first['payload'] as String) as Map<String, dynamic>;
       final qByChapter = payload['qByChapter'] as Map;
-      expect((qByChapter['9291'] as Map)['mainLevel'], isEmpty);
       expect((qByChapter['9281'] as Map)['mainLevel'], ['92001']);
+    });
+
+    test('merge parcial refuerzo Bloque 2 sin replace_on_import conserva academia', () async {
+      await db.importLawIndex({
+        'laws': [
+          {'id': '62', 'code': 'DAVANTE', 'name_es': 'DAVANTE', 'order': '32'},
+        ],
+        'qByLawNew': {'62': {}},
+      });
+      await AppDatabase.db.insert('titles', {
+        'id': '9151',
+        'law_id': '62',
+        'code': 'Bloque 2',
+        'name': 'Bloque 2',
+        'order_idx': 11,
+        'payload': jsonEncode({
+          'title': {'id': '9151', 'idLaw': '62'},
+          'arChapters': [
+            {'id': '9281', 'idTitle': '9151', 'code': 'Tema 1', 'order': '1'},
+            {'id': '9282', 'idTitle': '9151', 'code': 'Tema 2', 'order': '2'},
+            {'id': '9291', 'idTitle': '9151', 'code': 'Tema 1 Refuerzo', 'order': '10'},
+          ],
+          'qByTitle': {
+            '9151': {'mainLevel': <String>[], 'subLevel': <String>[]},
+          },
+          'qByChapter': {
+            '9281': {'mainLevel': ['92001'], 'subLevel': <String>[]},
+            '9282': {'mainLevel': ['92004'], 'subLevel': <String>[]},
+            '9291': {'mainLevel': <String>[], 'subLevel': <String>[]},
+          },
+        }),
+      });
+      for (final entry in [
+        ('92001', '9281'),
+        ('92004', '9282'),
+      ]) {
+        await AppDatabase.db.insert('tests', {
+          'id': entry.$1,
+          'law_id': '62',
+          'title_id': '9151',
+          'chapter_id': entry.$2,
+          'section_id': '0',
+          'article_id': '0',
+          'name': entry.$1,
+          'type': 'test',
+          'source': 'official',
+          'index_num': 0,
+          'payload': jsonEncode(sampleTestJson(id: entry.$1, lawId: '62', titleId: '9151')),
+        });
+      }
+
+      final pack = {
+        'app': 'opotest',
+        'kind': 'content_backup',
+        'version': 1,
+        'merge': true,
+        'laws': [
+          {
+            'id': '62',
+            'code': 'DAVANTE',
+            'name': 'DAVANTE',
+            'order_idx': 32,
+            'payload': {'id': '62', 'code': 'DAVANTE'},
+          },
+        ],
+        'titles': [
+          {
+            'id': '9151',
+            'law_id': '62',
+            'code': 'Bloque 2',
+            'name': 'Bloque 2',
+            'order_idx': 11,
+            'payload': {
+              'title': {'id': '9151', 'idLaw': '62'},
+              'arChapters': [
+                {'id': '9291', 'idTitle': '9151', 'code': 'Tema 1 Refuerzo', 'order': '10'},
+              ],
+              'qByTitle': {
+                '9151': {'mainLevel': <String>[], 'subLevel': <String>[]},
+              },
+              'qByChapter': {
+                '9291': {'mainLevel': ['92090'], 'subLevel': <String>[]},
+              },
+            },
+          },
+        ],
+        'tests': [
+          {
+            'id': '92090',
+            'law_id': '62',
+            'title_id': '9151',
+            'chapter_id': '9291',
+            'source': 'official',
+            'payload': sampleTestJson(id: '92090', lawId: '62', titleId: '9151'),
+          },
+        ],
+      };
+
+      await ContentBackupRepositoryImpl(db).importPayload(pack);
+      final row = await AppDatabase.db.query('titles', where: 'id = ?', whereArgs: ['9151']);
+      final payload = jsonDecode(row.first['payload'] as String) as Map<String, dynamic>;
+      final chapters = (payload['arChapters'] as List).map((e) => (e as Map)['id']).toList();
+      expect(chapters, containsAll(['9281', '9282', '9291']));
+      final qByChapter = payload['qByChapter'] as Map;
+      expect((qByChapter['9281'] as Map)['mainLevel'], ['92001']);
+      expect((qByChapter['9282'] as Map)['mainLevel'], ['92004']);
+      expect((qByChapter['9291'] as Map)['mainLevel'], ['92090']);
+      final tema2 = await AppDatabase.db.query('tests', where: 'id = ?', whereArgs: ['92004']);
+      expect(tema2, isNotEmpty);
     });
   });
 }

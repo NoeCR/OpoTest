@@ -164,7 +164,7 @@ void main() {
       expect(await db.getTestName('1001'), 'Mío');
     });
 
-    test('un pack que purga el capítulo conserva la versión editada', () async {
+    test('purge_chapter_ids ignorado: conserva versión editada del test', () async {
       final json = sampleTestJson(id: '1001', name: 'Original');
       (json['test'] as Map)['idChapter'] = '500';
       await db.upsertOfficialTest(json);
