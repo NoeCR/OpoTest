@@ -6,11 +6,20 @@ Este formato sigue una estructura inspirada en [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+---
+
+## [1.22.0] - 2026-12-16
+
 ### Added
+- En Exportar fallos y en Configuración se pueden limpiar los fallos acumulados para empezar de cero; la limpieza también se propaga con la sincronización de perfil.
 - Mantener pulsada una tarjeta de test (o clic derecho en escritorio) abre un menú con: añadir o quitar de favoritos (estrella en la tarjeta), ver detalles (nombre, ubicación, preguntas, origen y notas), editar y eliminar.
 - Editar sirve para tests importados y propios: nombre, enunciados, respuestas, solución y aclaraciones, y añadir o borrar preguntas. Se conserva el texto legal de cada pregunta, las marcas y respuestas guardadas se recolocan, y reimportar el pack no pisa tus cambios.
 - Eliminar oculta el test de listas, aleatorios y buscador sin borrar el historial; se puede deshacer al momento o restaurar en Configuración › Tests eliminados. Reimportar el pack no lo vuelve a mostrar.
 - Favoritos y tests eliminados viajan en las copias de seguridad; los favoritos, también en la sincronización de perfil.
+
+### Changed
+- Importar varios packs seguidos conserva los capítulos y tests que ya había; cada pregunta muestra su texto legal de referencia y se admiten packs antiguos con una clave por pregunta.
+- Importar contenido **siempre fusiona** el temario: `purge_chapter_ids` y `replace_on_import` en packs antiguos ya no borran ni sustituyen capítulos enteros. Para vaciar o retirar tests, usar Eliminar en la app.
 
 ---
 
