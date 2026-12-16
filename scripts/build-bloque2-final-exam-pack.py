@@ -12,6 +12,7 @@ QUESTIONS_SRC = ROOT / "content-packs" / "davante" / "bloque2-test-general-tema2
 TITLE_FINALS = "9160"
 CHAPTER_B1 = "9161"
 CHAPTER_B2 = "9162"
+CHAPTER_B3 = "9163"  # reservado (sin tests); convención 9160 + N
 TEST_ID = "926200"
 LAW_ID = "62"
 
@@ -106,6 +107,13 @@ def main() -> None:
                             "name_es": "Temario Bloque 2",
                             "order": "2",
                         },
+                        {
+                            "id": CHAPTER_B3,
+                            "idTitle": TITLE_FINALS,
+                            "code": "Bloque 3",
+                            "name_es": "Temario Bloque 3 (reservado)",
+                            "order": "3",
+                        },
                     ],
                     "qByTitle": {
                         TITLE_FINALS: {"mainLevel": [], "subLevel": []},
@@ -113,6 +121,7 @@ def main() -> None:
                     "qByChapter": {
                         CHAPTER_B1: {"mainLevel": [], "subLevel": []},
                         CHAPTER_B2: {"mainLevel": [TEST_ID], "subLevel": []},
+                        CHAPTER_B3: {"mainLevel": [], "subLevel": []},
                     },
                 },
             }

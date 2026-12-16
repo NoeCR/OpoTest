@@ -605,13 +605,17 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
               for (final id in section.testIds)
                 if (!_hidden.contains(id)) id,
             ];
+            final disabled = visible.isEmpty;
             return Padding(
               padding: EdgeInsets.only(bottom: i == sections.length - 1 ? 0 : 10),
-              child: TopicProgressCard(
-                title: section.label,
-                footerLabel: section.subtitle ?? '${visible.length} exámenes',
-                progress: _sectionProgress(section.testIds),
-                onTap: visible.isEmpty ? () {} : () => _openExamSection(section),
+              child: Opacity(
+                opacity: disabled ? 0.55 : 1,
+                child: TopicProgressCard(
+                  title: section.label,
+                  footerLabel: section.subtitle ?? '${visible.length} exámenes',
+                  progress: _sectionProgress(section.testIds),
+                  onTap: disabled ? () {} : () => _openExamSection(section),
+                ),
               ),
             );
           },
