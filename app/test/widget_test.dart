@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opotest/models/test_stats.dart';
@@ -91,6 +92,58 @@ void main() {
         contains('Test 05'),
       );
       expect(semantics.label, contains('75%'));
+    });
+
+    testWidgets('pulsación larga y clic derecho abren las acciones', (tester) async {
+      var actions = 0;
+      var taps = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 180,
+              height: 200,
+              child: TestPickerCard(
+                index: 2,
+                stats: const TestStats(),
+                onTap: () => taps++,
+                onLongPress: () => actions++,
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.longPress(find.byType(TestPickerCard));
+      await tester.tap(find.byType(TestPickerCard), buttons: kSecondaryButton);
+      await tester.pumpAndSettle();
+
+      expect(actions, 2);
+      expect(taps, 0);
+    });
+
+    testWidgets('muestra estrella solo si es favorito', (tester) async {
+      Widget card({required bool favorite}) => MaterialApp(
+            home: Scaffold(
+              body: SizedBox(
+                width: 180,
+                height: 200,
+                child: TestPickerCard(
+                  index: 1,
+                  stats: const TestStats(),
+                  isFavorite: favorite,
+                  onTap: () {},
+                ),
+              ),
+            ),
+          );
+
+      await tester.pumpWidget(card(favorite: false));
+      expect(find.byIcon(Icons.star_rounded), findsNothing);
+
+      await tester.pumpWidget(card(favorite: true));
+      expect(find.byIcon(Icons.star_rounded), findsOneWidget);
+      expect(tester.getSemantics(find.byType(TestPickerCard)).label, contains('favorito'));
     });
   });
 }

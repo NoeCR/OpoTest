@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../database/app_database.dart';
+import '../features/test_actions/presentation/test_actions_sheet.dart';
 import '../models/test_stats.dart';
 import '../services/test_launcher.dart';
 import '../state/app_state.dart';
@@ -35,6 +36,7 @@ class TitleTestsScreen extends StatefulWidget {
 class _TitleTestsScreenState extends State<TitleTestsScreen> with ProgressReload {
   List<String> _ids = [];
   Map<String, TestStats> _stats = {};
+  Set<String> _favorites = {};
   bool _loading = true;
 
   @override
@@ -45,22 +47,20 @@ class _TitleTestsScreenState extends State<TitleTestsScreen> with ProgressReload
 
   @override
   void onProgressChanged() {
-    if (_ids.isEmpty) {
-      _load();
-    } else {
-      _reloadStats();
-    }
+    _load();
   }
 
   Future<void> _load() async {
     final db = context.read<AppDatabase>();
     final userId = context.read<AppState>().activeUser!.id;
-    final ids = await _loadTestIds(db);
+    final ids = await db.withoutHiddenTests(await _loadTestIds(db));
     final stats = await db.statsForTests(userId, ids);
+    final favorites = await db.favoriteTestIds(userId);
     if (!mounted) return;
     setState(() {
       _ids = ids;
       _stats = stats;
+      _favorites = favorites;
       _loading = false;
     });
   }
@@ -121,7 +121,9 @@ class _TitleTestsScreenState extends State<TitleTestsScreen> with ProgressReload
               child: TestPickerGrid(
                 ids: _ids,
                 stats: _stats,
+                favorites: _favorites,
                 onOpen: _openTest,
+                onActions: (id, index) => showTestActionsSheet(context, testId: id, displayIndex: index),
               ),
             ),
         ],

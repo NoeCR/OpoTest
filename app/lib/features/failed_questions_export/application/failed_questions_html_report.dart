@@ -63,6 +63,7 @@ class FailedQuestionsHtmlReport {
       ..writeln('<p class="when">Fallada el ${_esc(_stamp(item.failedAt.toLocal()))}</p>')
       ..writeln('<ol class="options">');
     for (var i = 0; i < q.answers.length; i++) {
+      if (q.answers[i].trim().isEmpty) continue;
       final option = i + 1;
       final letter = String.fromCharCode(64 + option);
       final classes = <String>[];
@@ -81,6 +82,13 @@ class FailedQuestionsHtmlReport {
         ..writeln('<div class="note">')
         ..writeln('<h3>Nota aclaratoria</h3>')
         ..writeln(q.clarificationHtml)
+        ..writeln('</div>');
+    }
+    if (q.sourceHtml.trim().isNotEmpty) {
+      buffer
+        ..writeln('<div class="source">')
+        ..writeln('<h3>Texto del que sale la respuesta</h3>')
+        ..writeln(q.sourceHtml)
         ..writeln('</div>');
     }
     buffer.writeln('</article>');
@@ -119,6 +127,7 @@ h2 { font-size: 18px; margin: 0 0 8px; }
 .options li.yours:not(.correct) { background: #fdecea; }
 .letter { display: inline-block; width: 1.4em; font-weight: 700; }
 .note { background: #f8f5ff; padding: 12px; border-radius: 8px; margin-top: 12px; }
-.note h3 { margin: 0 0 8px; font-size: 14px; }
+.note h3, .source h3 { margin: 0 0 8px; font-size: 14px; }
+.source { background: #f3f6fb; padding: 12px; border-radius: 8px; margin-top: 12px; border-left: 3px solid #3d5a80; }
 ''';
 }

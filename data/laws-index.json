@@ -309,6 +309,16 @@
       "publish": "YES",
       "name_es": "Ley 53/1984, de 26 de diciembre, de Incompatibilidades del Personal al Servicio de las Administraciones Públicas",
       "acronim_es": "Ley 53/1984 - Incompatibilidades"
+    },
+    {
+      "id": "62",
+      "code": "DAVANTE",
+      "ordinal": "DAVANTE",
+      "order": "32",
+      "order_def": "AAA32",
+      "publish": "YES",
+      "name_es": "DAVANTE — Temas 1 a 6 y tests presenciales",
+      "acronim_es": "DAVANTE"
     }
   ],
   "qByLawNew": {
@@ -1412,6 +1422,36 @@
         ]
       },
       "subLevel": [],
+      "userDone": 0,
+      "recent": 0
+    },
+    "62": {
+      "mainLevel": {
+        "test": []
+      },
+      "subLevel": [
+          "91001",
+          "91002",
+          "91003",
+          "91005",
+          "91006",
+          "91007",
+          "91008",
+          "91010",
+          "91011",
+          "91012",
+          "91901",
+          "90001",
+          "90002",
+          "90003",
+          "90004",
+          "90005",
+          "90006",
+          "90007",
+          "90008",
+          "90009",
+          "90010"
+      ],
       "userDone": 0,
       "recent": 0
     }

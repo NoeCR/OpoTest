@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import '../features/backup/domain/backup_constants.dart';
 import '../features/in_progress_session/domain/in_progress_session.dart';
 import '../features/profile_sync/domain/profile_sync_link.dart';
 import '../features/spaced_review/domain/question_review_state.dart';
@@ -17,11 +18,236 @@ import '../models/question.dart';
 import '../models/test_stats.dart';
 import '../utils/qmap.dart';
 
+List<String> _idsFromLevel(dynamic level) {
+  if (level is List) {
+    return [
+      for (final item in level)
+        if (item.toString().isNotEmpty) item.toString(),
+    ];
+  }
+  if (level is Map) {
+    final ids = <String>[];
+    for (final value in level.values) {
+      if (value is! List) continue;
+      for (final item in value) {
+        final id = item.toString();
+        if (id.isNotEmpty && !ids.contains(id)) ids.add(id);
+      }
+    }
+    return ids;
+  }
+  return const [];
+}
+
+List<String> _mergeTestIdLists(List<String> existing, List<String> incoming) {
+  if (incoming.isEmpty) return existing;
+  final out = List<String>.from(existing);
+  for (final id in incoming) {
+    if (id.isEmpty || out.contains(id)) continue;
+    out.add(id);
+  }
+  return out;
+}
+
+dynamic _mapValueById(Map<dynamic, dynamic> map, String id) {
+  final direct = map[id];
+  if (direct != null) return direct;
+  for (final entry in map.entries) {
+    if (entry.key.toString() == id) return entry.value;
+  }
+  return null;
+}
+
+bool _sameIdList(List<String> a, List<String> b) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
+}
+
+Map<String, dynamic> _mergeQNode(Map existing, Map incoming) {
+  final inNode = Map<String, dynamic>.from(incoming);
+  inNode['mainLevel'] = _mergeTestIdLists(
+    _idsFromLevel(existing['mainLevel']),
+    _idsFromLevel(incoming['mainLevel']),
+  );
+  inNode['subLevel'] = _mergeTestIdLists(
+    _idsFromLevel(existing['subLevel']),
+    _idsFromLevel(incoming['subLevel']),
+  );
+  return inNode;
+}
+
+Map<String, dynamic> _mergeQMaps(dynamic existing, dynamic incoming) {
+  final ex = asStringMap(existing) ?? {};
+  final inn = asStringMap(incoming) ?? {};
+  final keys = <String>{
+    ...ex.keys.map((k) => k.toString()),
+    ...inn.keys.map((k) => k.toString()),
+  };
+  final out = <String, dynamic>{};
+  for (final key in keys) {
+    final exRaw = _mapValueById(ex, key);
+    final inRaw = _mapValueById(inn, key);
+    if (exRaw is Map && inRaw is Map) {
+      out[key] = _mergeQNode(Map<String, dynamic>.from(exRaw), Map<String, dynamic>.from(inRaw));
+    } else if (inRaw is Map) {
+      out[key] = Map<String, dynamic>.from(inRaw);
+    } else if (exRaw is Map) {
+      out[key] = Map<String, dynamic>.from(exRaw);
+    }
+  }
+  return out;
+}
+
+List<Map<String, dynamic>> _mergeChapterArrays(dynamic existing, dynamic incoming) {
+  final byId = <String, Map<String, dynamic>>{};
+  for (final ch in mapsOf(existing)) {
+    final id = ch['id']?.toString() ?? '';
+    if (id.isNotEmpty) byId[id] = ch;
+  }
+  for (final ch in mapsOf(incoming)) {
+    final id = ch['id']?.toString() ?? '';
+    if (id.isEmpty) continue;
+    byId[id] = ch;
+  }
+  final list = byId.values.toList();
+  list.sort(
+    (a, b) => (int.tryParse(a['order']?.toString() ?? '0') ?? 0).compareTo(
+      int.tryParse(b['order']?.toString() ?? '0') ?? 0,
+    ),
+  );
+  return list;
+}
+
+Set<String> _testIdsInQMap(dynamic qMap) {
+  final ids = <String>{};
+  final map = asStringMap(qMap);
+  if (map == null) return ids;
+  for (final value in map.values) {
+    if (value is! Map) continue;
+    ids.addAll(_idsFromLevel(value['mainLevel']));
+    ids.addAll(_idsFromLevel(value['subLevel']));
+  }
+  return ids;
+}
+
+void _stripChapterIdsFromTitleLevels(Map<String, dynamic> qByTitle, Set<String> chapterIds) {
+  if (chapterIds.isEmpty) return;
+  for (final entry in qByTitle.entries) {
+    if (entry.value is! Map) continue;
+    final node = Map<String, dynamic>.from(entry.value as Map);
+    node['mainLevel'] = [
+      for (final id in _idsFromLevel(node['mainLevel']))
+        if (!chapterIds.contains(id)) id,
+    ];
+    node['subLevel'] = [
+      for (final id in _idsFromLevel(node['subLevel']))
+        if (!chapterIds.contains(id)) id,
+    ];
+    qByTitle[entry.key] = node;
+  }
+}
+
+bool _replacesTitleOnImport(Map<String, dynamic> incoming) {
+  // Obsoleto: los packs ya no pueden sustituir un título entero al importar.
+  return false;
+}
+
+/// En importaciones parciales (`merge: true`), une listas de tests del título y capítulos sin borrar los ya presentes.
+Map<String, dynamic> _mergeTitlePayloadOnImport(
+  Map<String, dynamic> existing,
+  Map<String, dynamic> incoming,
+) {
+  final out = Map<String, dynamic>.from(incoming);
+  out.remove('replace_on_import');
+  out['qByTitle'] = _mergeQMaps(existing['qByTitle'], incoming['qByTitle']);
+  out['qByChapter'] = _mergeQMaps(existing['qByChapter'], incoming['qByChapter']);
+  out['arChapters'] = _mergeChapterArrays(existing['arChapters'], incoming['arChapters']);
+  _stripChapterIdsFromTitleLevels(
+    out['qByTitle'] as Map<String, dynamic>,
+    _testIdsInQMap(out['qByChapter']),
+  );
+  return out;
+}
+
+/// Añade al título plano los tests que ya están en la tabla `tests` y el paquete no lista.
+Map<String, dynamic> _attachTestIdsToFlatTitle(
+  Map<String, dynamic> payload,
+  String titleId,
+  List<String> extraIds,
+) {
+  if (extraIds.isEmpty || titleUsesHierarchy(payload, titleId)) return payload;
+  final qRaw = payload['qByTitle'];
+  final qByTitle = qRaw is Map ? Map<String, dynamic>.from(qRaw) : <String, dynamic>{};
+  final nodeRaw = _mapValueById(qByTitle, titleId);
+  final node = nodeRaw is Map ? Map<String, dynamic>.from(nodeRaw) : <String, dynamic>{};
+  final main = _idsFromLevel(node['mainLevel']);
+  final sub = _idsFromLevel(node['subLevel']);
+  final extra = [
+    for (final id in extraIds)
+      if (!sub.contains(id)) id,
+  ];
+  final merged = _mergeTestIdLists(extra, main);
+  if (_sameIdList(merged, main)) return payload;
+  node['mainLevel'] = merged;
+  qByTitle[titleId] = node;
+  final out = Map<String, dynamic>.from(payload);
+  out['qByTitle'] = qByTitle;
+  return out;
+}
+
+/// Tras un `purge_law_ids`, vuelve a enganchar en el título los tests que el paquete no trae.
+/// Una lista entrante vacía sí sustituye: así se retiran bloques antiguos dejados a propósito en blanco.
+List<String> _keepPreservedTitleTests(
+  Map<String, dynamic> payload,
+  String titleId,
+  List<String> preserved,
+) {
+  if (preserved.isEmpty) return const [];
+  final incoming = allTestIdsForTitlePayload(payload, titleId);
+  if (incoming.isEmpty) return const [];
+  if (titleUsesHierarchy(payload, titleId)) {
+    final missing = [
+      for (final id in preserved)
+        if (!incoming.contains(id)) id,
+    ];
+    if (missing.isEmpty) return incoming;
+    final qRaw = payload['qByTitle'];
+    final qByTitle = qRaw is Map ? Map<String, dynamic>.from(qRaw) : <String, dynamic>{};
+    final nodeRaw = _mapValueById(qByTitle, titleId);
+    final node = nodeRaw is Map ? Map<String, dynamic>.from(nodeRaw) : <String, dynamic>{};
+    node['mainLevel'] = _mergeTestIdLists(_idsFromLevel(node['mainLevel']), missing);
+    qByTitle[titleId] = node;
+    payload['qByTitle'] = qByTitle;
+    return [...incoming, ...missing];
+  }
+
+  final qRaw = payload['qByTitle'];
+  final qByTitle = qRaw is Map ? Map<String, dynamic>.from(qRaw) : <String, dynamic>{};
+  final nodeRaw = _mapValueById(qByTitle, titleId);
+  final node = nodeRaw is Map ? Map<String, dynamic>.from(nodeRaw) : <String, dynamic>{};
+  final main = _idsFromLevel(node['mainLevel']);
+  final sub = _idsFromLevel(node['subLevel']);
+  final merged = _mergeTestIdLists(preserved, [...main, ...sub]);
+  if (main.isNotEmpty || sub.isEmpty) {
+    node['mainLevel'] = merged;
+    node['subLevel'] = sub;
+  } else {
+    node['subLevel'] = merged;
+  }
+  qByTitle[titleId] = node;
+  payload['qByTitle'] = qByTitle;
+  return merged;
+}
+
 class AppDatabase {
   static const testSourceOfficial = 'official';
   static const testSourceCustom = 'custom';
   static const _databaseFileName = 'opotest.db';
   static const _legacyDatabaseFileName = 'testea_local.db';
+  static const _notHiddenClause = 'id NOT IN (SELECT test_id FROM hidden_tests)';
   static Database? _db;
 
   static Future<void> init() async {
@@ -45,6 +271,15 @@ class AppDatabase {
     _db = await _openDatabase(inMemoryDatabasePath);
   }
 
+  /// Abre un `opotest.db` existente (copia de tablet/PC) para exportar backups.
+  @visibleForTesting
+  static Future<void> initFromFileForTest(String filePath) async {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+    await disposeForTest();
+    _db = await _openDatabase(filePath);
+  }
+
   @visibleForTesting
   static Future<void> disposeForTest() async {
     await _db?.close();
@@ -65,7 +300,7 @@ class AppDatabase {
   static Future<Database> _openDatabase(String path) {
     return openDatabase(
       path,
-      version: 7,
+      version: 8,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
     );
@@ -110,7 +345,8 @@ class AppDatabase {
         type TEXT,
         source TEXT NOT NULL DEFAULT 'official',
         index_num INTEGER,
-        payload TEXT
+        payload TEXT,
+        edited INTEGER NOT NULL DEFAULT 0
       )
     ''');
     await db.execute('''
@@ -139,6 +375,24 @@ class AppDatabase {
     await _createRecoveredQuestionsTable(db);
     await _createQuestionReviewStateTable(db);
     await _createUserProfileSyncTable(db);
+    await _createTestCurationTables(db);
+  }
+
+  static Future<void> _createTestCurationTables(Database db) async {
+    await db.execute('''
+      CREATE TABLE favorite_tests (
+        user_id TEXT NOT NULL,
+        test_id TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        PRIMARY KEY (user_id, test_id)
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE hidden_tests (
+        test_id TEXT PRIMARY KEY,
+        hidden_at TEXT NOT NULL
+      )
+    ''');
   }
 
   static Future<void> _createMarkedQuestionsTable(Database db) async {
@@ -234,6 +488,10 @@ class AppDatabase {
     if (oldVersion < 7) {
       await _createUserProfileSyncTable(db);
     }
+    if (oldVersion < 8) {
+      await db.execute('ALTER TABLE tests ADD COLUMN edited INTEGER NOT NULL DEFAULT 0');
+      await _createTestCurationTables(db);
+    }
   }
 
   static Database get db {
@@ -259,6 +517,7 @@ class AppDatabase {
     await clearFailsClearedAt(userId);
     await db.delete('in_progress_sessions', where: 'user_id = ?', whereArgs: [userId]);
     await db.delete('user_profile_sync', where: 'user_id = ?', whereArgs: [userId]);
+    await db.delete('favorite_tests', where: 'user_id = ?', whereArgs: [userId]);
     await db.delete('users', where: 'id = ?', whereArgs: [userId]);
   }
 
@@ -302,15 +561,26 @@ class AppDatabase {
 
   Future<void> importTitle(String lawId, Map<String, dynamic> titleData) async {
     final title = titleData['title'] as Map<String, dynamic>? ?? {};
+    final titleId = title['id'].toString();
+    var payload = Map<String, dynamic>.from(titleData);
+    final prev = await db.query('titles', where: 'id = ?', whereArgs: [titleId], limit: 1);
+    if (prev.isNotEmpty) {
+      try {
+        final existingPayload = Map<String, dynamic>.from(
+          jsonDecode(prev.first['payload'] as String) as Map,
+        );
+        payload = _mergeTitlePayloadOnImport(existingPayload, payload);
+      } catch (_) {}
+    }
     await db.insert(
       'titles',
       {
-        'id': title['id'].toString(),
+        'id': titleId,
         'law_id': lawId,
         'code': title['code']?.toString() ?? '',
         'name': title['name_es']?.toString() ?? '',
         'order_idx': int.tryParse(title['order']?.toString() ?? '0') ?? 0,
-        'payload': jsonEncode(titleData),
+        'payload': jsonEncode(payload),
       },
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
@@ -319,6 +589,7 @@ class AppDatabase {
   Future<void> importTestFile(String filePath) async {
     final json = jsonDecode(await File(filePath).readAsString()) as Map<String, dynamic>;
     final def = TestDefinition.fromApiJson(json);
+    if (await _isEditedTest(def.id)) return;
     final testMap = json['test'] as Map<String, dynamic>? ?? {};
     await db.insert(
       'tests',
@@ -340,20 +611,21 @@ class AppDatabase {
   }
 
   /// Upsert no-destructivo para catálogo oficial.
-  /// Si un test existe como `custom`, se respeta y no se pisa.
+  /// Si un test existe como `custom` o lo ha editado el usuario, se respeta y no se pisa.
   Future<bool> upsertOfficialTest(Map<String, dynamic> json) async {
     final def = TestDefinition.fromApiJson(json);
     if (def.id.isEmpty) return false;
 
     final existing = await db.query(
       'tests',
-      columns: ['source'],
+      columns: ['source', 'edited'],
       where: 'id = ?',
       whereArgs: [def.id],
       limit: 1,
     );
     if (existing.isNotEmpty &&
-        (existing.first['source']?.toString() ?? testSourceOfficial) == testSourceCustom) {
+        ((existing.first['source']?.toString() ?? testSourceOfficial) == testSourceCustom ||
+            (existing.first['edited'] as num?) == 1)) {
       return false;
     }
 
@@ -410,7 +682,7 @@ class AppDatabase {
     final rows = await db.query(
       'tests',
       columns: ['id', 'law_id'],
-      where: 'source = ?',
+      where: 'source = ? AND $_notHiddenClause',
       whereArgs: [testSourceCustom],
       orderBy: 'law_id, index_num',
     );
@@ -460,6 +732,7 @@ class AppDatabase {
       FROM tests te
       LEFT JOIN laws l ON l.id = te.law_id
       LEFT JOIN titles ti ON ti.id = te.title_id
+      WHERE te.id NOT IN (SELECT test_id FROM hidden_tests)
       ORDER BY te.index_num
       ''',
     );
@@ -477,6 +750,7 @@ class AppDatabase {
       LEFT JOIN laws l ON l.id = te.law_id
       LEFT JOIN titles ti ON ti.id = te.title_id
       WHERE LOWER(te.payload) LIKE ? ESCAPE '\\'
+        AND te.id NOT IN (SELECT test_id FROM hidden_tests)
       LIMIT ?
       ''',
       [likePattern, limit],
@@ -511,23 +785,101 @@ class AppDatabase {
     return jsonDecode(await file.readAsString()) as Map<String, dynamic>;
   }
 
+  Future<List<String>> _storedTestIdsForTitle(String titleId) async {
+    final rows = await db.query(
+      'tests',
+      columns: ['id'],
+      where: 'title_id = ?',
+      whereArgs: [titleId],
+      orderBy: 'index_num, CAST(id AS INTEGER)',
+    );
+    return [for (final row in rows) row['id'] as String];
+  }
+
+  Map<String, dynamic> _attachStoredTestsToHierarchyTitle(
+    Map<String, dynamic> payload,
+    String titleId,
+    List<Map<String, Object?>> testRows,
+  ) {
+    final byChapter = <String, List<String>>{};
+    for (final row in testRows) {
+      final chapterId = row['chapter_id']?.toString() ?? '';
+      if (chapterId.isEmpty || chapterId == '0') continue;
+      final testId = row['id']?.toString() ?? '';
+      if (testId.isEmpty) continue;
+      byChapter.putIfAbsent(chapterId, () => []).add(testId);
+    }
+    if (byChapter.isEmpty) return payload;
+
+    final out = Map<String, dynamic>.from(payload);
+    final qRaw = out['qByChapter'];
+    final qByChapter = qRaw is Map ? Map<String, dynamic>.from(qRaw) : <String, dynamic>{};
+    var changed = false;
+    for (final entry in byChapter.entries) {
+      final existingRaw = _mapValueById(qByChapter, entry.key);
+      final node = existingRaw is Map ? Map<String, dynamic>.from(existingRaw) : <String, dynamic>{};
+      final merged = _mergeTestIdLists(_idsFromLevel(node['mainLevel']), entry.value);
+      if (!_sameIdList(merged, _idsFromLevel(node['mainLevel']))) {
+        changed = true;
+        node['mainLevel'] = merged;
+        qByChapter[entry.key] = node;
+      }
+    }
+    if (!changed) return payload;
+    out['qByChapter'] = qByChapter;
+    return out;
+  }
+
+  Future<void> _reattachStoredTestsToTitle(String titleId) async {
+    final prev = await db.query('titles', where: 'id = ?', whereArgs: [titleId], limit: 1);
+    if (prev.isEmpty) return;
+    Map<String, dynamic> payload;
+    try {
+      payload = Map<String, dynamic>.from(jsonDecode(prev.first['payload'] as String) as Map);
+    } catch (_) {
+      return;
+    }
+    if (titleUsesHierarchy(payload, titleId)) {
+      final rows = await db.query(
+        'tests',
+        where: 'title_id = ?',
+        whereArgs: [titleId],
+        orderBy: 'index_num, CAST(id AS INTEGER)',
+      );
+      final next = _attachStoredTestsToHierarchyTitle(payload, titleId, rows);
+      if (identical(next, payload)) return;
+      await db.update(
+        'titles',
+        {'payload': jsonEncode(next)},
+        where: 'id = ?',
+        whereArgs: [titleId],
+      );
+      return;
+    }
+    final stored = await _storedTestIdsForTitle(titleId);
+    final next = _attachTestIdsToFlatTitle(payload, titleId, stored);
+    if (identical(next, payload)) return;
+    await db.update(
+      'titles',
+      {'payload': jsonEncode(next)},
+      where: 'id = ?',
+      whereArgs: [titleId],
+    );
+  }
+
   Future<List<String>> testIdsForTitle(String titleId, Map<String, dynamic>? titlePayload) async {
-    if (titlePayload == null) return [];
-    final ids = allTestIdsForTitlePayload(titlePayload, titleId);
-    if (ids.isNotEmpty) return ids;
-    final chapters = mapsOf(titlePayload['arChapters']);
-    final articles = articleTestGroups(titlePayload);
-    if (chapters.isNotEmpty || articles.isNotEmpty) return [];
-    final rows = await db.query('tests', where: 'title_id = ?', whereArgs: [titleId]);
-    return rows.map((r) => r['id'] as String).toList();
+    if (titlePayload == null) return withoutHiddenTests(await _storedTestIdsForTitle(titleId));
+    final fromPayload = allTestIdsForTitlePayload(titlePayload, titleId);
+    final stored = await _storedTestIdsForTitle(titleId);
+    return withoutHiddenTests(_mergeTestIdLists(stored, fromPayload));
   }
 
   Future<List<String>> testIdsForChapter(String chapterId, Map<String, dynamic>? chapterPayload) async {
     if (chapterPayload != null) {
       final ids = testIdsFromQMap(chapterPayload['qByChapter'], chapterId, includeSubLevel: true);
-      if (ids.isNotEmpty) return ids;
+      if (ids.isNotEmpty) return withoutHiddenTests(ids);
     }
-    return _testIdsForChapterFromDb(chapterId);
+    return withoutHiddenTests(await _testIdsForChapterFromDb(chapterId));
   }
 
   Future<List<String>> _testIdsForChapterFromDb(String chapterId) async {
@@ -691,7 +1043,7 @@ class AppDatabase {
     final rows = await db.query(
       'tests',
       columns: ['id'],
-      where: 'source != ? OR source IS NULL',
+      where: '(source != ? OR source IS NULL) AND $_notHiddenClause',
       whereArgs: [testSourceCustom],
       orderBy: 'index_num',
     );
@@ -703,7 +1055,7 @@ class AppDatabase {
     final rows = await db.query(
       'tests',
       columns: ['id'],
-      where: 'source = ?',
+      where: 'source = ? AND $_notHiddenClause',
       whereArgs: [testSourceCustom],
       orderBy: 'index_num',
     );
@@ -722,7 +1074,7 @@ class AppDatabase {
     final rows = await db.query(
       'tests',
       columns: ['id', 'law_id', 'name'],
-      where: '(source = ? OR source IS NULL)$typeClause',
+      where: '(source = ? OR source IS NULL)$typeClause AND $_notHiddenClause',
       whereArgs: args,
       orderBy: 'index_num',
     );
@@ -755,11 +1107,11 @@ class AppDatabase {
 
   Future<List<String>> testIdsForLawType(String lawId, String type) async {
     final fromIndex = await _qByLawTypeIds(lawId, type);
-    if (fromIndex.isNotEmpty) return fromIndex;
+    if (fromIndex.isNotEmpty) return withoutHiddenTests(fromIndex);
     final rows = await db.query(
       'tests',
       columns: ['id'],
-      where: 'law_id = ? AND type = ?',
+      where: 'law_id = ? AND type = ? AND $_notHiddenClause',
       whereArgs: [lawId, type],
       orderBy: 'index_num, CAST(id AS INTEGER)',
     );
@@ -781,7 +1133,7 @@ class AppDatabase {
     final rows = await db.query(
       'tests',
       columns: ['id', 'law_id'],
-      where: 'type IN ($placeholders)',
+      where: 'type IN ($placeholders) AND $_notHiddenClause',
       whereArgs: types,
       orderBy: 'law_id, index_num, CAST(id AS INTEGER)',
     );
@@ -798,7 +1150,7 @@ class AppDatabase {
     final rows = await db.query(
       'tests',
       columns: ['id'],
-      where: 'law_id = ? AND source = ?',
+      where: 'law_id = ? AND source = ? AND $_notHiddenClause',
       whereArgs: [lawId, source],
       orderBy: 'index_num, CAST(id AS INTEGER)',
     );
@@ -948,6 +1300,199 @@ class AppDatabase {
     await db.delete('sync_meta', where: 'key = ?', whereArgs: ['question_count']);
   }
 
+  // --- Favoritos, ocultos y edición de tests ---
+
+  Future<bool> _isEditedTest(String testId) async {
+    final rows = await db.query(
+      'tests',
+      columns: ['edited'],
+      where: 'id = ?',
+      whereArgs: [testId],
+      limit: 1,
+    );
+    return rows.isNotEmpty && (rows.first['edited'] as num?) == 1;
+  }
+
+  Future<Set<String>> favoriteTestIds(String userId) async {
+    final rows = await db.query(
+      'favorite_tests',
+      columns: ['test_id'],
+      where: 'user_id = ?',
+      whereArgs: [userId],
+    );
+    return {for (final r in rows) r['test_id'] as String};
+  }
+
+  Future<void> setFavoriteTest({
+    required String userId,
+    required String testId,
+    required bool favorite,
+  }) async {
+    if (favorite) {
+      await db.insert(
+        'favorite_tests',
+        {
+          'user_id': userId,
+          'test_id': testId,
+          'created_at': DateTime.now().toIso8601String(),
+        },
+        conflictAlgorithm: ConflictAlgorithm.ignore,
+      );
+    } else {
+      await db.delete(
+        'favorite_tests',
+        where: 'user_id = ? AND test_id = ?',
+        whereArgs: [userId, testId],
+      );
+    }
+  }
+
+  Future<Set<String>> hiddenTestIds() async {
+    final rows = await db.query('hidden_tests', columns: ['test_id']);
+    return {for (final r in rows) r['test_id'] as String};
+  }
+
+  Future<List<String>> withoutHiddenTests(List<String> ids) async {
+    if (ids.isEmpty) return ids;
+    final hidden = await hiddenTestIds();
+    if (hidden.isEmpty) return ids;
+    return [for (final id in ids) if (!hidden.contains(id)) id];
+  }
+
+  Future<void> hideTest(String testId, {DateTime? at}) async {
+    await db.insert(
+      'hidden_tests',
+      {'test_id': testId, 'hidden_at': (at ?? DateTime.now()).toIso8601String()},
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<void> unhideTest(String testId) async {
+    await db.delete('hidden_tests', where: 'test_id = ?', whereArgs: [testId]);
+  }
+
+  Future<List<Map<String, dynamic>>> hiddenTestsWithPlace() {
+    return db.rawQuery(
+      '''
+      SELECT h.test_id AS id, h.hidden_at, te.name, l.code AS law_code, ti.name AS title_name
+      FROM hidden_tests h
+      LEFT JOIN tests te ON te.id = h.test_id
+      LEFT JOIN laws l ON l.id = te.law_id
+      LEFT JOIN titles ti ON ti.id = te.title_id
+      ORDER BY h.hidden_at DESC
+      ''',
+    );
+  }
+
+  /// Metadatos de un test para la hoja de detalles; `null` si no existe.
+  Future<Map<String, dynamic>?> testDetailsRow(String testId) async {
+    final rows = await db.rawQuery(
+      '''
+      SELECT te.id, te.name, te.type, te.source, te.edited, te.payload,
+             l.code AS law_code, l.name AS law_name, ti.name AS title_name
+      FROM tests te
+      LEFT JOIN laws l ON l.id = te.law_id
+      LEFT JOIN titles ti ON ti.id = te.title_id
+      WHERE te.id = ?
+      LIMIT 1
+      ''',
+      [testId],
+    );
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  /// Guarda el contenido editado de un test y marca la fila como `edited`
+  /// para que reimportar packs no lo pise.
+  ///
+  /// [originIndices] tiene una entrada por pregunta nueva con su índice
+  /// original (o `null` si es nueva); se usa para recolocar marcas, repaso
+  /// y respuestas de intentos guardados por posición.
+  Future<void> saveEditedTest({
+    required String testId,
+    required String name,
+    required List<Question> questions,
+    required List<int?> originIndices,
+  }) async {
+    assert(questions.length == originIndices.length);
+    final rows = await db.query('tests', where: 'id = ?', whereArgs: [testId], limit: 1);
+    if (rows.isEmpty) throw StateError('Test $testId no encontrado');
+
+    final payload = Map<String, dynamic>.from(jsonDecode(rows.first['payload'] as String) as Map);
+    final test = Map<String, dynamic>.from(payload['test'] as Map? ?? {});
+    final rawItems = TestDefinition.rawQuestionItems(payload);
+    final items = <Map<String, dynamic>>[];
+    for (var i = 0; i < questions.length; i++) {
+      final origin = originIndices[i];
+      final base = origin != null && origin >= 0 && origin < rawItems.length
+          ? Map<String, dynamic>.from(rawItems[origin] as Map)
+          : <String, dynamic>{};
+      final q = Map<String, dynamic>.from(base['q'] as Map? ?? {});
+      q.addAll(Map<String, dynamic>.from(questions[i].toApiMap()['q'] as Map));
+      if (questions[i].sourceHtml.trim().isEmpty) q.remove('textSource_es');
+      base['q'] = q;
+      base['order'] = '${i + 1}';
+      items.add(base);
+    }
+    test['name'] = name.trim();
+    test['q'] = {'1': items};
+    payload['test'] = test;
+
+    final indexMap = <int, int>{
+      for (var i = 0; i < originIndices.length; i++)
+        if (originIndices[i] != null) originIndices[i]!: i,
+    };
+
+    await db.transaction((txn) async {
+      await txn.update(
+        'tests',
+        {'name': name.trim(), 'payload': jsonEncode(payload), 'edited': 1},
+        where: 'id = ?',
+        whereArgs: [testId],
+      );
+      for (final table in const ['marked_questions', 'recovered_questions', 'question_review_state']) {
+        final existing = await txn.query(table, where: 'test_id = ?', whereArgs: [testId]);
+        if (existing.isEmpty) continue;
+        await txn.delete(table, where: 'test_id = ?', whereArgs: [testId]);
+        for (final row in existing) {
+          final next = indexMap[(row['question_index'] as num).toInt()];
+          if (next == null) continue;
+          await txn.insert(
+            table,
+            {...row, 'question_index': next},
+            conflictAlgorithm: ConflictAlgorithm.replace,
+          );
+        }
+      }
+      final attempts = await txn.query(
+        'attempts',
+        columns: ['id', 'answers_json'],
+        where: 'test_id = ?',
+        whereArgs: [testId],
+      );
+      for (final attempt in attempts) {
+        Map<String, dynamic> answers;
+        try {
+          answers = Map<String, dynamic>.from(jsonDecode(attempt['answers_json'] as String) as Map);
+        } catch (_) {
+          continue;
+        }
+        final remapped = <String, dynamic>{};
+        for (final entry in answers.entries) {
+          final next = indexMap[int.tryParse(entry.key) ?? -1];
+          if (next != null) remapped['$next'] = entry.value;
+        }
+        await txn.update(
+          'attempts',
+          {'answers_json': jsonEncode(remapped), 'test_name': name.trim()},
+          where: 'id = ?',
+          whereArgs: [attempt['id']],
+        );
+      }
+      await txn.delete('in_progress_sessions', where: 'test_id = ?', whereArgs: [testId]);
+    });
+    await _invalidateQuestionCountCache();
+  }
+
   // --- Copias de seguridad (export/import) ---
 
   Future<List<Map<String, dynamic>>> getAllAttempts() async {
@@ -1010,10 +1555,12 @@ class AppDatabase {
               'type': row['type'],
               'source': row['source'],
               'index_num': row['index_num'],
+              if ((row['edited'] as num?) == 1) 'edited': 1,
               'payload': decodePayload(row['payload'] as String?) ?? {},
             },
           )
           .toList(),
+      'hidden_tests': await db.query('hidden_tests', orderBy: 'hidden_at'),
       'sync_meta': {
         if (qByLaw != null) 'q_by_law': jsonDecode(qByLaw),
         if (questionCount != null) 'question_count': questionCount,
@@ -1034,6 +1581,42 @@ class AppDatabase {
     var testsCustom = 0;
     var testsSkipped = 0;
 
+    final mergePack = backup['kind']?.toString() == contentPackKind || backup['merge'] == true;
+    final localEditedRows = await db.query('tests', where: 'edited = 1');
+    // `purge_chapter_ids` en backups antiguos se ignora: importar un pack no debe borrar tests
+    // de otros capítulos (usar la gestión de tests en la app si hace falta vaciar un bloque).
+    final purgeIds = [
+      for (final raw in backup['purge_law_ids'] as List? ?? []) raw.toString(),
+    ].where((id) => id.isNotEmpty).toList();
+    final preservedTitleTests = <String, List<String>>{};
+    final preservedTestRows = <String, Map<String, Object?>>{};
+    if (mergePack) {
+      for (final lawId in purgeIds) {
+        final titleRows = await db.query('titles', where: 'law_id = ?', whereArgs: [lawId]);
+        for (final row in titleRows) {
+          final titleId = row['id']?.toString() ?? '';
+          if (titleId.isEmpty) continue;
+          try {
+            final existingPayload = Map<String, dynamic>.from(
+              jsonDecode(row['payload'] as String) as Map,
+            );
+            preservedTitleTests[titleId] = allTestIdsForTitlePayload(existingPayload, titleId);
+          } catch (_) {}
+        }
+        final testRows = await db.query('tests', where: 'law_id = ?', whereArgs: [lawId]);
+        for (final row in testRows) {
+          final id = row['id']?.toString() ?? '';
+          if (id.isEmpty) continue;
+          preservedTestRows[id] = Map<String, Object?>.from(row);
+        }
+      }
+    }
+    for (final lawId in purgeIds) {
+      await db.delete('tests', where: 'law_id = ?', whereArgs: [lawId]);
+      await db.delete('titles', where: 'law_id = ?', whereArgs: [lawId]);
+      await db.delete('laws', where: 'id = ?', whereArgs: [lawId]);
+    }
+
     for (final raw in backup['laws'] as List? ?? []) {
       final row = Map<String, dynamic>.from(raw as Map);
       await db.insert(
@@ -1050,17 +1633,37 @@ class AppDatabase {
       laws++;
     }
 
+    final idsToRestore = <String>{};
+    final importedTitleIds = <String>[];
     for (final raw in backup['titles'] as List? ?? []) {
       final row = Map<String, dynamic>.from(raw as Map);
+      final titleId = row['id'].toString();
+      importedTitleIds.add(titleId);
+      var payload = Map<String, dynamic>.from(row['payload'] as Map? ?? {});
+      if (mergePack) {
+        final prev = await db.query('titles', where: 'id = ?', whereArgs: [titleId], limit: 1);
+        if (prev.isNotEmpty) {
+          try {
+            final existingPayload = Map<String, dynamic>.from(
+              jsonDecode(prev.first['payload'] as String) as Map,
+            );
+            payload = _mergeTitlePayloadOnImport(existingPayload, payload);
+          } catch (_) {}
+        }
+        final preserved = preservedTitleTests[titleId];
+        if (preserved != null && !_replacesTitleOnImport(payload)) {
+          idsToRestore.addAll(_keepPreservedTitleTests(payload, titleId, preserved));
+        }
+      }
       await db.insert(
         'titles',
         {
-          'id': row['id'].toString(),
+          'id': titleId,
           'law_id': row['law_id']?.toString() ?? '',
           'code': row['code']?.toString() ?? '',
           'name': row['name']?.toString() ?? '',
           'order_idx': (row['order_idx'] as num?)?.toInt() ?? 0,
-          'payload': jsonEncode(row['payload'] ?? {}),
+          'payload': jsonEncode(payload),
         },
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
@@ -1078,19 +1681,88 @@ class AppDatabase {
         final inserted = await upsertOfficialTest(payload);
         if (inserted) {
           testsOfficial++;
+          if ((row['edited'] as num?) == 1) {
+            await db.update('tests', {'edited': 1}, where: 'id = ?', whereArgs: [row['id']?.toString()]);
+          }
         } else {
           testsSkipped++;
         }
       }
     }
 
+    for (final edited in localEditedRows) {
+      final id = edited['id']?.toString() ?? '';
+      final current = await db.query(
+        'tests',
+        columns: ['edited'],
+        where: 'id = ?',
+        whereArgs: [id],
+        limit: 1,
+      );
+      if (current.isEmpty || (current.first['edited'] as num?) == 1) continue;
+      await db.insert('tests', edited, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
+
+    for (final raw in backup['hidden_tests'] as List? ?? []) {
+      final row = Map<String, dynamic>.from(raw as Map);
+      final id = row['test_id']?.toString() ?? '';
+      if (id.isEmpty) continue;
+      await db.insert(
+        'hidden_tests',
+        {'test_id': id, 'hidden_at': row['hidden_at']?.toString() ?? DateTime.now().toIso8601String()},
+        conflictAlgorithm: ConflictAlgorithm.ignore,
+      );
+    }
+
+    for (final id in idsToRestore) {
+      final row = preservedTestRows[id];
+      if (row == null) continue;
+      final existing = await db.query(
+        'tests',
+        columns: ['id'],
+        where: 'id = ?',
+        whereArgs: [id],
+        limit: 1,
+      );
+      if (existing.isNotEmpty) continue;
+      await db.insert('tests', row);
+      final source = row['source']?.toString() ?? testSourceOfficial;
+      if (source == testSourceCustom) {
+        testsCustom++;
+      } else {
+        testsOfficial++;
+      }
+    }
+
+    if (mergePack) {
+      for (final titleId in importedTitleIds) {
+        await _reattachStoredTestsToTitle(titleId);
+      }
+    }
+
     final meta = backup['sync_meta'] as Map<String, dynamic>? ?? {};
     final qByLaw = meta['q_by_law'];
     if (qByLaw != null) {
-      await setSyncMeta('q_by_law', jsonEncode(qByLaw));
+      final incoming = Map<String, dynamic>.from(qByLaw as Map);
+      final existingRaw = await getSyncMeta('q_by_law');
+      Map<String, dynamic> existing = {};
+      if (existingRaw != null && existingRaw.isNotEmpty) {
+        try {
+          existing = Map<String, dynamic>.from(jsonDecode(existingRaw) as Map);
+        } catch (_) {}
+      }
+      final merge = backup['kind']?.toString() == contentPackKind ||
+          backup['merge'] == true ||
+          (existing.isNotEmpty && incoming.length < existing.length);
+      if (merge && existing.isNotEmpty) {
+        existing.addAll(incoming);
+        await setSyncMeta('q_by_law', jsonEncode(existing));
+      } else {
+        await setSyncMeta('q_by_law', jsonEncode(incoming));
+      }
     }
     final questionCount = meta['question_count'];
-    if (questionCount != null) {
+    if (questionCount != null && !mergePack) {
       await setSyncMeta('question_count', questionCount.toString());
     } else {
       await _invalidateQuestionCountCache();
@@ -1128,6 +1800,14 @@ class AppDatabase {
       'active_user_id': activeId,
       'attempts': attempts,
       'marked_questions': await _markedQuestionsForExport(userId),
+      'favorite_tests': userId == null
+          ? await db.query('favorite_tests', orderBy: 'created_at')
+          : await db.query(
+              'favorite_tests',
+              where: 'user_id = ?',
+              whereArgs: [userId],
+              orderBy: 'created_at',
+            ),
       'recovered_questions': await _recoveredQuestionsForExport(userId),
       'question_review_states': await _questionReviewsForExport(userId),
       ...clears,
@@ -1425,6 +2105,7 @@ class AppDatabase {
         await db.delete('recovered_questions', where: 'user_id = ?', whereArgs: [user.id]);
         await db.delete('question_review_state', where: 'user_id = ?', whereArgs: [user.id]);
         await db.delete('in_progress_sessions', where: 'user_id = ?', whereArgs: [user.id]);
+        await db.delete('favorite_tests', where: 'user_id = ?', whereArgs: [user.id]);
         await clearFailsClearedAt(user.id);
       }
       await upsertUser(user);
@@ -1461,6 +2142,8 @@ class AppDatabase {
       );
       markedQuestions++;
     }
+
+    await _insertFavoriteRows(backup['favorite_tests']);
 
     final recoveredRows = backup['recovered_questions'] as List? ?? [];
     for (final raw in recoveredRows) {
@@ -1581,6 +2264,8 @@ class AppDatabase {
       );
     }
 
+    await _insertFavoriteRows(payload['favorite_tests'], userId: userId);
+
     final recoveredRows = payload['recovered_questions'] as List? ?? [];
     for (final raw in recoveredRows) {
       final row = Map<String, dynamic>.from(raw as Map);
@@ -1609,6 +2294,25 @@ class AppDatabase {
         'question_review_state',
         QuestionReviewState.fromMap(row).toMap(),
         conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    }
+  }
+
+  Future<void> _insertFavoriteRows(Object? raw, {String? userId}) async {
+    if (raw is! List) return;
+    for (final item in raw) {
+      if (item is! Map) continue;
+      final uid = userId ?? item['user_id']?.toString() ?? '';
+      final testId = item['test_id']?.toString() ?? '';
+      if (uid.isEmpty || testId.isEmpty) continue;
+      await db.insert(
+        'favorite_tests',
+        {
+          'user_id': uid,
+          'test_id': testId,
+          'created_at': item['created_at']?.toString() ?? DateTime.now().toIso8601String(),
+        },
+        conflictAlgorithm: ConflictAlgorithm.ignore,
       );
     }
   }

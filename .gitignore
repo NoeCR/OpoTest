@@ -1,4 +1,6 @@
 data/tests/
+data/opoesquemas.cookie
+data/opoesquemas-api/
 data/.export-progress.json
 data/export.log
 capture/traffic.flow

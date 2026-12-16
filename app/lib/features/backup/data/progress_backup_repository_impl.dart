@@ -30,6 +30,7 @@ class ProgressBackupRepositoryImpl implements ProgressBackupRepository {
       'by_test': byTest,
       'attempts': attempts,
       'marked_questions': snapshot['marked_questions'] ?? [],
+      'favorite_tests': snapshot['favorite_tests'] ?? [],
       'recovered_questions': snapshot['recovered_questions'] ?? [],
       'question_review_states': snapshot['question_review_states'] ?? [],
       if (snapshot['fails_cleared_at'] != null) 'fails_cleared_at': snapshot['fails_cleared_at'],

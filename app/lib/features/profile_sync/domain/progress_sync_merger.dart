@@ -29,6 +29,7 @@ class ProgressSyncMerger {
       ],
       'attempts': _mergeById(_asMaps(localN['attempts']), _asMaps(remoteN['attempts'])),
       'marked_questions': _mergeMarked(_asMaps(localN['marked_questions']), _asMaps(remoteN['marked_questions'])),
+      'favorite_tests': _mergeFavorites(_asMaps(localN['favorite_tests']), _asMaps(remoteN['favorite_tests'])),
       'recovered_questions':
           _mergeRecovered(_asMaps(localN['recovered_questions']), _asMaps(remoteN['recovered_questions'])),
       'question_review_states': _reviewsAfterClear(localN, remoteN),
@@ -60,6 +61,7 @@ class ProgressSyncMerger {
       ],
       'attempts': _asMaps(payload['attempts']).map(row).toList(),
       'marked_questions': _asMaps(payload['marked_questions']).map(row).toList(),
+      'favorite_tests': _asMaps(payload['favorite_tests']).map(row).toList(),
       'recovered_questions': _asMaps(payload['recovered_questions']).map(row).toList(),
       'question_review_states': _asMaps(payload['question_review_states']).map(row).toList(),
     };
@@ -107,6 +109,19 @@ class ProgressSyncMerger {
       if (at.isAfter(currentAt)) byKey[key] = row;
     }
     return byKey.values.toList();
+  }
+
+  List<Map<String, dynamic>> _mergeFavorites(
+    List<Map<String, dynamic>> a,
+    List<Map<String, dynamic>> b,
+  ) {
+    final byTest = <String, Map<String, dynamic>>{};
+    for (final row in [...a, ...b]) {
+      final testId = row['test_id']?.toString() ?? '';
+      if (testId.isEmpty) continue;
+      byTest.putIfAbsent(testId, () => row);
+    }
+    return byTest.values.toList();
   }
 
   List<Map<String, dynamic>> _mergeRecovered(

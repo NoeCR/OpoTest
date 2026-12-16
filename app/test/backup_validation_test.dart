@@ -15,6 +15,18 @@ void main() {
       expect(() => validateContentBackup(valid()), returnsNormally);
     });
 
+    test('acepta un paquete de temario (content_pack)', () {
+      expect(
+        () => validateContentBackup({
+          'app': AppConstants.id,
+          'kind': 'content_pack',
+          'version': 1,
+          'tests': [],
+        }),
+        returnsNormally,
+      );
+    });
+
     test('acepta id de backups antiguos', () {
       expect(
         () => validateContentBackup(valid(app: AppConstants.legacyIds.first)),

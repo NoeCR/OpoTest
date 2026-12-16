@@ -14,8 +14,9 @@ void validateContentBackup(Map<String, dynamic> payload) {
   if (!isKnownAppId(payload['app']?.toString())) {
     throw BackupValidationException('Archivo no válido para ${AppConstants.name}.');
   }
-  if (payload['kind'] != contentBackupKind) {
-    throw BackupValidationException('No es una copia de contenido.');
+  final kind = payload['kind']?.toString();
+  if (kind != contentBackupKind && kind != contentPackKind) {
+    throw BackupValidationException('No es una copia de contenido ni un paquete de temario.');
   }
   final version = (payload['version'] as num?)?.toInt();
   if (version == null || version > contentBackupVersion) {

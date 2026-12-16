@@ -9,6 +9,7 @@ import '../models/content_kind.dart';
 import '../models/law_sort_mode.dart';
 import '../models/test_stats.dart';
 import '../features/temario_search/presentation/temario_search_screen.dart';
+import '../features/test_actions/presentation/test_actions_sheet.dart';
 import '../navigation/app_navigation.dart';
 import '../services/test_launcher.dart';
 import '../state/app_state.dart';
@@ -380,11 +381,14 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
   ContentKind _kind = ContentKind.tests;
   Set<String> _attempted = {};
   List<Map<String, dynamic>> _titles = [];
+  Map<String, List<String>> _titleTestIds = {};
   List<String> _examIds = [];
   List<String> _officialIds = [];
   List<String> _ownIds = [];
   List<String> _lawTestIds = [];
   Map<String, TestStats> _stats = {};
+  Set<String> _favorites = {};
+  Set<String> _hidden = {};
   bool _loading = true;
   bool _defaultKindApplied = false;
 
@@ -403,6 +407,15 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
     final db = context.read<AppDatabase>();
     final userId = context.read<AppState>().activeUser?.id;
     final titles = await db.getTitlesForLaw(widget.lawId);
+    final titleTestIds = <String, List<String>>{};
+    for (final t in titles) {
+      final titleId = t['id'] as String;
+      Map<String, dynamic>? extra;
+      try {
+        extra = jsonDecode(t['payload'] as String) as Map<String, dynamic>;
+      } catch (_) {}
+      titleTestIds[titleId] = await db.testIdsForTitle(titleId, extra);
+    }
     final lawTestIds = await db.testIdsForLawType(widget.lawId, ContentKind.tests.dbType);
     final examIds = await db.testIdsForLawType(widget.lawId, ContentKind.exams.dbType);
     final officialIds = await db.testIdsForLawType(widget.lawId, ContentKind.official.dbType);
@@ -414,9 +427,14 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
             userId,
             [...lawTestIds, ...examIds, ...officialIds, ...ownIds],
           );
+    final favorites = userId == null ? <String>{} : await db.favoriteTestIds(userId);
+    final hidden = await db.hiddenTestIds();
     if (!mounted) return;
     setState(() {
+      _favorites = favorites;
+      _hidden = hidden;
       _titles = titles;
+      _titleTestIds = titleTestIds;
       _lawTestIds = lawTestIds;
       _examIds = examIds;
       _officialIds = officialIds;
@@ -449,7 +467,7 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
         ? cleanText(title?['name_es'])
         : cleanText(titleRow['name']);
 
-    final titleTests = titleLevelTestIds(payload, titleId);
+    final titleTests = await db.testIdsForTitle(titleId, payload);
 
     if (titleUsesHierarchy(payload, titleId)) {
       await context.pushPage(
@@ -489,14 +507,25 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
         extra = jsonDecode(t['payload'] as String) as Map<String, dynamic>;
       } catch (_) {}
       if (titleHasTests(extra, t['id'] as String)) {
-        total += allTestIdsForTitlePayload(extra, t['id'] as String).length;
+        total += _visibleTitleTestIds(t['id'] as String, extra).length;
       }
     }
     return total;
   }
 
+  List<String> _visibleTitleTestIds(String titleId, Map<String, dynamic>? extra) {
+    return [
+      for (final id in allTestIdsForTitlePayload(extra, titleId))
+        if (!_hidden.contains(id)) id,
+    ];
+  }
+
   ProgressCounts _titleProgress(String titleId, Map<String, dynamic>? extra) {
-    return progressCounts(allTestIdsForTitlePayload(extra, titleId), _attempted);
+    return progressCounts(_visibleTitleTestIds(titleId, extra), _attempted);
+  }
+
+  Future<void> _showTestActions(String testId, int displayIndex) {
+    return showTestActionsSheet(context, testId: testId, displayIndex: displayIndex);
   }
 
   String _titleFooter(Map<String, dynamic>? extra, String code, String name) {
@@ -544,7 +573,9 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
       return TestPickerGrid(
         ids: _examIds,
         stats: _stats,
+        favorites: _favorites,
         onOpen: _openTest,
+        onActions: _showTestActions,
         emptyLabel: 'No hay exámenes en esta ley',
       );
     }
@@ -552,7 +583,9 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
       return TestPickerGrid(
         ids: _officialIds,
         stats: _stats,
+        favorites: _favorites,
         onOpen: _openTest,
+        onActions: _showTestActions,
         emptyLabel: 'No hay preguntas oficiales en esta ley',
       );
     }
@@ -560,7 +593,9 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
       return TestPickerGrid(
         ids: _ownIds,
         stats: _stats,
+        favorites: _favorites,
         onOpen: _openTest,
+        onActions: _showTestActions,
         emptyLabel: 'No hay preguntas propias en esta ley',
       );
     }
@@ -579,7 +614,8 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
       try {
         extra = jsonDecode(t['payload'] as String) as Map<String, dynamic>;
       } catch (_) {}
-      return titleHasTests(extra, t['id'] as String);
+      return titleHasTests(extra, t['id'] as String) &&
+          _visibleTitleTestIds(t['id'] as String, extra).isNotEmpty;
     }).toList();
 
     if (titlesWithTests.isNotEmpty) {
@@ -608,7 +644,9 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
       return TestPickerGrid(
         ids: _lawTestIds,
         stats: _stats,
+        favorites: _favorites,
         onOpen: _openTest,
+        onActions: _showTestActions,
       );
     }
 

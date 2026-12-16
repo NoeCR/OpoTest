@@ -449,7 +449,7 @@ class _TestSessionScreenState extends State<TestSessionScreen> with WidgetsBindi
                             ),
                           ],
                         ),
-                        if (showClarification && q.clarificationHtml.isNotEmpty)
+                        if (showClarification && q.hasStudyMaterial)
                           Align(
                             alignment: Alignment.centerLeft,
                             child: TextButton.icon(
@@ -460,7 +460,7 @@ class _TestSessionScreenState extends State<TestSessionScreen> with WidgetsBindi
                                 shape: const RoundedRectangleBorder(
                                   borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
                                 ),
-                                builder: (_) => ClarificationSheet(html: q.clarificationHtml),
+                                builder: (_) => ClarificationSheet(html: q.studyHtml),
                               ),
                               icon: const Icon(Icons.info_outline, size: 18),
                               label: const Text('Nota aclaratoria'),
@@ -472,12 +472,13 @@ class _TestSessionScreenState extends State<TestSessionScreen> with WidgetsBindi
                 ),
                 const SizedBox(height: 12),
                 for (var i = 0; i < q.answers.length; i++)
-                  _AnswerTile(
-                    text: q.answers[i],
-                    selected: selected == i + 1,
-                    state: _answerState(q, i + 1, selected),
-                    onTap: () => _select(i + 1),
-                  ),
+                  if (q.answers[i].trim().isNotEmpty)
+                    _AnswerTile(
+                      text: q.answers[i],
+                      selected: selected == i + 1,
+                      state: _answerState(q, i + 1, selected),
+                      onTap: () => _select(i + 1),
+                    ),
                 if (_showQuestionNavButtons) ...[
                   const SizedBox(height: 8),
                   _buildQuestionNavigationRow(index),
