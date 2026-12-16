@@ -300,7 +300,7 @@ class AppDatabase {
   static Future<Database> _openDatabase(String path) {
     return openDatabase(
       path,
-      version: 8,
+      version: 9,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
     );
@@ -376,6 +376,18 @@ class AppDatabase {
     await _createQuestionReviewStateTable(db);
     await _createUserProfileSyncTable(db);
     await _createTestCurationTables(db);
+    await _createFavoriteTemarioNodesTable(db);
+  }
+
+  static Future<void> _createFavoriteTemarioNodesTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE favorite_temario_nodes (
+        user_id TEXT NOT NULL,
+        node_key TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        PRIMARY KEY (user_id, node_key)
+      )
+    ''');
   }
 
   static Future<void> _createTestCurationTables(Database db) async {
@@ -492,6 +504,9 @@ class AppDatabase {
       await db.execute('ALTER TABLE tests ADD COLUMN edited INTEGER NOT NULL DEFAULT 0');
       await _createTestCurationTables(db);
     }
+    if (oldVersion < 9) {
+      await _createFavoriteTemarioNodesTable(db);
+    }
   }
 
   static Database get db {
@@ -518,6 +533,7 @@ class AppDatabase {
     await db.delete('in_progress_sessions', where: 'user_id = ?', whereArgs: [userId]);
     await db.delete('user_profile_sync', where: 'user_id = ?', whereArgs: [userId]);
     await db.delete('favorite_tests', where: 'user_id = ?', whereArgs: [userId]);
+    await db.delete('favorite_temario_nodes', where: 'user_id = ?', whereArgs: [userId]);
     await db.delete('users', where: 'id = ?', whereArgs: [userId]);
   }
 
@@ -939,6 +955,29 @@ class AppDatabase {
       if (ids.isNotEmpty) return withoutHiddenTests(ids);
     }
     return withoutHiddenTests(await _testIdsForChapterFromDb(chapterId));
+  }
+
+  Future<List<String>> testIdsForSection(String sectionId, Map<String, dynamic>? chapterPayload) async {
+    if (chapterPayload != null) {
+      final ids = allTestIdsFromQMap(chapterPayload['qBySection'], sectionId);
+      if (ids.isNotEmpty) return withoutHiddenTests(ids);
+    }
+    return withoutHiddenTests(await _testIdsForSectionFromDb(sectionId));
+  }
+
+  Future<List<String>> _testIdsForSectionFromDb(String sectionId) async {
+    final rows = await db.query('tests', columns: ['id', 'payload']);
+    final ids = <String>[];
+    for (final row in rows) {
+      try {
+        final json = jsonDecode(row['payload'] as String) as Map<String, dynamic>;
+        final test = json['test'] as Map<String, dynamic>? ?? {};
+        if (test['idSection']?.toString() == sectionId) {
+          ids.add(row['id'] as String);
+        }
+      } catch (_) {}
+    }
+    return ids;
   }
 
   Future<List<String>> _testIdsForChapterFromDb(String chapterId) async {
@@ -1404,6 +1443,106 @@ class AppDatabase {
         whereArgs: [userId, testId],
       );
     }
+  }
+
+  Future<Set<String>> favoriteTemarioNodeKeys(String userId) async {
+    final rows = await db.query(
+      'favorite_temario_nodes',
+      columns: ['node_key'],
+      where: 'user_id = ?',
+      whereArgs: [userId],
+      orderBy: 'created_at',
+    );
+    return {for (final r in rows) r['node_key'] as String};
+  }
+
+  Future<void> setFavoriteTemarioNode({
+    required String userId,
+    required String nodeKey,
+    required bool favorite,
+  }) async {
+    if (favorite) {
+      await db.insert(
+        'favorite_temario_nodes',
+        {
+          'user_id': userId,
+          'node_key': nodeKey,
+          'created_at': DateTime.now().toIso8601String(),
+        },
+        conflictAlgorithm: ConflictAlgorithm.ignore,
+      );
+    } else {
+      await db.delete(
+        'favorite_temario_nodes',
+        where: 'user_id = ? AND node_key = ?',
+        whereArgs: [userId, nodeKey],
+      );
+    }
+  }
+
+  Future<void> hideTests(Iterable<String> testIds) async {
+    final at = DateTime.now();
+    for (final id in testIds) {
+      if (id.isEmpty) continue;
+      await hideTest(id, at: at);
+    }
+  }
+
+  /// Actualiza `code` y/o `name_es` del título, capítulo o sección en el payload del título.
+  Future<void> updateTemarioNodeLabels({
+    required String titleId,
+    String? chapterId,
+    String? sectionId,
+    String? code,
+    String? nameEs,
+  }) async {
+    final rows = await db.query('titles', where: 'id = ?', whereArgs: [titleId], limit: 1);
+    if (rows.isEmpty) return;
+    final payload = Map<String, dynamic>.from(jsonDecode(rows.first['payload'] as String) as Map);
+    var rowCode = rows.first['code']?.toString() ?? '';
+    var rowName = rows.first['name']?.toString() ?? '';
+
+    void patchMap(Map<String, dynamic> map) {
+      if (code != null) map['code'] = code;
+      if (nameEs != null) map['name_es'] = nameEs;
+    }
+
+    if (sectionId != null && sectionId.isNotEmpty && chapterId != null && chapterId.isNotEmpty) {
+      final sections = mapsOf(payload['arSections']);
+      for (final section in sections) {
+        if (section['id']?.toString() == sectionId) {
+          patchMap(section);
+          break;
+        }
+      }
+      payload['arSections'] = sections;
+    } else if (chapterId != null && chapterId.isNotEmpty) {
+      final chapters = mapsOf(payload['arChapters']);
+      for (final chapter in chapters) {
+        if (chapter['id']?.toString() == chapterId) {
+          patchMap(chapter);
+          break;
+        }
+      }
+      payload['arChapters'] = chapters;
+    } else {
+      final title = Map<String, dynamic>.from(asStringMap(payload['title']) ?? {});
+      patchMap(title);
+      payload['title'] = title;
+      if (code != null) rowCode = code;
+      if (nameEs != null) rowName = nameEs;
+    }
+
+    await db.update(
+      'titles',
+      {
+        'code': rowCode,
+        'name': rowName,
+        'payload': jsonEncode(payload),
+      },
+      where: 'id = ?',
+      whereArgs: [titleId],
+    );
   }
 
   Future<Set<String>> hiddenTestIds() async {
@@ -1873,6 +2012,14 @@ class AppDatabase {
               whereArgs: [userId],
               orderBy: 'created_at',
             ),
+      'favorite_temario_nodes': userId == null
+          ? await db.query('favorite_temario_nodes', orderBy: 'created_at')
+          : await db.query(
+              'favorite_temario_nodes',
+              where: 'user_id = ?',
+              whereArgs: [userId],
+              orderBy: 'created_at',
+            ),
       'recovered_questions': await _recoveredQuestionsForExport(userId),
       'question_review_states': await _questionReviewsForExport(userId),
       ...clears,
@@ -2209,6 +2356,7 @@ class AppDatabase {
     }
 
     await _insertFavoriteRows(backup['favorite_tests']);
+    await _insertFavoriteTemarioRows(backup['favorite_temario_nodes']);
 
     final recoveredRows = backup['recovered_questions'] as List? ?? [];
     for (final raw in recoveredRows) {
@@ -2330,6 +2478,7 @@ class AppDatabase {
     }
 
     await _insertFavoriteRows(payload['favorite_tests'], userId: userId);
+    await _insertFavoriteTemarioRows(payload['favorite_temario_nodes'], userId: userId);
 
     final recoveredRows = payload['recovered_questions'] as List? ?? [];
     for (final raw in recoveredRows) {
@@ -2375,6 +2524,25 @@ class AppDatabase {
         {
           'user_id': uid,
           'test_id': testId,
+          'created_at': item['created_at']?.toString() ?? DateTime.now().toIso8601String(),
+        },
+        conflictAlgorithm: ConflictAlgorithm.ignore,
+      );
+    }
+  }
+
+  Future<void> _insertFavoriteTemarioRows(Object? raw, {String? userId}) async {
+    if (raw is! List) return;
+    for (final item in raw) {
+      if (item is! Map) continue;
+      final uid = userId ?? item['user_id']?.toString() ?? '';
+      final nodeKey = item['node_key']?.toString() ?? '';
+      if (uid.isEmpty || nodeKey.isEmpty) continue;
+      await db.insert(
+        'favorite_temario_nodes',
+        {
+          'user_id': uid,
+          'node_key': nodeKey,
           'created_at': item['created_at']?.toString() ?? DateTime.now().toIso8601String(),
         },
         conflictAlgorithm: ConflictAlgorithm.ignore,

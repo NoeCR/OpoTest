@@ -15,7 +15,10 @@ import '../services/test_launcher.dart';
 import '../state/app_state.dart';
 import '../state/progress_reload.dart';
 import '../theme/app_theme.dart';
+import '../features/temario_actions/domain/temario_node_ref.dart';
+import '../features/temario_actions/presentation/temario_actions_sheet.dart';
 import '../utils/exam_blocks.dart';
+import '../utils/exam_final_catalog.dart';
 import '../utils/law_sort.dart';
 import '../utils/qmap.dart';
 import '../widgets/app_decorations.dart';
@@ -615,6 +618,18 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
                   footerLabel: section.subtitle ?? '${visible.length} exámenes',
                   progress: _sectionProgress(section.testIds),
                   onTap: disabled ? () {} : () => _openExamSection(section),
+                  onLongPress: disabled
+                      ? null
+                      : () {
+                          final node = section.key == ExamBlockGrouping.fullSetKey
+                              ? TemarioNodeRef.examFullSet(lawId: widget.lawId)
+                              : TemarioNodeRef.examBlock(
+                                  lawId: widget.lawId,
+                                  titleId: ExamFinalCatalog.finalsTitleId,
+                                  blockChapterId: section.key,
+                                );
+                          showTemarioActionsSheet(context, node: node);
+                        },
                 ),
               ),
             );
@@ -681,11 +696,16 @@ class _LawContentScreenState extends State<LawContentScreen> with ProgressReload
           } catch (_) {}
           final code = t['code'] as String? ?? '';
           final name = t['name'] as String? ?? '';
+          final titleId = t['id'] as String;
           return TopicProgressCard(
             title: code.isNotEmpty ? code : name,
             footerLabel: _titleFooter(extra, code, name),
-            progress: _titleProgress(t['id'] as String, extra),
+            progress: _titleProgress(titleId, extra),
             onTap: () => _openTitle(t),
+            onLongPress: () => showTemarioActionsSheet(
+              context,
+              node: TemarioNodeRef.title(lawId: widget.lawId, titleId: titleId),
+            ),
           );
         },
       );

@@ -16,6 +16,7 @@ class TopicProgressCard extends StatelessWidget {
     required this.footerLabel,
     required this.progress,
     required this.onTap,
+    this.onLongPress,
     this.leading,
     this.trailing,
   });
@@ -24,6 +25,7 @@ class TopicProgressCard extends StatelessWidget {
   final String footerLabel;
   final ProgressCounts progress;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
   final Widget? leading;
   final Widget? trailing;
 
@@ -42,6 +44,8 @@ class TopicProgressCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         child: InkWell(
           onTap: onTap,
+          onLongPress: onLongPress,
+          onSecondaryTap: onLongPress,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

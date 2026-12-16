@@ -8,6 +8,8 @@ import '../state/progress_reload.dart';
 import '../theme/app_theme.dart';
 import '../utils/qmap.dart';
 import '../widgets/app_decorations.dart';
+import '../features/temario_actions/domain/temario_node_ref.dart';
+import '../features/temario_actions/presentation/temario_actions_sheet.dart';
 import '../widgets/topic_progress_card.dart';
 import 'title_tests_screen.dart';
 
@@ -181,6 +183,24 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
     ];
   }
 
+  void _showFolderActions(Map<String, dynamic> folder) {
+    final id = folder['id']?.toString() ?? '';
+    if (id.isEmpty) return;
+    final node = _isChapter
+        ? TemarioNodeRef.section(
+            lawId: widget.lawId,
+            titleId: widget.titleId,
+            chapterId: widget.chapterId ?? '',
+            sectionId: id,
+          )
+        : TemarioNodeRef.chapter(
+            lawId: widget.lawId,
+            titleId: widget.titleId,
+            chapterId: id,
+          );
+    showTemarioActionsSheet(context, node: node);
+  }
+
   Future<void> _openLooseTests() async {
     final ids = _looseTitleTests;
     if (ids.isEmpty) return;
@@ -246,6 +266,7 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
                           footerLabel: _folderFooter(folder),
                           progress: progressCounts(_folderTestIds(folder), _attempted),
                           onTap: () => _isChapter ? _openSection(folder) : _openChapter(folder),
+                          onLongPress: () => _showFolderActions(folder),
                         ),
                       if (loose.isNotEmpty)
                         TopicProgressCard(
