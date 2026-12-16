@@ -38,9 +38,20 @@ class TemarioNodeResolver {
             await db.getTitle(ref.titleId);
         return db.testIdsForSection(sectionId, chapterPayload);
       case TemarioNodeKind.examFullSet:
-        final sections = await ExamBlockGrouping.sectionsForLaw(db, ref.lawId);
+        final examRows = await AppDatabase.db.query(
+          'tests',
+          columns: ['id'],
+          where: 'law_id = ? AND type = ?',
+          whereArgs: [ref.lawId, 'exam'],
+        );
+        final examIds = [for (final r in examRows) r['id'] as String];
+        final sections = await ExamBlockGrouping.sectionsForLaw(
+          db: db,
+          lawId: ref.lawId,
+          examIds: examIds,
+        );
         final ids = <String>[];
-        for (final section in sections) {
+        for (final section in sections ?? const <ExamBlockSection>[]) {
           if (section.key == ExamBlockGrouping.fullSetKey) {
             ids.addAll(section.testIds);
           }
