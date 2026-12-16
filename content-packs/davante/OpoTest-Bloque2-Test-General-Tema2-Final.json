@@ -1,0 +1,819 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "assign_orphan_exams_to_chapter_id": "9161",
+  "assign_orphan_exams_law_id": "62",
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9160",
+      "law_id": "62",
+      "code": "Exámenes finales",
+      "name": "Exámenes finales",
+      "order_idx": 5,
+      "payload": {
+        "title": {
+          "id": "9160",
+          "idLaw": "62",
+          "code": "Exámenes finales",
+          "name_es": "Exámenes finales por bloque",
+          "order": "5"
+        },
+        "arChapters": [
+          {
+            "id": "9161",
+            "idTitle": "9160",
+            "code": "Bloque 1",
+            "name_es": "Temario Bloque 1",
+            "order": "1"
+          },
+          {
+            "id": "9162",
+            "idTitle": "9160",
+            "code": "Bloque 2",
+            "name_es": "Temario Bloque 2",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9160": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9161": {
+            "mainLevel": [],
+            "subLevel": []
+          },
+          "9162": {
+            "mainLevel": [
+              "926200"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926200",
+      "law_id": "62",
+      "title_id": "9160",
+      "chapter_id": "9162",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926200",
+          "name": "Test general tema 2",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9160",
+          "idChapter": "9162",
+          "idSection": "",
+          "idArticle": "",
+          "index": "1",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "La propuesta más aceptada de definición de Bases de datos es la propuesta por:",
+                  "answer1_es": "Prieto (1985)",
+                  "answer2_es": "Flory (1982)",
+                  "answer3_es": "Cood (1980)",
+                  "answer4_es": "Ninguna es correcta",
+                  "solution": "1",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "Es un formato propio del S.O. Microsoft Windows, que se utiliza con Microsoft Paint:",
+                  "answer1_es": ".psd",
+                  "answer2_es": ".pdf",
+                  "answer3_es": ".bmp",
+                  "answer4_es": ".jpg",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "En cuanto a los discos duros, qué expresión es incorrecta:",
+                  "answer1_es": "Según su ubicación respecto a la conexión, pueden ser internos: conectados en el interior del ordenado, directamente a la placa base (conexión normalmente IDE o SATA), o externos.",
+                  "answer2_es": "Ofrecen almacenamiento no volátil.",
+                  "answer3_es": "Según su arquitectura, hay Discos Magnéticos (SSD) y Discos de estado sólido (HDD).",
+                  "answer4_es": "Es necesario que se les dé un formateo, es decir, indicar un sistema de archivos, para utilizarlos",
+                  "solution": "3",
+                  "textClarification_es": "Los SSD son de estado sólido y los HDD son magnéticos; la opción incorrecta intercambia ambas denominaciones."
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "La regla de Cood para un sistema de gestión de bases de datos relacionales que indica que la distribución de la base de datos debe ser invisible a los usuarios, que se debe trabajar igual en una base de datos centralizada que en una distribuida, es:",
+                  "answer1_es": "Regla 0: Tratamiento sistemático de valores nulos.",
+                  "answer2_es": "La Regla 1: Independencia de la distribución.",
+                  "answer3_es": "La Regla 11: Independencia de la distribución.",
+                  "answer4_es": "Regla 12: La regla de la no subversión.",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿A qué versión de Windows pertenece la edición IoT (Internet of Things)?",
+                  "answer1_es": "Windows ME",
+                  "answer2_es": "Windows 10",
+                  "answer3_es": "Windows 11",
+                  "answer4_es": "Windows 12",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué hace la operación con ficheros llamada «concatenar»?",
+                  "answer1_es": "libera el espacio en memoria principal y evita fichero corruptos.",
+                  "answer2_es": "modificar la disposición de los registros en base a uno o más campos.",
+                  "answer3_es": "genera un nuevo fichero que es la unión de dos o más ficheros.",
+                  "answer4_es": "cambia el nombre del fichero.",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "En la arquitectura de procesadores, ¿qué es un thread?",
+                  "answer1_es": "un circuito físico integrado.",
+                  "answer2_es": "la unidad básica de ejecución dentro de un proceso.",
+                  "answer3_es": "la posibilidad de realizar varias operaciones de forma simultánea.",
+                  "answer4_es": "la medida de velocidad de procesos cuando se realizan de forma simultánea.",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "En cuanto al propósito de la información obtenida por un sistema de información, indica cuál de las siguientes definiciones es correcta:",
+                  "answer1_es": "Los sistemas transaccionales no automatizan procesos operativos dentro de una organización.",
+                  "answer2_es": "Los sistemas de soporte a la toma de Decisiones, ofrecen información para facilitar la toma de decisiones sólo a los altos cargos ejecutivos.",
+                  "answer3_es": "Los sistemas Estratégicos, ayudan a lograr ventajas competitivas.",
+                  "answer4_es": "Todas son correctas.",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "La evolución moderna de VGA:",
+                  "answer1_es": "Puede tener su propia memoria dedicada.",
+                  "answer2_es": "Puede tener su propio ventilador.",
+                  "answer3_es": "Las respuestas a) y b) son correctas.",
+                  "answer4_es": "Las respuestas a) y b) son falsas.",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes afirmaciones es falsa?",
+                  "answer1_es": "En un programa orientado a objetos, los objetos son entidades que describen el estado (atributos) y el comportamiento (métodos).",
+                  "answer2_es": "Algunos de los conceptos de programación orientada a objetos utilizados son: clase, herencia, polimorfismo y sobrecarga.",
+                  "answer3_es": "En una BDOO, los datos se almacenan como objetos en vez de como tablas.",
+                  "answer4_es": "En una BDOO, los datos se almacenan como tablas en vez de como listas.",
+                  "solution": "4",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "Un Sistema Operativo Multiproceso que distribuye la carga de procesamiento por igual entre todos los procesadores existentes es:",
+                  "answer1_es": "Irregular",
+                  "answer2_es": "Regular",
+                  "answer3_es": "Simétrico",
+                  "answer4_es": "Equilibrado",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes no es una característica de las listas?",
+                  "answer1_es": "Permiten realizar inserciones en cualquier punto de la lista.",
+                  "answer2_es": "Todos los elementos tienen un antecesor y un sucesor.",
+                  "answer3_es": "Los elementos no se almacenan contiguamente en la memoria.",
+                  "answer4_es": "Todas son características de las listas.",
+                  "solution": "2",
+                  "textClarification_es": "En una lista enlazada los nodos extremos no tienen antecesor y sucesor simultáneamente."
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "Si queremos guardar un archivo de 5GB en un formato compatible tanto en Windows como en Mac y Linux, utilizaremos el sistema:",
+                  "answer1_es": "NTFS",
+                  "answer2_es": "FAT32",
+                  "answer3_es": "exFAT",
+                  "answer4_es": "Ninguno de los anteriores",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "Prieto propone en 2006 una clasificación para la representación de textos, que es, caracteres:",
+                  "answer1_es": "Alfabéticos, numéricos, alfanuméricos y especiales.",
+                  "answer2_es": "Alfabéticos, numéricos, alfanuméricos, booleanos y especiales.",
+                  "answer3_es": "Alfabéticos, numéricos, especiales, geométricos y gráficos y de control.",
+                  "answer4_es": "Alfabéticos, numéricos, geométricos y gráficos.",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "Todos aquellos nodos que no tienen hijos...",
+                  "answer1_es": "siempre se encuentran en los extremos de la estructura.",
+                  "answer2_es": "se denominan nodos hoja.",
+                  "answer3_es": "las respuestas a y b son correctas.",
+                  "answer4_es": "ninguna es correcta.",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "En el sistema de codificación BCD, el valor decimal 649 es:",
+                  "answer1_es": "0101001001001",
+                  "answer2_es": "011001001001",
+                  "answer3_es": "010101001001",
+                  "answer4_es": "011001001000",
+                  "solution": "2",
+                  "textClarification_es": "BCD empaqueta cada dígito decimal en 4 bits: 6=0110, 4=0100, 9=1001."
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "El formato Joint Photographic Experts Group:",
+                  "answer1_es": "permite imágenes sin fondo",
+                  "answer2_es": "ofrece muchas técnicas de compresión",
+                  "answer3_es": "no ofrece técnicas de comprensión",
+                  "answer4_es": "Todas son falsas",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "Un conector de sonido TS/TRS mide:",
+                  "answer1_es": "6,35 mm",
+                  "answer2_es": "3,5 mm",
+                  "answer3_es": "2,5 mm",
+                  "answer4_es": "Todas son correctas",
+                  "solution": "4",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "En una base de datos se puede considerar que hay 3 niveles de abstracción, que son:",
+                  "answer1_es": "Interno, externo y de vistas",
+                  "answer2_es": "Interno, de vistas y conceptual",
+                  "answer3_es": "Interno, de consulta y externo",
+                  "answer4_es": "Interno, externo y tiers",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "El socket de procesador PGA:",
+                  "answer1_es": "Está formado por orificios en su superficie.",
+                  "answer2_es": "Tiene una superficie plana.",
+                  "answer3_es": "Es menos antiguo que el LGA.",
+                  "answer4_es": "Ninguna es correcta.",
+                  "solution": "1",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "21",
+                "q": {
+                  "text_es": "La capa que está por encima del hardware y cuya función es ocultar las particularidades de éste a los usuarios y a los programas es:",
+                  "answer1_es": "La Bios",
+                  "answer2_es": "La UEFI",
+                  "answer3_es": "El sistema operativo",
+                  "answer4_es": "La interfaz",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "22",
+                "q": {
+                  "text_es": "El comando en Linux «touch /home/ejercicio.txt»:",
+                  "answer1_es": "Si el fichero ya existe en el directorio home, actualiza la fecha y hora",
+                  "answer2_es": "Muestra el contenido del fichero ejercicio.txt",
+                  "answer3_es": "Comprime el fichero ejercicio.txt en el fichero ejercicio.tch",
+                  "answer4_es": "Ningunas es correcta",
+                  "solution": "1",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "23",
+                "q": {
+                  "text_es": "El tratamiento de información en un sistema basado en ordenador es:",
+                  "answer1_es": "almacenar datos, con el fin de que no se pierda información.",
+                  "answer2_es": "recolectar, manipular, almacenar y procesar datos, con el fin de convertirlos en información útil, logrando un objetivo.",
+                  "answer3_es": "recolectar, y almacenar datos, con el fin de convertirlos en cualquier información.",
+                  "answer4_es": "Ninguna es correcta.",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "24",
+                "q": {
+                  "text_es": "¿Cuál es un estándar para representar números decimales en el sistema binario, en donde cada dígito decimal, es codificado con una secuencia de 4 bits?",
+                  "answer1_es": "Four-Binay Decimal",
+                  "answer2_es": "Binary-Coded Decimal",
+                  "answer3_es": "Binary-Quartet Decimal",
+                  "answer4_es": "Quarted Binay Decimal",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "25",
+                "q": {
+                  "text_es": "¿Cuál es la diferencia entre álgebra y cálculo relacional?",
+                  "answer1_es": "El Álgebra relacional es de tipo declarativo mientras que el cálculo relacional es de tipo procedimental.",
+                  "answer2_es": "El Álgebra relacional es de tipo declarativo mientras que el cálculo relacional es de tipo deductivo.",
+                  "answer3_es": "El Álgebra relacional es de tipo deductivo mientras que el cálculo relacional es de tipo declarativo.",
+                  "answer4_es": "El Álgebra relacional es de tipo procedimental mientras que el cálculo relacional es de tipo declarativo.",
+                  "solution": "4",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "26",
+                "q": {
+                  "text_es": "En la representación de algoritmos, ¿cómo es conocido también el Diagrama Nassi-Shneideman?",
+                  "answer1_es": "De lenguaje natural",
+                  "answer2_es": "Top-down",
+                  "answer3_es": "De Chapin",
+                  "answer4_es": "Goloso",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "27",
+                "q": {
+                  "text_es": "El sistema Operativo iOS:",
+                  "answer1_es": "Es privado y exclusivo para dispositivos Apple.",
+                  "answer2_es": "libero su SDK o kit de desarrollo de software, para poder ser implementado y mejorado por desarrolladores que así lo decidan.",
+                  "answer3_es": "está basado en Darwin BSD.",
+                  "answer4_es": "Todas son correctas.",
+                  "solution": "4",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "28",
+                "q": {
+                  "text_es": "¿En qué generación de ordenadores se utilizaban cilindros magnéticos para almacenamiento?",
+                  "answer1_es": "Primera generación",
+                  "answer2_es": "Segunda generación",
+                  "answer3_es": "Tercera generación",
+                  "answer4_es": "Ninguna es correcta.",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "29",
+                "q": {
+                  "text_es": "Se refiere a la cantidad de bits de información necesarios para representar el color de un píxel en una imagen digital (o en un framebuffer) es:",
+                  "answer1_es": "resolución de imagen",
+                  "answer2_es": "resolución de color",
+                  "answer3_es": "profundidad de color",
+                  "answer4_es": "modelo de color",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "30",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes afirmaciones es correcta respecto a la estructura de datos «grafo»?",
+                  "answer1_es": "El grado de un nodo es el número de aristas que inciden en todos los nodos.",
+                  "answer2_es": "El grado de un nodo es el número de aristas que inciden a ese nodo.",
+                  "answer3_es": "El vértice de partida de una arista no puede ser el mismo que el de llegada.",
+                  "answer4_es": "Se pueden formar ciclos, que es un camino que empieza en un nodo y termina en otro nodo.",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "31",
+                "q": {
+                  "text_es": "Respecto a los antiguos sistemas de conexión en red mediante tarjetas con conectores BNC:",
+                  "answer1_es": "En las tarjetas se conectaba una pieza denominada comúnmente \"T\", con dos extremos a los cuales se conectaban los cables BNC",
+                  "answer2_es": "En la pieza denominada comúnmente \"T\", que se conectaba en el primer y último ordenador, había que conectar un cable BNC, y un terminador",
+                  "answer3_es": "Si una fallaba una tarjeta de red en uno de los ordenadores, o se desconectaba uno de los cables BNC o faltaba un terminador, dejaba de funcionar toda la red.",
+                  "answer4_es": "Todas son correctas.",
+                  "solution": "4",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "32",
+                "q": {
+                  "text_es": "Cypher es:",
+                  "answer1_es": "un lenguaje de consulta sobre B.D. Neo14x",
+                  "answer2_es": "un lenguaje de consulta de gráfico declarativo que permite realizar consultas de datos expresivas",
+                  "answer3_es": "un lenguaje de consulta de gráfico declarativo que no permite realizar consultas de datos expresivas",
+                  "answer4_es": "Ninguna es correcta",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "33",
+                "q": {
+                  "text_es": "¿Qué no es una máquina CNC?",
+                  "answer1_es": "Una máquina de control numérico por computadora que permite cortar con gran precisión diferentes tipos de materiales utilizando un rayo láser de un único tipo.",
+                  "answer2_es": "Una máquina de control numérico por computadora que permite cortar con gran precisión diferentes tipos de materiales utilizando un rayo láser de gran potencia.",
+                  "answer3_es": "Una máquina de control numérico por computadora que permite cortar con gran imprecisión diferentes tipos de materiales utilizando un rayo láser de gran potencia, que puede ser de diferentes tipos.",
+                  "answer4_es": "Una máquina que permite cortar con precisión materiales como, contrachapado, corcho, papel, cartón, metales.",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "34",
+                "q": {
+                  "text_es": "¿Qué versión de Windows en su versión de usuario y oficina se independiza definitivamente de MS-DOS?",
+                  "answer1_es": "Windows 2000",
+                  "answer2_es": "Windows ME",
+                  "answer3_es": "Windows XP",
+                  "answer4_es": "Windows Vista",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "35",
+                "q": {
+                  "text_es": "¿Cuál es la regla 3 de Cood para un sistema de gestión de bases de datos relacionales?",
+                  "answer1_es": "Tratamiento sistemático de valores nulos.",
+                  "answer2_es": "Regla de actualización de vistas.",
+                  "answer3_es": "Regla de acceso garantizado.",
+                  "answer4_es": "Independencia lógica de los datos.",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "36",
+                "q": {
+                  "text_es": "El valor 327 en base 10, es en base 16:",
+                  "answer1_es": "245",
+                  "answer2_es": "741",
+                  "answer3_es": "147",
+                  "answer4_es": "243",
+                  "solution": "3",
+                  "textClarification_es": "327 decimal = 0x147."
+                }
+              },
+              {
+                "order": "37",
+                "q": {
+                  "text_es": "Los tamaños habituales de los discos de almacenamiento internos en los ordenadores personales son 2,5 pulgadas y:",
+                  "answer1_es": "2 pulgadas",
+                  "answer2_es": "3 pulgadas",
+                  "answer3_es": "3,5 pulgadas",
+                  "answer4_es": "4 pulgadas",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "38",
+                "q": {
+                  "text_es": "El objetivo de que en una base de datos se deba permitir a múltiples usuarios actualizar los datos simultáneamente, es:",
+                  "answer1_es": "Atomicidad.",
+                  "answer2_es": "Preservar la integridad.",
+                  "answer3_es": "Evitar la inconsistencia.",
+                  "answer4_es": "Acceso concurrente.",
+                  "solution": "4",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "39",
+                "q": {
+                  "text_es": "Un array de dos dimensiones, conocido con el nombre de matriz, es...",
+                  "answer1_es": "un conjunto ordenado de elementos homogéneos que nos permite introducir un elemento en cualquier punto.",
+                  "answer2_es": "una variable que almacena la dirección de memoria de varias variables.",
+                  "answer3_es": "aquel de una dimensión que contiene vectores del mismo tipo y tamaño.",
+                  "answer4_es": "vector multidimensional que asigna posiciones de memoria contiguas a los elementos de cada fila",
+                  "solution": "4",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "40",
+                "q": {
+                  "text_es": "¿A partir de qué sistema operativo, ActiveSync se ha sustituido por el Windows Mobile Device Center?",
+                  "answer1_es": "Windows Vista",
+                  "answer2_es": "Windows Milenium",
+                  "answer3_es": "Windows 7",
+                  "answer4_es": "Ninguna es correcta",
+                  "solution": "1",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "41",
+                "q": {
+                  "text_es": "Un algoritmo de ordenamiento, que no tiene en cuenta el orden en el vector inicial, es:",
+                  "answer1_es": "Inestable.",
+                  "answer2_es": "Iterativo.",
+                  "answer3_es": "Recursivo.",
+                  "answer4_es": "De inserción.",
+                  "solution": "1",
+                  "textClarification_es": "La pregunta describe un ordenamiento por comparación que no depende del orden inicial (p. ej. heapsort); la opción que nombra esa propiedad es «Inestable» según el temario DAVANTE — conviene contrastar con el solucionario oficial."
+                }
+              },
+              {
+                "order": "42",
+                "q": {
+                  "text_es": "Respecto a los tipos de pantallas táctiles:",
+                  "answer1_es": "Las resistivas son menos sensibles a la presión que las capacitivas.",
+                  "answer2_es": "Las resistivas son más sensibles a la presión que las capacitivas.",
+                  "answer3_es": "Las capacitivas por su estructura en capas pierden brillo",
+                  "answer4_es": "Las resistivas deben tocarse con el cuerpo, no permiten el uso de guantes.",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "43",
+                "q": {
+                  "text_es": "Un archivo, en un sistema informático, es:",
+                  "answer1_es": "una estructura estática.",
+                  "answer2_es": "una estructura dinámica, cuyo tamaño no puede variar en tiempo de ejecución.",
+                  "answer3_es": "una estructura dinámica, cuyo tamaño puede variar en tiempo de ejecución.",
+                  "answer4_es": "Ninguna es correcta.",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "44",
+                "q": {
+                  "text_es": "A un fichero que es de estándares libres que pueden utilizarse sin ninguna restricción, se le llama de:",
+                  "answer1_es": "Licencia abierta.",
+                  "answer2_es": "Licencia cerrada.",
+                  "answer3_es": "Open ajar.",
+                  "answer4_es": "Users.",
+                  "solution": "1",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "45",
+                "q": {
+                  "text_es": "En los lenguajes de cood para manipulación de los datos, en el algebra relacional, la operación cuyo resultado esta formado por el conjunto de todas las tuplas que están en la primera relación y no están en la segunda, es:",
+                  "answer1_es": "PRODUCTO CARTESIANO",
+                  "answer2_es": "JOIN",
+                  "answer3_es": "PROYECT",
+                  "answer4_es": "DIFERENCIA",
+                  "solution": "4",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "46",
+                "q": {
+                  "text_es": "¿Cuál de los siguientes no es un sistema operativo para un dispositivo móvil?",
+                  "answer1_es": "Go",
+                  "answer2_es": "Android",
+                  "answer3_es": "Tizen",
+                  "answer4_es": "Symbian",
+                  "solution": "1",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "47",
+                "q": {
+                  "text_es": "El sistema de gestión de bases de datos Postgres..",
+                  "answer1_es": "Es un SGBD relacional orientado a objetos.",
+                  "answer2_es": "Es un SGBD de datos libre.",
+                  "answer3_es": "Es un SGBD publicado bajo la licencia PostgreSQL.",
+                  "answer4_es": "Todas son correctas.",
+                  "solution": "4",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "48",
+                "q": {
+                  "text_es": "Las unidades de esado sólido:",
+                  "answer1_es": "Disponen de conexión PCIe o SATA",
+                  "answer2_es": "Puede ser de 2,5 pulgadas, de 3 pulgadas o 7 pulgadas",
+                  "answer3_es": "Gira a intervalos y a una velocidad lenta",
+                  "answer4_es": "Todas son correctas",
+                  "solution": "3",
+                  "textClarification_es": "Los SSD no tienen partes giratorias; la afirmación sobre girar es la incorrecta."
+                }
+              },
+              {
+                "order": "49",
+                "q": {
+                  "text_es": "Las aplicaciones para Android:",
+                  "answer1_es": "se escriben y desarrollan en Java",
+                  "answer2_es": "usan la extensión .apk",
+                  "answer3_es": "utiliza SQLite para el almacenamiento de datos",
+                  "answer4_es": "Todas son correctas",
+                  "solution": "4",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "50",
+                "q": {
+                  "text_es": "En los ficheros de GNU/Linux, ¿qué atributo indica que un archivo está usando extensiones para mapear los bloques en el disco?",
+                  "answer1_es": "Atributo x",
+                  "answer2_es": "Atributo X",
+                  "answer3_es": "Atributo e",
+                  "answer4_es": "Atributo E",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "51",
+                "q": {
+                  "text_es": "¿Qué hace el comando de Unix «word count» con la opción -m?",
+                  "answer1_es": "imprime la longitud de la línea más larga.",
+                  "answer2_es": "imprime el número de palabras.",
+                  "answer3_es": "imprime el número de caracteres.",
+                  "answer4_es": "Ninguna es correcta.",
+                  "solution": "4",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "52",
+                "q": {
+                  "text_es": "En un directorio, el atributo H indica:",
+                  "answer1_es": "Que es de sólo lectura.",
+                  "answer2_es": "Que ha sido modificado.",
+                  "answer3_es": "Que es un directorio oculto.",
+                  "answer4_es": "Que lo ha creado el usuario administrador del equipo.",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "53",
+                "q": {
+                  "text_es": "¿Cuál es el tipo de conector USB que no tiene posición para su conexión?",
+                  "answer1_es": "Tipo A",
+                  "answer2_es": "Tipo B",
+                  "answer3_es": "Tipo C",
+                  "answer4_es": "Tipo micro USB",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "54",
+                "q": {
+                  "text_es": "El conector conocido como IEEE 1394:",
+                  "answer1_es": "No permite conexión plug & play",
+                  "answer2_es": "Es totalmente compatible con los conectores USB",
+                  "answer3_es": "Es un conector FireWire",
+                  "answer4_es": "Todas son correctas",
+                  "solution": "3",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "55",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes es una sistema de administración de bases de datos documentales?",
+                  "answer1_es": "BaseX.",
+                  "answer2_es": "Redis.",
+                  "answer3_es": "DynamoDB.",
+                  "answer4_es": "Ninguna es correcta.",
+                  "solution": "1",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "56",
+                "q": {
+                  "text_es": "En una impresora láser, en el proceso de impresión, no es correcto que...",
+                  "answer1_es": "un haz de luz láser, se refleja a través de un espejo sobre el tambor. Al incidir la luz sobre este, se carga electroestáticamente y atrae el polvo del tóner sobre su superficie para formar el carácter o figura sobre el tambor.",
+                  "answer2_es": "el tóner deposita el tóner en el papel, este pasa luego a través de un fusor, que es un rodillo giratorio que alcanza altas temperaturas. Por presión y temperatura funde el tóner sobre el papel.",
+                  "answer3_es": "Se almacenan los datos a imprimir en un buffer de memoria RAM que tiene la impresora.",
+                  "answer4_es": "Todas son correctas.",
+                  "solution": "4",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "57",
+                "q": {
+                  "text_es": "¿Cuál de los siguientes algoritmos iterativos limita cada proceso a un pequeño período, llamado quantum (Q) o time-slice?",
+                  "answer1_es": "Bubblesort.",
+                  "answer2_es": "Round-robin.",
+                  "answer3_es": "Quicksort con pivote.",
+                  "answer4_es": "Greedy.",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "58",
+                "q": {
+                  "text_es": "Sistemas operativos que unen dos o más ordenadores a través de algún medio de comunicación son:",
+                  "answer1_es": "Sistemas Distribuidos.",
+                  "answer2_es": "Sistemas en Red.",
+                  "answer3_es": "Sistemas Centralizados.",
+                  "answer4_es": "Ninguna es correcta.",
+                  "solution": "2",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "59",
+                "q": {
+                  "text_es": "De los siguientes sistemas de almacenamiento, ¿cuál alcanza mayor velocidad de transferencia?",
+                  "answer1_es": "USB 3.2",
+                  "answer2_es": "Disco duro IDE",
+                  "answer3_es": "Disco Duro SATA 1.0",
+                  "answer4_es": "USB 1.0",
+                  "solution": "1",
+                  "textClarification_es": ""
+                }
+              },
+              {
+                "order": "60",
+                "q": {
+                  "text_es": "Respecto a la estructura de datos «árbol», ¿qué expresión es correcta?",
+                  "answer1_es": "La altura de un nodo hoja será de cero, y la altura de un nodo se pue-de calcular sumando uno a la mayor altura de sus hijos.",
+                  "answer2_es": "La altura de un nodo en un árbol, se define como la longitud del camino más largo que comienza en el nodo y termina en una hoja.",
+                  "answer3_es": "La altura es el mayor nivel, por tanto, si el nivel de un árbol tiene como valor inicial 1, la altura será el número más alto de nivel (empezando por 1).",
+                  "answer4_es": "Todas son correctas.",
+                  "solution": "4",
+                  "textClarification_es": ""
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
