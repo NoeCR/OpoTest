@@ -8,6 +8,17 @@ Este formato sigue una estructura inspirada en [Keep a Changelog](https://keepac
 
 ---
 
+## [1.24.0] - 2026-12-16
+
+### Added
+- Título **Exámenes finales** con capítulos por bloque (escalable), import de pack con examen de bloque 2 y migración de exámenes sin bloque al bloque 1.
+- Pestaña Exámenes: bloques (incluso vacíos), acceso **Conjunto completo** con subtítulo dinámico.
+
+### Changed
+- Import de contenido: opción `assign_orphan_exams_to_chapter_id` para reasignar exámenes huérfanos bajo una ley.
+
+---
+
 ## [1.23.0] - 2026-12-16
 
 ### Added
