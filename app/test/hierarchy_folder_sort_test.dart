@@ -54,10 +54,17 @@ void main() {
     expect(hierarchyFolderSortModeFromStorage('custom'), HierarchyFolderSortMode.custom);
   });
 
-  test('scope key incluye ley, título y capítulo', () {
+  test('scope key para hijos del título (Bloque 2 → temas)', () {
     expect(
-      hierarchySubsectionOrderScopeKey(lawId: '1', titleId: '8', chapterId: '10'),
-      '1|8|10',
+      hierarchyFolderOrderScopeKey(lawId: '62', titleId: '9151'),
+      '62|9151',
+    );
+  });
+
+  test('scope key para subsecciones de un capítulo', () {
+    expect(
+      hierarchyFolderOrderScopeKey(lawId: '62', titleId: '9151', chapterId: '9281'),
+      '62|9151|9281',
     );
   });
 }

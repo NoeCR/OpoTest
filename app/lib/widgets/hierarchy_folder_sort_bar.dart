@@ -32,7 +32,7 @@ class HierarchyFolderSortBar extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
                   child: Text(
-                    'Ordenar subsecciones',
+                    'Ordenar secciones',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,

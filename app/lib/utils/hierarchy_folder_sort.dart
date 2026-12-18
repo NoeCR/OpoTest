@@ -31,13 +31,16 @@ List<Map<String, dynamic>> sortHierarchyFolders(
   return sorted;
 }
 
-/// Clave de preferencias por capítulo padre (subsecciones dentro de un capítulo).
-String hierarchySubsectionOrderScopeKey({
+/// Clave de preferencias para una lista de carpetas del temario bajo un padre.
+///
+/// - Sin [chapterId]: hijos del título (`arChapters`), p. ej. temas bajo Bloque 2.
+/// - Con [chapterId]: subsecciones del capítulo (`arSections`).
+String hierarchyFolderOrderScopeKey({
   required String lawId,
   required String titleId,
-  required String chapterId,
+  String? chapterId,
 }) =>
-    '$lawId|$titleId|$chapterId';
+    chapterId == null ? '$lawId|$titleId' : '$lawId|$titleId|$chapterId';
 
 List<String> mergeSubsectionCustomOrder(List<String> savedOrder, Iterable<String> currentIds) =>
     mergeCustomLawOrder(savedOrder, currentIds);

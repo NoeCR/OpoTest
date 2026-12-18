@@ -55,24 +55,25 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
 
   bool get _isChapter => widget.chapterId != null;
 
-  bool get _isSubsectionList => _isChapter;
+  /// Lista de carpetas con orden personalizable (capítulos del título o secciones del capítulo).
+  bool _hasFolderOrder(List<Map<String, dynamic>> rawFolders) => rawFolders.isNotEmpty;
 
-  String? get _subsectionOrderScope {
-    if (!_isSubsectionList || widget.chapterId == null) return null;
-    return hierarchySubsectionOrderScopeKey(
-      lawId: widget.lawId,
-      titleId: widget.titleId,
-      chapterId: widget.chapterId!,
-    );
-  }
+  String get _folderOrderScope => hierarchyFolderOrderScopeKey(
+        lawId: widget.lawId,
+        titleId: widget.titleId,
+        chapterId: widget.chapterId,
+      );
 
   List<Map<String, dynamic>> get _rawFolders {
     final raw = _isChapter ? widget.payload['arSections'] : widget.payload['arChapters'];
     return mapsOf(raw).where((folder) => _folderTestIds(folder).isNotEmpty).toList();
   }
 
-  List<Map<String, dynamic>> _sortedFolders(List<Map<String, dynamic>> raw) {
-    if (!_isSubsectionList || raw.isEmpty) {
+  List<Map<String, dynamic>> _sortedFolders(
+    List<Map<String, dynamic>> raw, {
+    required bool applyCustomOrder,
+  }) {
+    if (!applyCustomOrder || raw.isEmpty) {
       return sortHierarchyFolders(raw, HierarchyFolderSortMode.temario);
     }
     final currentIds = [for (final folder in raw) hierarchyFolderId(folder)];
@@ -94,8 +95,7 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
   }
 
   Future<void> _loadSubsectionSortPrefs() async {
-    final scope = _subsectionOrderScope;
-    if (scope == null) return;
+    final scope = _folderOrderScope;
     final prefs = await SharedPreferences.getInstance();
     final mode = hierarchyFolderSortModeFromStorage(
       prefs.getString('$_subsectionSortModePrefPrefix$scope'),
@@ -123,22 +123,19 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
   }
 
   Future<void> _persistSortMode(HierarchyFolderSortMode mode) async {
-    final scope = _subsectionOrderScope;
-    if (scope == null) return;
+    final scope = _folderOrderScope;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('$_subsectionSortModePrefPrefix$scope', mode.storageKey);
   }
 
   Future<void> _persistCustomOrder(List<String> order) async {
-    final scope = _subsectionOrderScope;
-    if (scope == null) return;
+    final scope = _folderOrderScope;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('$_subsectionCustomOrderPrefPrefix$scope', jsonEncode(order));
   }
 
   Future<void> _persistCustomLock(bool locked) async {
-    final scope = _subsectionOrderScope;
-    if (scope == null) return;
+    final scope = _folderOrderScope;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('$_subsectionCustomOrderLockedPrefPrefix$scope', locked);
   }
@@ -169,8 +166,8 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
       SnackBar(
         content: Text(
           next
-              ? 'Orden bloqueado. Ya puedes hacer scroll sin mover subsecciones.'
-              : 'Arrastra las subsecciones para cambiar el orden.',
+              ? 'Orden bloqueado. Ya puedes hacer scroll sin mover secciones.'
+              : 'Arrastra las secciones para cambiar el orden.',
         ),
       ),
     );
@@ -199,8 +196,8 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
     return true;
   }
 
-  void _syncCustomOrderIfNeeded(List<String> effectiveCustomOrder) {
-    if (!_isSubsectionList ||
+  void _syncCustomOrderIfNeeded(List<String> effectiveCustomOrder, {required bool enabled}) {
+    if (!enabled ||
         _sortMode != HierarchyFolderSortMode.custom ||
         _listEquals(effectiveCustomOrder, _customOrder)) {
       return;
@@ -486,8 +483,9 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
     final rawFolders = _rawFolders;
     final loose = _looseTitleTests;
 
+    final folderOrderEnabled = _hasFolderOrder(rawFolders);
     List<Map<String, dynamic>> folders = rawFolders;
-    if (_isSubsectionList && rawFolders.isNotEmpty) {
+    if (folderOrderEnabled) {
       final currentIds = [for (final folder in rawFolders) hierarchyFolderId(folder)];
       final effectiveCustomOrder = _sortMode == HierarchyFolderSortMode.custom
           ? mergeSubsectionCustomOrder(_customOrder, currentIds)
@@ -498,12 +496,12 @@ class _HierarchyScreenState extends State<HierarchyScreen> with ProgressReload {
         customOrder: effectiveCustomOrder,
       );
       _displayedFolderIds = [for (final folder in folders) hierarchyFolderId(folder)];
-      _syncCustomOrderIfNeeded(effectiveCustomOrder);
+      _syncCustomOrderIfNeeded(effectiveCustomOrder, enabled: folderOrderEnabled);
     } else {
-      folders = _sortedFolders(rawFolders);
+      folders = _sortedFolders(rawFolders, applyCustomOrder: false);
     }
 
-    final showSubsectionSortBar = _isSubsectionList && rawFolders.isNotEmpty;
+    final showSubsectionSortBar = folderOrderEnabled;
     final reorderEnabled = showSubsectionSortBar &&
         _subsectionPrefsLoaded &&
         _sortMode == HierarchyFolderSortMode.custom &&

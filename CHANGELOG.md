@@ -7,7 +7,7 @@ Este formato sigue una estructura inspirada en [Keep a Changelog](https://keepac
 ## [Unreleased]
 
 ### Added
-- Dentro de un capítulo del temario, las subsecciones se pueden ordenar en modo personalizado con candado (desbloquear, arrastrar y bloquear de nuevo), igual que las secciones principales en Legislación. El orden se guarda por capítulo en las preferencias del dispositivo.
+- En el temario jerárquico, las listas de secciones hijas (temas bajo un título como Bloque 2, y subsecciones bajo un capítulo) admiten orden personalizado con candado, igual que en Legislación. El orden se guarda por título o por capítulo en las preferencias del dispositivo.
 
 ---
 
