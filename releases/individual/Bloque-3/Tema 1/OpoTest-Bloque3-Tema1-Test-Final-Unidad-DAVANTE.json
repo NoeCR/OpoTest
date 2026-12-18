@@ -1,0 +1,326 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9301",
+            "idTitle": "9152",
+            "code": "Tema 1",
+            "name_es": "Diseño de bases de datos",
+            "order": "1"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9301": {
+            "mainLevel": [
+              "926313"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926313",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9301",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926313",
+          "name": "Test final unidad",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9301",
+          "idSection": "",
+          "idArticle": "",
+          "index": "2",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "Respecto al modelo entidad-relación (E/R) de Peter Chen de 1976. Elige la opción incorrecta.",
+                  "answer1_es": "El modelo original se basa en 3 conceptos.",
+                  "answer2_es": "La cardinalidad es una característica de las relaciones",
+                  "answer3_es": "Tras los primeros 3 conceptos se añadieron otros dando lugar al modelo Relación Entidad Relación extendido.",
+                  "answer4_es": "Las opciones a, b y c son falsas.",
+                  "solution": "4",
+                  "textClarification_es": "<p>Las afirmaciones A, B y C son correctas (el modelo original de Chen se basa en entidad, atributo y relación; la cardinalidad caracteriza a las relaciones; las extensiones dieron lugar al modelo E-R extendido). Por tanto, la opción falsa es la <b>D</b>.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "Supongamos la siguiente relación (A1,A2,A3,A4,A5,A6) donde A1,A2,A3 es la clave principal. Sabiendo que existen las siguientes dependencias funcionales: (A2-A4) y (A5-A6). ¿Cuál sería el resultado después de aplicar hasta la 3ª forma normal?",
+                  "answer1_es": "(A1,A3,A5), (A2,A4) (A5,A6)",
+                  "answer2_es": "(A1,A3), (A2,A5,A4,A6)",
+                  "answer3_es": "(A1,A2,A3,A5), (A2,A4) (A5,A6)",
+                  "answer4_es": "(A1,A3,A2,A4,A5,A6)",
+                  "solution": "3",
+                  "textClarification_es": "<p>Al aplicar 2FN se elimina la dependencia parcial A2 \\rightarrow A4 extrayéndola a la tabla <code>(A2, A4)</code>, pero <b>A2 debe permanecer en la tabla original</b> para formar parte de la clave principal <code>(A1, A2, A3)</code> y servir como clave foránea. Después, en 3FN se elimina la dependencia transitiva A5 \\rightarrow A6 creando <code>(A5, A6)</code> y dejando <code>A5</code> en la tabla principal. Resultado: <b><code>(A1, A2, A3, A5)</code>, <code>(A2, A4)</code>, <code>(A5, A6)</code></b>.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "Un flujograma sirve para:",
+                  "answer1_es": "facilitar el entendimiento de forma visual.",
+                  "answer2_es": "definir las responsabilidades y funciones de cada uno de los agentes que intervienen",
+                  "answer3_es": "mejorar, corregir problemas, establecer recursos, coordinar acciones, delimitar tiempos",
+                  "answer4_es": "Todas son ciertas.",
+                  "solution": "4",
+                  "textClarification_es": "<p>Un <b>flujograma</b> (diagrama de flujo) representa gráficamente los pasos y decisiones de un proceso, lo que facilita su comprensión visual, permite asignar responsabilidades y ayuda a detectar mejoras y coordinar tiempos y recursos.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "Un buen diseño de base de datos debe poseer unas determinadas cualidades según:",
+                  "answer1_es": "Edgar Cood.",
+                  "answer2_es": "Thomas H. Grayson",
+                  "answer3_es": "Thim J. Grayson.",
+                  "answer4_es": "Sarson Coad.",
+                  "solution": "2",
+                  "textClarification_es": "<p>Según el temario de referencia, <b>Thomas H. Grayson</b> define las cualidades que debe cumplir un buen diseño de base de datos (como ausencia de redundancias, integridad, flexibilidad y soporte adecuado para las consultas).</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "El diseño de la base de datos?",
+                  "answer1_es": "debe realizarlo unicamente un analista.",
+                  "answer2_es": "debe realizarlo unicamente un programador.",
+                  "answer3_es": "permite siempre que se pueda modificar un dato en una única tabla.",
+                  "answer4_es": "Todas las demás respuestas son falsas.",
+                  "solution": "4",
+                  "textClarification_es": "<p>El diseño de una base de datos suele ser una labor colaborativa (analistas, diseñadores, DBA, usuarios) y no recae exclusivamente en un único rol; además, no siempre se garantiza modificar un dato en una única tabla si existen dependencias o copias desnormalizadas.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Cuándo una tabla que está en segunda forma normal, lo está en tercera forma normal?",
+                  "answer1_es": "Cuando cada atributo que forma parte de la clave primaria no depende de ningún otro atributo que no pertenezca a la clave primaria.",
+                  "answer2_es": "Cuando cada atributo que no forma parte de la clave primaria no depende de ningún otro atributo que no pertenezca a la clave primaria",
+                  "answer3_es": "Cuando también está en primera forma normal.",
+                  "answer4_es": "Cuando cada atributo que forma parte de la clave primaria depende de otro atributo que no pertenezca a la clave primaria.",
+                  "solution": "2",
+                  "textClarification_es": "<p>La <b>Tercera Forma Normal (3FN)</b> exige estar en 2FN y eliminar las <b>dependencias transitivas</b>: ningún atributo <b>no clave</b> debe depender funcionalmente de otro atributo <b>no clave</b>.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué no se realiza en la fase del diseño físico?",
+                  "answer1_es": "La representación lógica.",
+                  "answer2_es": "El diseño de los mecanismos de seguridad.",
+                  "answer3_es": "La monitorización del sistema.",
+                  "answer4_es": "La optimización del sistema.",
+                  "solution": "1",
+                  "textClarification_es": "<p>La <b>representación lógica</b> (tablas, claves, normalización) se realiza en la fase de <b>diseño lógico</b>, no en la fase de diseño físico (donde sí se abordan seguridad, almacenamiento, índices, monitorización y optimización).</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "En la metodología del diseño lógico, ¿cuál es el caso común en las relaciones binarias 1:1...?",
+                  "answer1_es": "La Entidad hijo y la Entidad padre participan de forma parcial (opcional).",
+                  "answer2_es": "La Entidad hijo y la Entidad padre participan de forma total (obligatoria).",
+                  "answer3_es": "La Entidad hijo es la que participa de forma parcial (opcional) en la relación y la Entidad padre es la que participa de forma total (obligatoria)",
+                  "answer4_es": "La Entidad hijo es la que participa de forma total (obligatoria) en la relación y la Entidad padre es la que participa de forma parcial (opcional).",
+                  "solution": "4",
+                  "textClarification_es": "<p>En las relaciones binarias <b>1:1</b>, el caso más habitual es que la <b>entidad padre</b> tenga participación <b>parcial (opcional)</b> y la <b>entidad hijo</b> (la que recibe la clave foránea) tenga participación <b>total (obligatoria)</b>.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "En las relaciones del modelo Entidad/Relación extendido, cuando cada ocurrencia de la entidad genérica corresponde, como mucho, con una ocurrencia de una de las subentidades, es una jerarquía:",
+                  "answer1_es": "Total",
+                  "answer2_es": "Parcial",
+                  "answer3_es": "Exclusiva",
+                  "answer4_es": "Superpuesta",
+                  "solution": "3",
+                  "textClarification_es": "<p>En una <b>jerarquía exclusiva</b> (disjunta), cada instancia de la entidad genérica (supertipo) puede pertenecer <b>como máximo a una</b> subentidad, nunca a varias simultáneamente.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "La optimización de una base de datos consiste en:",
+                  "answer1_es": "Normalizar la base de datos",
+                  "answer2_es": "Que esté en segunda forma normal",
+                  "answer3_es": "Introducir los cambios necesarios para lograr un acceso más eficiente",
+                  "answer4_es": "Todas son correctas",
+                  "solution": "3",
+                  "textClarification_es": "<p>La <b>optimización</b> consiste en aplicar los cambios necesarios (índices, particiones, ajustes físicos o desnormalización controlada) para conseguir un <b>acceso más eficiente</b> a los datos.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué proceso tiene por objeto minimizar la redundancia de datos?",
+                  "answer1_es": "El proceso de incoherencias.",
+                  "answer2_es": "El proceso de borrado de la tupla.",
+                  "answer3_es": "El proceso atributivo.",
+                  "answer4_es": "El proceso de normalización.",
+                  "solution": "4",
+                  "textClarification_es": "<p>La <b>normalización</b> es el proceso formal de diseño que tiene como objetivo principal <b>minimizar la redundancia</b> y evitar anomalías de inserción, borrado y actualización.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "En los pasos a seguir para la representación física, ¿qué nos permite especificar caminos de acceso adicionales para las relaciones base?",
+                  "answer1_es": "Desnormalizar la base de datos.",
+                  "answer2_es": "Analizar las transacciones.",
+                  "answer3_es": "Los índices secundarios.",
+                  "answer4_es": "Duplicar datos atributos.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Los <b>índices secundarios</b> crean caminos de acceso adicionales sobre columnas distintas a la clave primaria u organización física principal, acelerando las búsquedas frecuentes.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "En los DFD, con la técnica top-down, en cualquiera de las explosiones puede aparecer un proceso que no necesite descomposición, y se le denomina:",
+                  "answer1_es": "Proceso atómico",
+                  "answer2_es": "Proceso primitivo",
+                  "answer3_es": "Proceso heredado",
+                  "answer4_es": "Ninguna es correcta",
+                  "solution": "2",
+                  "textClarification_es": "<p>En la descomposición <i>top-down</i> de los <b>Diagramas de Flujo de Datos (DFD)</b>, un proceso que ya no se desglosa en un nivel inferior se denomina <b>proceso primitivo</b>.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "En el modelo de B.D. relacional, ¿qué definición es falsa?",
+                  "answer1_es": "Organiza y representa los datos en forma de tablas o relaciones.",
+                  "answer2_es": "Una tupla es una columna de la tabla.",
+                  "answer3_es": "Una colección de valores, de los cuales uno o más atributos obtienen sus valores reales es un dominio.",
+                  "answer4_es": "Una clave candidata cumple la unicidad.",
+                  "solution": "2",
+                  "textClarification_es": "<p>Es falsa porque una <b>tupla</b> es una <b>fila</b> (registro) de la tabla, mientras que una <b>columna</b> corresponde a un <b>atributo</b>.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿En cuál, de las reglas de integridad en el modelo NO relacional, no deben existir valores de clave foránea sin concordancia?",
+                  "answer1_es": "En la regla de integridad de unicidad de la clave primaria.",
+                  "answer2_es": "En la regla de integridad de entidad de la clave primaria.",
+                  "answer3_es": "En la regla de integridad de dominio.",
+                  "answer4_es": "En ninguna de las anteriores.",
+                  "solution": "4",
+                  "textClarification_es": "<p><i>(Nota: en el PDF aparece «modelo NO relacional», probable errata por <b>modelo relacional</b>).</i> La regla que prohíbe claves foráneas sin concordancia es la <b>regla de integridad referencial</b>, la cual no aparece en A, B ni C; por tanto, es <b>D</b>.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "En un flujograma, la representación de una decision es:",
+                  "answer1_es": "Un circulo",
+                  "answer2_es": "Un rectángulo",
+                  "answer3_es": "Un rectángulo dentro de otro rectángulo",
+                  "answer4_es": "Un rombo",
+                  "solution": "4",
+                  "textClarification_es": "<p>En los diagramas de flujo (flujogramas), una <b>decisión</b> o condición lógica (Sí/No) se representa mediante un <b>rombo</b>.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "El diseño lógico de una B.D. depende del tipo de SGBD que se vaya a utilizar...",
+                  "answer1_es": "por que las estructuras de datos utilizadas dependerán del modelo utilizado, el cual debe poder ser procesado por el SGBD escogido, y por tanto depende del software escogido.",
+                  "answer2_es": "por que las estructuras de datos utilizadas dependerán del modelo utilizado, el cual debe poder ser procesado por el SGBD escogido, y por tanto no depende del software escogido.",
+                  "answer3_es": "por que las estructuras de datos utilizadas dependerán del modelo utilizado, el cual debe poder ser procesado por el SGBD escogido.",
+                  "answer4_es": "y tendra como salidas las entradas para el esquema conceptual.",
+                  "solution": "1",
+                  "textClarification_es": "<p>En el PDF aparecían A y B en negrita. Se mantiene <b>A</b> siguiendo el solucionario del test, aunque a nivel teórico conviene recordar el matiz: el diseño lógico depende del <i>modelo/tipo</i> de SGBD (ej. relacional), no del producto concreto (eso corresponde al diseño físico).</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "Respecto a la metodología de construcción del modelo conceptual de datos, ¿qué respuesta es falsa?",
+                  "answer1_es": "Hay que Identificar las relaciones entre entidades.",
+                  "answer2_es": "Establece un estándar de pasos a seguir para realizar la construcción.",
+                  "answer3_es": "Implica la comprobación de redundancia y validación con el usuario.",
+                  "answer4_es": "Se incluye el trabajo de generar documentación.",
+                  "solution": "2",
+                  "textClarification_es": "<p>Es falsa porque no existe un <b>único estándar universal</b> obligatorio de pasos; cada metodología o equipo adapta la secuencia de tareas a las características del proyecto.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "El diseño físico de una base de datos, ....",
+                  "answer1_es": "Realiza el esquema conceptual.",
+                  "answer2_es": "Parte del esquema lógico.",
+                  "answer3_es": "Es la fase del diseño donde se convierte el esquema conceptual de datos en un esquema lógico.",
+                  "answer4_es": "Es una etapa aislada, que no modifica el diseño lógico.",
+                  "solution": "2",
+                  "textClarification_es": "<p>El <b>diseño físico</b> toma como entrada el <b>esquema lógico</b> obtenido en la fase anterior para implementarlo físicamente sobre el SGBD concreto.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "En la traducción en una B.D. del esquema lógico global al SGBD específico...",
+                  "answer1_es": "se realiza el diseño de las tablas (relaciones base) para el SGBD específico",
+                  "answer2_es": "se realiza el diseño de las reglas de negocio para el SGBD específico.",
+                  "answer3_es": "las relaciones base utilizan el lenguaje de definición de datos del SGBD usando la información producida durante el diseño lógico: el esquema lógico global y el diccionario de datos.",
+                  "answer4_es": "Todas son correctas.",
+                  "solution": "4",
+                  "textClarification_es": "<p>Al traducir el esquema lógico global al SGBD específico (primer paso del diseño físico), se diseñan tanto las <b>relaciones base (tablas)</b> mediante el DDL del SGBD (usando el esquema lógico y el diccionario de datos) como las <b>reglas de negocio</b> y restricciones.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

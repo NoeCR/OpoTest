@@ -1,0 +1,938 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9301",
+            "idTitle": "9152",
+            "code": "Tema 1",
+            "name_es": "Diseño de bases de datos",
+            "order": "1"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9301": {
+            "mainLevel": [
+              "926312"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926312",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9301",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926312",
+          "name": "Test completo tema 1",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9301",
+          "idSection": "",
+          "idArticle": "",
+          "index": "1",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes afirmaciones es verdadera?",
+                  "answer1_es": "El modelo conceptual es el lenguaje que usamos para representar el esquema conceptual",
+                  "answer2_es": "El esquema conceptual describe la estructura de los datos física que vamos a almacenar",
+                  "answer3_es": "El modelo conceptual no tenemos en cuenta la dependencia entre entidades.",
+                  "answer4_es": "Una relación, no es la asociación entre dos o más entidades.",
+                  "solution": "1",
+                  "textClarification_es": "<p>El <b>modelo conceptual</b> (como el modelo E-R) es el lenguaje o conjunto de conceptos y reglas gráficas que utilizamos para construir el <b>esquema conceptual</b>, el cual describe la estructura de los datos a nivel lógico/conceptual (no físico).</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "Para que una tabla este en primera forma normal ha de cumplir que:",
+                  "answer1_es": "la clave primaria sea simple",
+                  "answer2_es": "los valores que componen el atributo de una tupla sean atómicos",
+                  "answer3_es": "No tenga atributos con valores nulos",
+                  "answer4_es": "Todas las demás respuestas son falsas.",
+                  "solution": "2",
+                  "textClarification_es": "<p>La <b>Primera Forma Normal (1FN)</b> exige que todos los dominios contengan únicamente <b>valores atómicos</b> (indivisibles), eliminando grupos repetitivos y atributos multivaluados o compuestos. La clave primaria puede ser compuesta.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes es una de las tareas a realizar en la construcción y validación del esquema lógico global?",
+                  "answer1_es": "Estudiar el crecimiento futuro",
+                  "answer2_es": "Definir las restricciones de integridad",
+                  "answer3_es": "Revisar cada esquema lógico local con el usuario correspondiente",
+                  "answer4_es": "Todos lo son",
+                  "solution": "1",
+                  "textClarification_es": "<p>En la metodología clásica de diseño lógico (Connolly &amp; Begg), <b>estudiar el crecimiento futuro</b> es una tarea propia de la construcción y validación del <b>esquema lógico global</b>. Definir las restricciones de integridad y revisar cada esquema con el usuario se realizan antes, en la fase de esquemas lógicos <i>locales</i>.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "Para la construcción del modelo conceptual se deben realizar una serie de pasos. ¿Cuál no es uno de ellos?",
+                  "answer1_es": "Recopilar información.",
+                  "answer2_es": "Identificar entidades.",
+                  "answer3_es": "Identificar las relaciones entre entidades.",
+                  "answer4_es": "Todas lo son.",
+                  "solution": "4",
+                  "textClarification_es": "<p>Todos los pasos mencionados (recopilar información de requisitos, identificar entidades y determinar sus relaciones) forman parte del proceso de construcción del modelo conceptual.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "Cómo resultado de un Diseño lógico, obtenemos...",
+                  "answer1_es": "Esquema lógico",
+                  "answer2_es": "Clave ajena",
+                  "answer3_es": "Diseño físico",
+                  "answer4_es": "Especificación de requisitos",
+                  "solution": "1",
+                  "textClarification_es": "<p>El <b>diseño lógico</b> transforma el esquema conceptual en un <b>esquema lógico</b> adaptado al modelo de datos del SGBD elegido (por ejemplo, el modelo relacional).</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "Depende del SGBD específico que vayamos a utilizar",
+                  "answer1_es": "Diseño conceptual",
+                  "answer2_es": "Diseño lógico",
+                  "answer3_es": "Diseño físico",
+                  "answer4_es": "Especificación de requisitos",
+                  "solution": "3",
+                  "textClarification_es": "<p>El <b>diseño físico</b> es dependiente tanto del tipo de SGBD como del <b>software específico</b> (Oracle, MySQL, PostgreSQL, SQL Server...), ya que define índices, particiones, tipos de datos concretos y almacenamiento en disco.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "Si A determina el valor de B, se dice que B",
+                  "answer1_es": "Deriva de A",
+                  "answer2_es": "Es una especialización de A",
+                  "answer3_es": "Es un subconjunto de A",
+                  "answer4_es": "Es funcionalmente dependiente de A",
+                  "solution": "4",
+                  "textClarification_es": "<p>En teoría de normalización, si para cada valor de A existe un único valor posible de B (A \\rightarrow B), se dice que <b>A determina funcionalmente a B</b>, o bien que <b>B depende funcionalmente de A</b>.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Cuáles de las siguientes no es una característica de las dependencias funcionales?",
+                  "answer1_es": "La dependencia funcional es una noción semántica",
+                  "answer2_es": "Cada dependencia funcional es una clase especial de regla de integridad",
+                  "answer3_es": "Cada dependencia funcional representa una relación 1:1",
+                  "answer4_es": "Todas son características de las dependencias funcionales",
+                  "solution": "3",
+                  "textClarification_es": "<p>Es falsa porque una dependencia funcional A \\rightarrow B no implica necesariamente una relación 1:1; en la mayoría de los casos representa una relación <b>N:1</b> (varias filas pueden compartir el mismo valor de B para distintos valores de A, como <code>DNI -&gt; CódigoPostal</code>).</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Cuál de los siguientes no es una entrada del diseño lógico?",
+                  "answer1_es": "Esquema conceptual",
+                  "answer2_es": "El volumen de datos con el que vamos a trabajar",
+                  "answer3_es": "Criterios de rendimiento",
+                  "answer4_es": "Todos lo son",
+                  "solution": "4",
+                  "textClarification_es": "<p>En el temario de diseño de bases de datos se consideran entradas del diseño lógico tanto el <b>esquema conceptual</b> como la <b>información de carga</b> (volumen de datos y frecuencia de consultas) y los <b>criterios de rendimiento</b>.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Cuál de los siguientes puntos no es necesario tener en cuenta en el diseño del esquema lógico?",
+                  "answer1_es": "El volumen de datos con el que vamos a trabajar.",
+                  "answer2_es": "Las consultas y transacciones que se van a realizar y la frecuencia de estas.",
+                  "answer3_es": "El espacio de almacenamiento que ocupará la base de datos.",
+                  "answer4_es": "La interfaz con la base de datos.",
+                  "solution": "4",
+                  "textClarification_es": "<p>La <b>interfaz de usuario</b> pertenece a la capa de presentación de la aplicación, no al diseño del esquema lógico de la base de datos.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "Introducir cambios para conseguir un acceso más eficiente en una B.D se llama:",
+                  "answer1_es": "normalización",
+                  "answer2_es": "optimización.",
+                  "answer3_es": "versionado.",
+                  "answer4_es": "Ninguna respuesta es correcta.",
+                  "solution": "2",
+                  "textClarification_es": "<p>La <b>optimización</b> (tuning) consiste en aplicar cambios en el diseño físico o en las consultas (índices, desnormalización controlada, etc.) para mejorar el tiempo de respuesta y la eficiencia de acceso.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "El modelo lógico relacional se usa en la fase de:",
+                  "answer1_es": "Diseño conceptual.",
+                  "answer2_es": "Diseño lógico.",
+                  "answer3_es": "Diseño físico.",
+                  "answer4_es": "Diseño abstracto.",
+                  "solution": "2",
+                  "textClarification_es": "<p>El <b>modelo relacional</b> (tablas, claves primarias y foráneas, normalización) es el modelo lógico estándar utilizado en la fase de <b>diseño lógico</b>.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿De qué fase del diseño de una base de datos forma parte la especificación de requisitos?",
+                  "answer1_es": "Diseño Conceptual",
+                  "answer2_es": "Diseño Físico",
+                  "answer3_es": "Diseño Lógico",
+                  "answer4_es": "Es una previa",
+                  "solution": "4",
+                  "textClarification_es": "<p>La recogida y <b>especificación de requisitos</b> es una etapa <b>previa</b> al diseño conceptual; constituye el punto de partida (la entrada) para poder empezar a diseñar la base de datos.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿En qué fase se definen las restricciones de integridad?",
+                  "answer1_es": "Diseño conceptual",
+                  "answer2_es": "Metodologia del diseño lógico",
+                  "answer3_es": "Diseño físico",
+                  "answer4_es": "Especificación de requisitos",
+                  "solution": "2",
+                  "textClarification_es": "<p>Aunque algunas restricciones semánticas se anotan en requisitos o en el esquema conceptual, en la <b>metodología del diseño lógico</b> es donde se definen formalmente las <b>restricciones de integridad</b> del modelo relacional (integridad de entidad, referencial, dominios, obligatoriedad).</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "En una empresa de venta de ordenadores, con un vendedor, si tenemos dos entidades (ordenador y vendedor), ¿qué cardinalidad tendrá la relación entre ordenador y vendedor?",
+                  "answer1_es": "1:1",
+                  "answer2_es": "1:N",
+                  "answer3_es": "N:1",
+                  "answer4_es": "N:M",
+                  "solution": "2",
+                  "textClarification_es": "<p>Un único vendedor puede vender muchos ordenadores (1 a N), y cada ordenador concreto es vendido por un vendedor. Por tanto, la cardinalidad es <b>1:N</b>.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "En una empresa tenemos varias salas de reunión que pueden ser utilizadas por los empleados. ¿Qué cardinalidad tendrá la relación entre salas y empleados?",
+                  "answer1_es": "1:1",
+                  "answer2_es": "1:N",
+                  "answer3_es": "N:1",
+                  "answer4_es": "N:M",
+                  "solution": "4",
+                  "textClarification_es": "<p>Una sala de reuniones puede ser utilizada por varios empleados y un empleado puede utilizar varias salas a lo largo del tiempo. Es una relación <b>muchos a muchos (N:M)</b>.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "En una jerarquía superpuesta, el atributo discriminativo se denomina:",
+                  "answer1_es": "Atributo múltiple",
+                  "answer2_es": "Atributo compuesto",
+                  "answer3_es": "Atributo multivaluado",
+                  "answer4_es": "Los atributos solo pueden tomar un valor",
+                  "solution": "3",
+                  "textClarification_es": "<p>En una jerarquía <b>superpuesta</b> (solapada), una misma ocurrencia de la entidad padre puede pertenecer simultáneamente a varias subentidades; por ello, su atributo discriminador puede tomar varios valores a la vez (<b>atributo multivaluado</b>).</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "El modelo conceptual",
+                  "answer1_es": "Representa lo que el usuario percibe del sistema.",
+                  "answer2_es": "Nos permite describir la realidad de una forma gráfica",
+                  "answer3_es": "Es dependiente del SGBD",
+                  "answer4_es": "Define que estructura tiene cada dato.",
+                  "solution": "2",
+                  "textClarification_es": "<p>El modelo conceptual (principalmente el diagrama E-R) permite describir la realidad de forma <b>gráfica</b>, abstracta e independiente del SGBD.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "Depende del tipo del SGBD, pero no del software específico",
+                  "answer1_es": "Diseño conceptual",
+                  "answer2_es": "Diseño lógico",
+                  "answer3_es": "Diseño físico",
+                  "answer4_es": "Especificación de requisitos",
+                  "solution": "2",
+                  "textClarification_es": "<p>El <b>diseño lógico</b> depende del <i>paradigma o tipo</i> de SGBD (por ejemplo, relacional, orientado a objetos, documental), pero no de una marca o software concreto (Oracle, MySQL, etc.).</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes afirmaciones es falsa respecto al diseño conceptual?",
+                  "answer1_es": "Describen las estructuras de datos y las restricciones de integridad",
+                  "answer2_es": "Representan los elementos que intervienen en un problema y sus relaciones",
+                  "answer3_es": "El más utilizado es el modelo Entidad/Relación",
+                  "answer4_es": "Ninguna de las demás respuestas es falsa.",
+                  "solution": "4",
+                  "textClarification_es": "<p>Todas las afirmaciones A, B y C son características verdaderas del diseño conceptual de bases de datos.</p>"
+                }
+              },
+              {
+                "order": "21",
+                "q": {
+                  "text_es": "Uno de los objetivos principales del diseño físico es:",
+                  "answer1_es": "almacenar los datos de modo eficiente.",
+                  "answer2_es": "facilitar el uso al usuario.",
+                  "answer3_es": "hacer posible el uso de los SGBD.",
+                  "answer4_es": "concretar las claves foráneas.",
+                  "solution": "1",
+                  "textClarification_es": "<p>El objetivo principal del <b>diseño físico</b> es implementar la base de datos en memoria secundaria buscando <b>almacenar y recuperar los datos de la forma más eficiente posible</b> (índices, organización de ficheros, almacenamiento).</p>"
+                }
+              },
+              {
+                "order": "22",
+                "q": {
+                  "text_es": "Cada ocurrencia de la entidad genérica corresponde al menos con una ocurrencia de alguna subentidad.",
+                  "answer1_es": "Jerarquía total.",
+                  "answer2_es": "Jerarquía parcial.",
+                  "answer3_es": "Jerarquía exclusiva.",
+                  "answer4_es": "Jerarquía superpuesta.",
+                  "solution": "1",
+                  "textClarification_es": "<p>En una <b>jerarquía total</b> (participación obligatoria), no pueden existir ocurrencias en la entidad genérica (supertipo) que no pertenezcan al menos a una de sus subentidades (subtipos).</p>"
+                }
+              },
+              {
+                "order": "23",
+                "q": {
+                  "text_es": "¿En qué forma normal se está, si está en 3NF y cada dependencia funcional no trivial tiene una clave candidata como determinante?",
+                  "answer1_es": "6FN",
+                  "answer2_es": "5FN",
+                  "answer3_es": "FNBC",
+                  "answer4_es": "No puede ocurrir lo que describe el enunciado de la pregunta.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Esa es la definición exacta de la <b>Forma Normal de Boyce-Codd (FNBC / BCNF)</b>: una relación está en FNBC si está en 3FN y para toda dependencia funcional no trivial X \\rightarrow Y, X es una superclave o clave candidata.</p>"
+                }
+              },
+              {
+                "order": "24",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes afirmaciones es verdadera si decidimos romper una (solo una) de las tres primeras formas normales?",
+                  "answer1_es": "No afectará negativamente al rendimiento (incluso podría mejorarlo)",
+                  "answer2_es": "No aparecerán problemas de datos redundantes",
+                  "answer3_es": "No aparecerán dependencias incoherentes",
+                  "answer4_es": "Todas son falsas",
+                  "solution": "4",
+                  "textClarification_es": "<p>Al desnormalizar (romper una de las tres primeras formas normales) <b>sí aparecen redundancias y riesgos de incoherencia o anomalías de actualización</b>, y tampoco se garantiza que no afecte negativamente al rendimiento en operaciones de escritura.</p>"
+                }
+              },
+              {
+                "order": "25",
+                "q": {
+                  "text_es": "El diseño lógico:",
+                  "answer1_es": "Depende del SGBD específico que se vaya a usar.",
+                  "answer2_es": "Proporciona la descripción de la Base de Datos.",
+                  "answer3_es": "Depende del SGBD específico que se vaya a usar, pero no del tipo de este SGBD.",
+                  "answer4_es": "No depende en absoluto del SGBD.",
+                  "solution": "2",
+                  "textClarification_es": "<p>El diseño lógico proporciona una descripción lógica completa de la base de datos adaptada al modelo de datos elegido (ej. relacional), pero independiente del producto SGBD específico.</p>"
+                }
+              },
+              {
+                "order": "26",
+                "q": {
+                  "text_es": "¿En qué forma normal se está, si está en 3NF y cada dependencia funcional trivial tiene una clave candidata como determinante?",
+                  "answer1_es": "6FN",
+                  "answer2_es": "5FN",
+                  "answer3_es": "FNBC",
+                  "answer4_es": "Todas las demás respuestas son falsas.",
+                  "solution": "4",
+                  "textClarification_es": "<p>¡Pregunta trampa respecto a la 23! El enunciado dice «dependencia funcional <b>trivial</b>» en lugar de <b>no trivial</b>. Una dependencia trivial (como AB \\rightarrow A) no define a la FNBC; por tanto, todas las demás son falsas.</p>"
+                }
+              },
+              {
+                "order": "27",
+                "q": {
+                  "text_es": "Nos sirve de base para poder crear una descripción completa de qué va a realizar el sistema que se va a desarrollar...",
+                  "answer1_es": "el diseño conceptual",
+                  "answer2_es": "el diseño lógico",
+                  "answer3_es": "el diseño físico",
+                  "answer4_es": "la especificación de requisitos",
+                  "solution": "4",
+                  "textClarification_es": "<p>La <b>especificación de requisitos</b> recoge toda la información funcional y de datos necesaria para describir qué debe hacer el sistema antes de comenzar el diseño.</p>"
+                }
+              },
+              {
+                "order": "28",
+                "q": {
+                  "text_es": "¿En qué fase se definen las estructuras de almacenamiento?",
+                  "answer1_es": "Diseño conceptual",
+                  "answer2_es": "Diseño lógico",
+                  "answer3_es": "Diseño físico",
+                  "answer4_es": "Especificación de requisitos",
+                  "solution": "3",
+                  "textClarification_es": "<p>La definición de las <b>estructuras de almacenamiento</b>, archivos, índices y métodos de acceso en disco corresponde siempre al <b>diseño físico</b>.</p>"
+                }
+              },
+              {
+                "order": "29",
+                "q": {
+                  "text_es": "En el modelo entidad relación, una persona sería:",
+                  "answer1_es": "Una entidad.",
+                  "answer2_es": "Un atributo.",
+                  "answer3_es": "Una relación.",
+                  "answer4_es": "Un Identificador.",
+                  "solution": "1",
+                  "textClarification_es": "<p>Una <b>entidad</b> representa un objeto o concepto del mundo real con existencia propia del que nos interesa almacenar información (por ejemplo: <i>Persona, Alumno, Producto</i>).</p>"
+                }
+              },
+              {
+                "order": "30",
+                "q": {
+                  "text_es": "¿Cuál de los siguientes no es un tipo de flujo de datos entre procesos y almacenes en un DFD?",
+                  "answer1_es": "De diálogo.",
+                  "answer2_es": "De actualización.",
+                  "answer3_es": "De relación.",
+                  "answer4_es": "De consulta.",
+                  "solution": "3",
+                  "textClarification_es": "<p>En los <b>Diagramas de Flujo de Datos (DFD)</b>, los flujos entre procesos y almacenes pueden ser de <b>consulta</b> (lectura), de <b>actualización</b> (escritura/modificación) o de <b>diálogo</b> (lectura y escritura bidireccional). «De relación» no existe.</p>"
+                }
+              },
+              {
+                "order": "31",
+                "q": {
+                  "text_es": "En el diseño lógico vamos a convertir __________________ de datos en un esquema lógico.",
+                  "answer1_es": "la especificación",
+                  "answer2_es": "el diagrama",
+                  "answer3_es": "el esquema conceptual",
+                  "answer4_es": "la información de carga",
+                  "solution": "3",
+                  "textClarification_es": "<p>El diseño lógico parte del <b>esquema conceptual</b> obtenido en la fase anterior y lo transforma en un <b>esquema lógico</b> (tablas, claves, etc.).</p>"
+                }
+              },
+              {
+                "order": "32",
+                "q": {
+                  "text_es": "En el modelo E/R, ¿cuál de los siguientes no es un concepto del modelo original?",
+                  "answer1_es": "Entidad",
+                  "answer2_es": "Atributo",
+                  "answer3_es": "Relación entre entidades",
+                  "answer4_es": "Cardinalidad",
+                  "solution": "4",
+                  "textClarification_es": "<p>El modelo E-R original de Peter Chen (1976) se basaba en tres conceptos fundamentales: <b>entidad</b>, <b>atributo</b> y <b>relación</b>. La cardinalidad y otras restricciones se formalizaron/ampliaron posteriormente en el modelo E-R extendido.</p>"
+                }
+              },
+              {
+                "order": "33",
+                "q": {
+                  "text_es": "En el Modelo entidad-relación (E/R), en la clasificación de la relación entre entidades por las restricciones de participación, ¿cuál de las siguientes relaciones sería total?",
+                  "answer1_es": "Empleado y Sueldo (relación empleado cobra sueldo)",
+                  "answer2_es": "Empleado y Coche (relación empleado vende coche)",
+                  "answer3_es": "Persona y deporte (relación aficionado a)",
+                  "answer4_es": "Todas son ciertas.",
+                  "solution": "1",
+                  "textClarification_es": "<p>Una participación es <b>total</b> cuando todas las ocurrencias de la entidad deben participar obligatoriamente en la relación. Todo empleado cobra un sueldo (A), mientras que no todo empleado vende coches ni toda persona es aficionada a un deporte.</p>"
+                }
+              },
+              {
+                "order": "34",
+                "q": {
+                  "text_es": "Alguna ocurrencia de la entidad genérica no corresponde con ninguna ocurrencia de las subentidades.",
+                  "answer1_es": "Jerarquía total",
+                  "answer2_es": "Jerarquía parcial",
+                  "answer3_es": "Jerarquía exclusiva",
+                  "answer4_es": "Jerarquía superpuesta",
+                  "solution": "2",
+                  "textClarification_es": "<p>En una <b>jerarquía parcial</b> (participación opcional), pueden existir instancias en la entidad padre que no pertenezcan a ninguno de los subtipos definidos.</p>"
+                }
+              },
+              {
+                "order": "35",
+                "q": {
+                  "text_es": "Con la normalización conseguimos:",
+                  "answer1_es": "convertir una tabla con datos complejos en una o más tablas simples que son más fáciles de utilizar.",
+                  "answer2_es": "garantizar la accesibilidad y usabilidad.",
+                  "answer3_es": "Mejoramos el rendimiento.",
+                  "answer4_es": "Todas son ciertas.",
+                  "solution": "1",
+                  "textClarification_es": "<p>La <b>normalización</b> divide tablas complejas con redundancias en varias tablas más simples y bien estructuradas. (No siempre mejora el rendimiento en lectura, ya que obliga a realizar más <code>JOIN</code>).</p>"
+                }
+              },
+              {
+                "order": "36",
+                "q": {
+                  "text_es": "¿Qué afirmación no es correcta?",
+                  "answer1_es": "Ocurrencia de la entidad es la realización concreta de esa entidad",
+                  "answer2_es": "Relación, es una correspondencia o asociación entre tres entidades.",
+                  "answer3_es": "Una entidad representa \"algo\" del mundo real con existencia independiente y única",
+                  "answer4_es": "Las ocurrencias de una entidad pueden tener distintos tipos de valores en sus atributos",
+                  "solution": "2",
+                  "textClarification_es": "<p>Es incorrecta porque limita una relación a «tres entidades». Una relación es la asociación entre <b>una (reflexiva), dos (binaria), tres (ternaria) o más entidades</b>.</p>"
+                }
+              },
+              {
+                "order": "37",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes es una de las tareas a realizar en la construcción y validación del esquema lógico global?",
+                  "answer1_es": "Dibujar el diagrama entidad - relación final",
+                  "answer2_es": "Estudiar el crecimiento futuro",
+                  "answer3_es": "Mezclar los esquemas lógicos locales en un esquema lógico global",
+                  "answer4_es": "Todos lo son",
+                  "solution": "4",
+                  "textClarification_es": "<p>Según el temario de DAVANTE, las tres tareas (mezclar los esquemas locales en el global, actualizar/dibujar el diagrama final y estudiar el crecimiento futuro) forman parte de la validación del esquema lógico global.</p>"
+                }
+              },
+              {
+                "order": "38",
+                "q": {
+                  "text_es": "Es un nivel de normalización de bases de datos diseñado para reducir redundancia en las bases de datos relacionales que guardan hechos multivaluados aislando semánticamente relaciones múltiples relacionadas:",
+                  "answer1_es": "5FN",
+                  "answer2_es": "FNBC",
+                  "answer3_es": "4FN",
+                  "answer4_es": "No tiene normalización.",
+                  "solution": "3",
+                  "textClarification_es": "<p>La <b>Cuarta Forma Normal (4FN)</b> trata específicamente sobre las <b>dependencias multivaluadas (DMV)</b>, eliminando la redundancia que aparece cuando una tabla guarda dos o más hechos multivaluados independientes sobre una misma clave.</p>"
+                }
+              },
+              {
+                "order": "39",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes afirmaciones es falsa?",
+                  "answer1_es": "Entidades fuertes. Sus ocurrencias no dependen, para existir, de la presencia de ocurrencias en ninguna otra entidad.",
+                  "answer2_es": "Entidades débiles. Son aquellas cuyas ocurrencias solo pueden aparecer cuando existen ocurrencias en la entidad fuerte de la que dependen.",
+                  "answer3_es": "Una instancia es una ocurrencia de una entidad.",
+                  "answer4_es": "Un nombre de entidad puede aparecer varias veces en un esquema si se refiere a entidades distintas, pero no podrán tener los mismos atributos.",
+                  "solution": "4",
+                  "textClarification_es": "<p>En un mismo esquema E-R <b>no pueden existir dos entidades distintas con el mismo nombre</b>, ya que produciría ambigüedad.</p>"
+                }
+              },
+              {
+                "order": "40",
+                "q": {
+                  "text_es": "Las relaciones se representan mediante:",
+                  "answer1_es": "Círculos.",
+                  "answer2_es": "Cuadrados.",
+                  "answer3_es": "Rombos.",
+                  "answer4_es": "Rectángulos.",
+                  "solution": "3",
+                  "textClarification_es": "<p>En la notación clásica de Peter Chen para diagramas E-R: <b>rectángulos</b> = entidades, <b>rombos</b> = relaciones y <b>óvalos/círculos</b> = atributos.</p>"
+                }
+              },
+              {
+                "order": "41",
+                "q": {
+                  "text_es": "¿Qué relaciones hay que revisar porque, normalmente, las dos entidades relacionadas podrían combinarse en una sola entidad?",
+                  "answer1_es": "1:1",
+                  "answer2_es": "1:N",
+                  "answer3_es": "N:1",
+                  "answer4_es": "N:N",
+                  "solution": "1",
+                  "textClarification_es": "<p>Las relaciones <b>1:1</b> deben revisarse durante el diseño lógico/conceptual porque con frecuencia representan propiedades de un mismo objeto que pueden fusionarse en una sola tabla o entidad.</p>"
+                }
+              },
+              {
+                "order": "42",
+                "q": {
+                  "text_es": "Según la integridad de los datos en el modelo relacional. ¿A qué regla de integridad le corresponde la siguiente definición: \"Los valores de claves foráneas deben existir en la clave primaria referenciada, o bien, si la participación no es total debe aceptar valores nulos \"?",
+                  "answer1_es": "La regla de integridad de dominio.",
+                  "answer2_es": "La regla de integridad referencial",
+                  "answer3_es": "La regla de integridad de unicidad.",
+                  "answer4_es": "La regla de integridad foránea inversa.",
+                  "solution": "2",
+                  "textClarification_es": "<p>La <b>integridad referencial</b> garantiza la coherencia entre tablas relacionadas exigiendo que toda clave foránea (<code>FK</code>) coincida con una clave primaria (<code>PK</code>) existente en la tabla referenciada o sea nula (<code>NULL</code>).</p>"
+                }
+              },
+              {
+                "order": "43",
+                "q": {
+                  "text_es": "En el modelo E/R, ¿cuál de los siguientes es un concepto del modelo original?",
+                  "answer1_es": "Atributo.",
+                  "answer2_es": "Identificadores.",
+                  "answer3_es": "Dominios de atributos.",
+                  "answer4_es": "Atributos compuestos.",
+                  "solution": "1",
+                  "textClarification_es": "<p>Los tres conceptos básicos del modelo E-R original de Chen (1976) son <b>entidad</b>, <b>relación</b> y <b>atributo</b>.</p>"
+                }
+              },
+              {
+                "order": "44",
+                "q": {
+                  "text_es": "Se dice que una base de datos está normalizada si cumple al menos:",
+                  "answer1_es": "Las dos primeras formas normales",
+                  "answer2_es": "Las tres primeras formas normales",
+                  "answer3_es": "Las tres primeras formas normales y la forma normal de Boyce-Codd",
+                  "answer4_es": "Las 4 primeras formas normales (incluyendo la de Boyce-Codd)",
+                  "solution": "2",
+                  "textClarification_es": "<p>En la práctica y en la mayoría de temarios, se considera que una base de datos está <b>normalizada</b> cuando cumple al menos hasta la <b>Tercera Forma Normal (1FN, 2FN y 3FN)</b>.</p>"
+                }
+              },
+              {
+                "order": "45",
+                "q": {
+                  "text_es": "El modelo relacional es una colección de herramientas conceptuales que sirven para:",
+                  "answer1_es": "Describir datos.",
+                  "answer2_es": "Describir relaciones entre datos.",
+                  "answer3_es": "Restricciones de consistencia.",
+                  "answer4_es": "Todas son correctas.",
+                  "solution": "4",
+                  "textClarification_es": "<p>El modelo relacional proporciona estructuras para describir los <b>datos</b> (tablas), sus <b>relaciones</b> (claves foráneas) y las <b>restricciones de consistencia e integridad</b>.</p>"
+                }
+              },
+              {
+                "order": "46",
+                "q": {
+                  "text_es": "La entradas para el diseño lógico son:",
+                  "answer1_es": "requisitos de usuario y esquema conceptual.",
+                  "answer2_es": "esquema conceptual, información de la carga y criterios de rendimiento.",
+                  "answer3_es": "esquema lógico, información de la carga y criterios de rendimiento.",
+                  "answer4_es": "requisitos de usuario, información de la carga y criterios de rendimiento.",
+                  "solution": "2",
+                  "textClarification_es": "<p>Las entradas principales del diseño lógico son el <b>esquema conceptual</b>, la <b>información de la carga</b> (volúmenes y transacciones) y los <b>criterios de rendimiento</b>.</p>"
+                }
+              },
+              {
+                "order": "47",
+                "q": {
+                  "text_es": "En el paso de conversión de los esquemas conceptuales locales en esquemas lógicos locales, ¿Cuál de las siguientes relaciones no es siempre necesario eliminar?",
+                  "answer1_es": "Relaciones N:N",
+                  "answer2_es": "Relaciones entre tres o más entidades",
+                  "answer3_es": "Relaciones recursivas",
+                  "answer4_es": "Relaciones uno a uno",
+                  "solution": "4",
+                  "textClarification_es": "<p>En el modelo relacional, las relaciones <b>N:M</b>, ternarias o recursivas requieren transformación (creación de nuevas tablas intermedias). En cambio, las relaciones <b>1:1</b> no siempre es necesario eliminarlas; pueden mantenerse propagando la clave o fusionando entidades.</p>"
+                }
+              },
+              {
+                "order": "48",
+                "q": {
+                  "text_es": "El modelo entidad-relación:",
+                  "answer1_es": "Es una herramienta utilizada cualquier fase del diseño de B.D.",
+                  "answer2_es": "Permite representar las entidades relevantes de un sistema de información.",
+                  "answer3_es": "No permite representar sus interrelaciones y propiedades.",
+                  "answer4_es": "es de Peter Chan.",
+                  "solution": "2",
+                  "textClarification_es": "<p>El modelo E-R (de Peter <b>Chen</b>, no «Chan») se utiliza en la fase de <b>diseño conceptual</b> para representar las entidades relevantes, sus atributos (propiedades) y sus interrelaciones.</p>"
+                }
+              },
+              {
+                "order": "49",
+                "q": {
+                  "text_es": "¿Cuáles son las propiedades que deben cumplir el modelo conceptual?",
+                  "answer1_es": "Expresividad, Simplicidad, Minimalidad, Formalidad.",
+                  "answer2_es": "Expresividad, Simplicidad, Completitud, Formalidad.",
+                  "answer3_es": "Expresividad, Simplicidad, Completitud, Informalidad.",
+                  "answer4_es": "Expresividad, Simplicidad, Minimalidad, informalidad.",
+                  "solution": "1",
+                  "textClarification_es": "<p>Las cuatro propiedades exigidas a un buen modelo conceptual son: <b>expresividad</b>, <b>simplicidad</b>, <b>minimalidad</b> (cada concepto se representa una sola vez) y <b>formalidad</b> (sin ambigüedades).</p>"
+                }
+              },
+              {
+                "order": "50",
+                "q": {
+                  "text_es": "¿Qué fase del diseño da como resultado una descripción de la implementación de una base de datos en memoria secundaria?",
+                  "answer1_es": "Diseño conceptual.",
+                  "answer2_es": "Diseño lógico.",
+                  "answer3_es": "Diseño físico.",
+                  "answer4_es": "Diseño abstracto.",
+                  "solution": "3",
+                  "textClarification_es": "<p>El <b>diseño físico</b> produce la descripción de cómo se almacenará realmente la base de datos en <b>memoria secundaria</b> (discos).</p>"
+                }
+              },
+              {
+                "order": "51",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes afirmaciones es falsa?",
+                  "answer1_es": "Mediante el diseño conceptual pasamos de la especificación de requisitos a un esquema conceptual",
+                  "answer2_es": "El diseño lógico de una base de datos parte del diseño conceptual para acabar definiendo cómo será la implementación física",
+                  "answer3_es": "Para diseñar una base de datos partimos de la especificación de requisitos del usuario",
+                  "answer4_es": "Una vez diseñado el Diagrama Entidad-Relación elegiremos el Sistema Gestor de Base de Datos definitivo",
+                  "solution": "2",
+                  "textClarification_es": "<p>Es falsa porque el diseño lógico <b>no define la implementación física</b>; eso corresponde al <b>diseño físico</b>.</p>"
+                }
+              },
+              {
+                "order": "52",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes afirmaciones acerca de la normalización es falsa?\nUn esquema normalizado organiza los datos de acuerdo con sus dependencias funcionales, es decir, en base a",
+                  "answer1_es": "sus relaciones lógicas.",
+                  "answer2_es": "Un esquema normalizado es robusto y carece de redundancias.",
+                  "answer3_es": "La normalización produce bases de datos con esquemas flexibles que pueden extenderse con facilidad.",
+                  "answer4_es": "Una base de datos normalizada tiene un mejor rendimiento",
+                  "solution": "4",
+                  "textClarification_es": "<p>La normalización <b>no siempre mejora el rendimiento</b>; de hecho, al dividir los datos en múltiples tablas, las consultas de lectura suelen requerir más operaciones <code>JOIN</code>, lo que puede penalizar el tiempo de respuesta.</p>"
+                }
+              },
+              {
+                "order": "53",
+                "q": {
+                  "text_es": "Describe la estructura de los datos que vamos a almacenar:",
+                  "answer1_es": "Modelo conceptual.",
+                  "answer2_es": "Diseño conceptual.",
+                  "answer3_es": "Esquema conceptual.",
+                  "answer4_es": "Todas son correctas.",
+                  "solution": "3",
+                  "textClarification_es": "<p>El <b>esquema conceptual</b> es la descripción concreta de la estructura de datos que se va a almacenar (mientras que el <i>modelo</i> es el lenguaje usado y el <i>diseño</i> es el proceso).</p>"
+                }
+              },
+              {
+                "order": "54",
+                "q": {
+                  "text_es": "Las consecuencias principales de que una base de datos NO esté normalizada adecuadamente son:",
+                  "answer1_es": "Problemas de bloqueo en las transacciones de la base de datos.",
+                  "answer2_es": "Problemas de disponibilidad de la base de datos.",
+                  "answer3_es": "Errores de inconsistencias, incoherencias, actualización y redundancia de datos.",
+                  "answer4_es": "Dificultad para dimensionar adecuadamente las necesidades de almacenamiento de la base de datos.",
+                  "solution": "3",
+                  "textClarification_es": "<p>La falta de normalización provoca <b>redundancia de datos</b> y las llamadas anomalías de <b>inserción, borrado y actualización</b>, lo que desemboca en inconsistencias e incoherencias.</p>"
+                }
+              },
+              {
+                "order": "55",
+                "q": {
+                  "text_es": "Es un tipo de objeto sobre el que se recoge información.",
+                  "answer1_es": "Entidad.",
+                  "answer2_es": "Atributo.",
+                  "answer3_es": "Dominio.",
+                  "answer4_es": "Relación.",
+                  "solution": "1",
+                  "textClarification_es": "<p>Una <b>entidad</b> es cualquier objeto, persona, lugar o evento del mundo real sobre el cual se desea recoger y almacenar información.</p>"
+                }
+              },
+              {
+                "order": "56",
+                "q": {
+                  "text_es": "En el modelo entidad-relación del esquema conceptual...",
+                  "answer1_es": "la cardinalidad es la cantidad total de atributos que tiene una entidad",
+                  "answer2_es": "se deben determinar los atributos de clave principal, candidata y alternativa",
+                  "answer3_es": "el grado es el número de valores que puede tomar el atributo de una entidad.",
+                  "answer4_es": "se produce independencia por existencia cuando una entidad fuerte no puede existir sin otra entidad débil.",
+                  "solution": "2",
+                  "textClarification_es": "<p>En el esquema conceptual se identifican los atributos identificadores (<b>claves candidatas, primaria y alternativas</b>). El <i>grado</i> de una relación es el número de entidades que participan, no de atributos.</p>"
+                }
+              },
+              {
+                "order": "57",
+                "q": {
+                  "text_es": "Si decimos que alguna ocurrencia de la entidad genérica no corresponde con ninguna ocurrencia de las subentidades, nos referimos a la jerarquía:",
+                  "answer1_es": "Total",
+                  "answer2_es": "Parcial",
+                  "answer3_es": "Exclusiva",
+                  "answer4_es": "Superpuesta",
+                  "solution": "2",
+                  "textClarification_es": "<p>En una <b>jerarquía parcial</b>, no es obligatorio que cada ocurrencia de la superentidad pertenezca a alguna de las subentidades.</p>"
+                }
+              },
+              {
+                "order": "58",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes afirmaciones es falsa?",
+                  "answer1_es": "Un atributo define las características de una entidad",
+                  "answer2_es": "Los atributos se representan como círculos conectados a la entidad por una línea",
+                  "answer3_es": "Si son muchos no es necesario representarlos todos (se añaden solo los más significativos)",
+                  "answer4_es": "Ninguna de las demás respuestas cumple la condición de la pregunta (esta tampoco).",
+                  "solution": "4",
+                  "textClarification_es": "<p>Todas las afirmaciones A, B y C son verdaderas en el contexto del modelo E-R y la representación gráfica de diagramas.</p>"
+                }
+              },
+              {
+                "order": "59",
+                "q": {
+                  "text_es": "Alguna ocurrencia de la entidad genérica corresponde a ocurrencias de dos o más sub-entidades diferentes.",
+                  "answer1_es": "Jerarquía total",
+                  "answer2_es": "Jerarquía parcial",
+                  "answer3_es": "Jerarquía exclusiva",
+                  "answer4_es": "Jerarquía superpuesta",
+                  "solution": "4",
+                  "textClarification_es": "<p>En una <b>jerarquía superpuesta</b> (solapada), una misma instancia de la entidad genérica puede ser al mismo tiempo instancia de varias subentidades (por ejemplo, una <i>Persona</i> puede ser <i>Alumno</i> y <i>Profesor</i> a la vez).</p>"
+                }
+              },
+              {
+                "order": "60",
+                "q": {
+                  "text_es": "Para la construcción del modelo conceptual se deben realizar una serie de pasos. ¿Cuál de ellos no es necesario?",
+                  "answer1_es": "Comprobar si hay redundancia",
+                  "answer2_es": "Definir las restricciones de integridad.",
+                  "answer3_es": "Determinar los dominios de los atributos.",
+                  "answer4_es": "Identificar las entidades débiles",
+                  "solution": "1",
+                  "textClarification_es": "<p>Según el temario literal de referencia del PDF, se marca <b>A</b> como la opción no necesaria en esa lista concreta (si bien en la metodología de Connolly sí se incluye comprobar la redundancia en el paso de revisión).</p>"
+                }
+              },
+              {
+                "order": "61",
+                "q": {
+                  "text_es": "Las entidades fuertes: Son entidades con claves primarias.",
+                  "answer1_es": "Se constituyen con las tablas principales de la B.D. que contienen los registros principales del sistema de información.",
+                  "answer2_es": "Sus ocurrencias no dependen, para existir, de la presencia de ocurrencias en ninguna otra entidad.",
+                  "answer3_es": "*(Texto cortado en PDF: unido a A y B)*",
+                  "answer4_es": "Todas son correctas.",
+                  "solution": "4",
+                  "textClarification_es": "<p>Las <b>entidades fuertes</b> (regulares) tienen existencia propia independiente de otras entidades, poseen clave primaria propia y suelen originar las tablas principales del sistema.</p>"
+                }
+              },
+              {
+                "order": "62",
+                "q": {
+                  "text_es": "Los SGBD:",
+                  "answer1_es": "corriguen errores en el diseño de una B.D.",
+                  "answer2_es": "proporcionan herramientas para monitorizar el sistema mientras está en funcionamiento.",
+                  "answer3_es": "comprueban que se cumplen los requisitos del usuario establecidos previamente.",
+                  "answer4_es": "Ninguna respuesta es correcta.",
+                  "solution": "2",
+                  "textClarification_es": "<p>Un <b>SGBD</b> (Sistema Gestor de Bases de Datos) no corrige errores de diseño ni verifica requisitos de negocio, pero sí proporciona <b>herramientas de administración y monitorización</b> del rendimiento y uso en tiempo real.</p>"
+                }
+              },
+              {
+                "order": "63",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes afirmaciones respecto al modelo relacional es falsa?",
+                  "answer1_es": "Su idea fundamental es el uso de relaciones. Las relaciones se conceptualizan como si fuera una tabla",
+                  "answer2_es": "En una base de datos relacional, los usuarios la perciben como un conjunto de tablas",
+                  "answer3_es": "A cada tabla se le asigna un nombre exclusivo",
+                  "answer4_es": "Todas son ciertas",
+                  "solution": "4",
+                  "textClarification_es": "<p>Las tres afirmaciones (uso de relaciones/tablas, percepción tabular para el usuario y nombre único por tabla) son principios ciertos del modelo relacional.</p>"
+                }
+              },
+              {
+                "order": "64",
+                "q": {
+                  "text_es": "El paso de la especificación de requisitos al esquema conceptual se consigue mediante:",
+                  "answer1_es": "El diseño conceptual.",
+                  "answer2_es": "El diseño lógico.",
+                  "answer3_es": "El análisis conceptual.",
+                  "answer4_es": "El análisis físico.",
+                  "solution": "1",
+                  "textClarification_es": "<p>El <b>diseño conceptual</b> es la fase que transforma la especificación de requisitos del usuario en un <b>esquema conceptual</b> (habitualmente un diagrama E-R).</p>"
+                }
+              },
+              {
+                "order": "65",
+                "q": {
+                  "text_es": "¿Qué significa «Dependencia de reunión» en las formas normales?",
+                  "answer1_es": "Cuando se permite combinar registros de una o más tablas en una base de datos.",
+                  "answer2_es": "Cuando una relación puede ser reconstruida sin pérdida de información a partir de una combinación de algunas de sus proyecciones.",
+                  "answer3_es": "Cuando una relación no puede ser reconstruida sin pérdida de información a partir de una combinación de algunas de sus proyecciones.",
+                  "answer4_es": "Cuando se reduce redundancia en las bases de datos relacionales que guardan hechos multivaluados aislando semánticamente relaciones múltiples relacionadas.",
+                  "solution": "2",
+                  "textClarification_es": "<p>La <b>dependencia de reunión</b> (o <i>join dependency</i>, base de la <b>5FN</b>) ocurre cuando una tabla puede descomponerse en varias proyecciones y volver a reconstruirse exactamente (sin pérdida de información ni tuplas espurias) al hacer un <code>JOIN</code> entre ellas.</p>"
+                }
+              },
+              {
+                "order": "66",
+                "q": {
+                  "text_es": "¿Qué indica la cardinalidad en una relación entre dos entidades en un modelo de datos?",
+                  "answer1_es": "La prioridad de cada entidad dentro del modelo",
+                  "answer2_es": "El número mínimo y máximo de ocurrencias de una entidad relacionadas con otra",
+                  "answer3_es": "El tipo de atributos que debe tener una entidad",
+                  "answer4_es": "El orden de creación de las entidades en una base de datos",
+                  "solution": "2",
+                  "textClarification_es": "<p>La <b>cardinalidad</b> define el número mínimo y máximo de ocurrencias de una entidad que pueden asociarse con una ocurrencia de la otra entidad (ej. <code>(0,1)</code>, <code>(1,1)</code>, <code>(1,N)</code>).</p>"
+                }
+              },
+              {
+                "order": "67",
+                "q": {
+                  "text_es": "¿Cuál debería ser el primer paso para la construcción del modelo conceptual de datos?",
+                  "answer1_es": "Identificar entidades.",
+                  "answer2_es": "Identificar las relaciones entre entidades.",
+                  "answer3_es": "Identificar atributos.",
+                  "answer4_es": "Recopilar información.",
+                  "solution": "4",
+                  "textClarification_es": "<p>Antes de identificar entidades, atributos o relaciones, el primer paso obligatorio es <b>recopilar información</b> (entrevistas, documentos, requisitos) para comprender el dominio del problema.</p>"
+                }
+              },
+              {
+                "order": "68",
+                "q": {
+                  "text_es": "Cada ocurrencia de la entidad genérica corresponde, como mucho, con una ocurrencia de una de las subentidades.",
+                  "answer1_es": "Jerarquía total.",
+                  "answer2_es": "Jerarquía parcial.",
+                  "answer3_es": "Jerarquía exclusiva.",
+                  "answer4_es": "Jerarquía superpuesta.",
+                  "solution": "3",
+                  "textClarification_es": "<p>En una <b>jerarquía exclusiva</b> (disjunta), una instancia de la superentidad puede pertenecer <b>como máximo a una</b> subentidad (nunca a dos a la vez).</p>"
+                }
+              },
+              {
+                "order": "69",
+                "q": {
+                  "text_es": "En la metodología de diseño lógico en el modelo relacional:",
+                  "answer1_es": "Se diferencian 3 partes cada una de las cuales tiene diferentes pasos o tareas.",
+                  "answer2_es": "Cada parte se puede realizar con independencia del resto.",
+                  "answer3_es": "La segunda parte es: Construcción y validación de los esquemas lógicos locales",
+                  "answer4_es": "Todas las demás respuestas son falsas.",
+                  "solution": "4",
+                  "textClarification_es": "<p>En la metodología de Connolly &amp; Begg, el diseño lógico no consta de 3 partes independientes (la primera parte suele ser el diseño conceptual; el diseño lógico propiamente dicho se divide en 2 fases dependientes: esquemas locales y esquema global). Por ello, todas las anteriores son falsas.</p>"
+                }
+              },
+              {
+                "order": "70",
+                "q": {
+                  "text_es": "Si tenemos dos entidades (coche y plaza de garaje), ¿qué cardinalidad tendrá la relación entre estas dos entidades:",
+                  "answer1_es": "1:1",
+                  "answer2_es": "1:N",
+                  "answer3_es": "N:1",
+                  "answer4_es": "N:M",
+                  "solution": "1",
+                  "textClarification_es": "<p>En un instante dado, un coche concreto ocupa una única plaza de garaje y una plaza de garaje alberga un único coche: relación <b>1:1</b>.</p>"
+                }
+              },
+              {
+                "order": "71",
+                "q": {
+                  "text_es": "Indique cuál de las siguientes afirmaciones sobre los distintos niveles de Diagramas de Flujos de Datos (DFD) es cierta, el DFD de más alto nivel (Nivel 0):",
+                  "answer1_es": "Solo puede incluir una entidad externa.",
+                  "answer2_es": "Solo puede incluir un flujo de datos que representa procedencia y destino de la información.",
+                  "answer3_es": "Es conocido como diagrama 0.",
+                  "answer4_es": "Solo incluye un proceso que corresponde con el sistema en estudio.",
+                  "solution": "4",
+                  "textClarification_es": "<p>El DFD de más alto nivel (<b>Nivel 0</b>, también llamado <b>Diagrama de Contexto</b>) representa el sistema completo mediante <b>un único proceso</b> que engloba todo el sistema en estudio, rodeado de las entidades externas con las que intercambia flujos de datos (no hay almacenes en este nivel).</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
