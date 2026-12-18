@@ -8,6 +8,13 @@ Este formato sigue una estructura inspirada en [Keep a Changelog](https://keepac
 
 ---
 
+## [1.26.0] - 2026-12-18
+
+### Added
+- En el temario jerárquico, las listas de secciones hijas admiten **orden personalizado con candado** (mismo patrón que Legislación). El orden se guarda por título o por capítulo en las preferencias del dispositivo.
+
+---
+
 ## [1.25.0] - 2026-12-18
 
 ### Added
