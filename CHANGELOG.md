@@ -8,6 +8,13 @@ Este formato sigue una estructura inspirada en [Keep a Changelog](https://keepac
 
 ---
 
+## [1.26.1] - 2026-12-18
+
+### Fixed
+- Arranque en tablets que ya tenían la tabla `favorite_temario_nodes` (APK intermedio): la migración a v9 usa `CREATE TABLE IF NOT EXISTS`.
+
+---
+
 ## [1.26.0] - 2026-12-18
 
 ### Added

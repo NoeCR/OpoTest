@@ -381,7 +381,7 @@ class AppDatabase {
 
   static Future<void> _createFavoriteTemarioNodesTable(Database db) async {
     await db.execute('''
-      CREATE TABLE favorite_temario_nodes (
+      CREATE TABLE IF NOT EXISTS favorite_temario_nodes (
         user_id TEXT NOT NULL,
         node_key TEXT NOT NULL,
         created_at TEXT NOT NULL,
