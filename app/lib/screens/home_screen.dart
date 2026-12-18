@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../database/app_database.dart';
 import '../features/custom_tests/presentation/custom_tests_hub_screen.dart';
+import '../features/favorites/presentation/favorites_screen.dart';
 import '../features/daily_focus/application/daily_focus_service.dart';
 import '../features/daily_focus/domain/daily_focus.dart';
 import '../features/daily_focus/presentation/daily_focus_card.dart';
@@ -372,6 +373,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                         context,
                                         testId: _lastAttempt!['test_id'] as String,
                                       ),
+                            ),
+                            _HomeTile(
+                              icon: Icons.star_rounded,
+                              iconColor: Colors.amber.shade700,
+                              title: 'Favoritos',
+                              subtitle: 'Secciones y tests marcados',
+                              compact: compact,
+                              onTap: () => context.pushPage(const FavoritesScreen()).then((_) => _loadMeta()),
                             ),
                             _HomeTile(
                               icon: Icons.bookmark_rounded,

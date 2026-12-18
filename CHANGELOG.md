@@ -8,6 +8,15 @@ Este formato sigue una estructura inspirada en [Keep a Changelog](https://keepac
 
 ---
 
+## [1.25.0] - 2026-12-18
+
+### Added
+- Pantalla **Favoritos** en Inicio: secciones marcadas enteras y tests sueltos con estrella.
+- Mantener pulsada una sección del temario (título, capítulo, bloque de exámenes): favoritos de sección, detalles, editar nombre y eliminar (oculta todos sus tests).
+- Base de datos **v9**: favoritos de nodos del temario en copia de progreso y sincronización de perfil.
+
+---
+
 ## [1.24.0] - 2026-12-16
 
 ### Added
