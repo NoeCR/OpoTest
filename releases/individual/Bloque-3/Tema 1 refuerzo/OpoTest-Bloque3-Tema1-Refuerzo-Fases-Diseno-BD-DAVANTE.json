@@ -1,0 +1,374 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926314"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926314",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926314",
+          "name": "Fases del diseño de BD y esquematización",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "1",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Cuál es el objetivo final de dividir el diseño de BD en fases?",
+                  "answer1_es": "Obtener un esquema conceptual independiente como resultado definitivo",
+                  "answer2_es": "Seleccionar exclusivamente el motor de almacenamiento",
+                  "answer3_es": "Obtener un esquema físico que posteriormente se plasmará en un SGBD",
+                  "answer4_es": "Definir únicamente el modelo lógico sin implementarlo",
+                  "solution": "3",
+                  "textClarification_es": "<p>El propósito final de toda la metodología por fases es alcanzar un <b>esquema físico</b> concreto y optimizado que pueda implementarse directamente en el SGBD elegido.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Cuál es el punto de partida del proceso?",
+                  "answer1_es": "Especificación de requisitos del usuario",
+                  "answer2_es": "Esquema conceptual",
+                  "answer3_es": "Esquema lógico",
+                  "answer4_es": "Esquema físico",
+                  "solution": "1",
+                  "textClarification_es": "<p>Todo diseño comienza con la <b>especificación de requisitos</b> del usuario, una etapa previa indispensable que recoge qué necesita el sistema.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuál es un conjunto completo de aspectos imprescindibles de la especificación?",
+                  "answer1_es": "Entender, definir índices, escalabilidad, participación",
+                  "answer2_es": "Entender, descubrir necesidades, rigidez y automatización",
+                  "answer3_es": "Descubrir necesidades, implantar futuras funciones, flexibilidad, participación",
+                  "answer4_es": "Entender, descubrir necesidades, flexibilidad y escalabilidad, participación",
+                  "solution": "4",
+                  "textClarification_es": "<p>Los cuatro pilares imprescindibles de la especificación son: <b>entender</b> lo expresado, <b>descubrir</b> necesidades reales, prever <b>flexibilidad y escalabilidad</b> y garantizar la <b>participación</b> activa de cliente y usuarios.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Durante qué periodo debe participar el cliente y los usuarios?",
+                  "answer1_es": "Solo en el diseño conceptual",
+                  "answer2_es": "Durante todo el proceso",
+                  "answer3_es": "Solo durante la especificación inicial",
+                  "answer4_es": "Únicamente al finalizar el diseño físico",
+                  "solution": "2",
+                  "textClarification_es": "<p>La validación continua requiere la <b>participación del cliente y los usuarios durante todo el proceso</b> de diseño, no solo al inicio.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué relación distingue correctamente requisitos y diseño?",
+                  "answer1_es": "Requisitos: cómo, solución; diseño: qué, problema",
+                  "answer2_es": "Requisitos: qué, problema; diseño: cómo, solución",
+                  "answer3_es": "Requisitos: qué, solución; diseño: cómo, problema",
+                  "answer4_es": "Requisitos y diseño: únicamente cómo implementar",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los <b>requisitos</b> describen el <b>qué</b> (el problema a resolver); el <b>diseño</b> define el <b>cómo</b> (la solución técnica que satisface ese problema).</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué aspecto delimita qué se incorpora al sistema actual?",
+                  "answer1_es": "La posibilidad de implementar una función en el futuro",
+                  "answer2_es": "La preferencia unilateral del diseñador",
+                  "answer3_es": "La mera identificación de una necesidad potencial",
+                  "answer4_es": "La validación de una necesidad justificada dentro del alcance vigente",
+                  "solution": "4",
+                  "textClarification_es": "<p>No basta con detectar una posible necesidad; la frontera para incorporarla al alcance actual es que esté <b>justificada y formalmente validada</b>.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué tres tipos de justificación o validación recoge el texto?",
+                  "answer1_es": "Funcional, técnica o normativa",
+                  "answer2_es": "Conceptual, lógica o física",
+                  "answer3_es": "Explícita, tácita o latente",
+                  "answer4_es": "Sintáctica, temporal o espacial",
+                  "solution": "1",
+                  "textClarification_es": "<p>Cada elemento incluido en el alcance vigente debe justificarse de forma <b>funcional</b> (lo pide el negocio), <b>técnica</b> (lo exige la arquitectura/sistema) o <b>normativa</b> (lo impone una ley o estándar).</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "Un cliente expresa que necesita registrar pedidos. ¿Qué tipo de necesidad es?",
+                  "answer1_es": "Tácita",
+                  "answer2_es": "Latente",
+                  "answer3_es": "Explícita",
+                  "answer4_es": "Sobreingeniería",
+                  "solution": "3",
+                  "textClarification_es": "<p>Es una necesidad <b>explícita</b> porque el cliente la conoce y la ha manifestado abiertamente.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "Un cliente necesita una característica, pero no es capaz de expresarla adecuadamente. ¿Qué tipo de necesidad es?",
+                  "answer1_es": "Explícita",
+                  "answer2_es": "Latente",
+                  "answer3_es": "Normativa necesariamente",
+                  "answer4_es": "Tácita",
+                  "solution": "4",
+                  "textClarification_es": "<p>Es una necesidad <b>tácita</b>: el cliente intuye o necesita algo, pero no sabe verbalizarlo o expresarlo con claridad técnica.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "Un cliente desconoce que necesita conservar un historial. ¿Qué tipo de necesidad representa?",
+                  "answer1_es": "Tácita necesariamente",
+                  "answer2_es": "Explícita",
+                  "answer3_es": "Latente",
+                  "answer4_es": "Gold plating necesariamente",
+                  "solution": "3",
+                  "textClarification_es": "<p>Es una necesidad <b>latente</b>: el cliente ni siquiera es consciente de que la necesita hasta que el analista o el entorno la ponen de manifiesto (tras lo cual debe validarse).</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Cuál es la actuación adecuada ante una posible necesidad futura aún no validada?",
+                  "answer1_es": "Implementarla anticipadamente para evitar cambios",
+                  "answer2_es": "Facilitar la evolución sin incorporarla al alcance actual",
+                  "answer3_es": "Rechazar toda posibilidad de evolución",
+                  "answer4_es": "Añadirla si el diseñador la considera interesante",
+                  "solution": "2",
+                  "textClarification_es": "<p>Ser flexible implica diseñar de modo que el sistema pueda <b>evolucionar fácilmente</b>, pero <b>sin implementar anticipadamente</b> funciones que aún no forman parte del alcance validado.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Qué tres criterios debe considerar el diseñador según el apartado?",
+                  "answer1_es": "Deseos, necesidades técnicas y entorno",
+                  "answer2_es": "Deseos, redundancia y concurrencia",
+                  "answer3_es": "Explícito, lógico y físico",
+                  "answer4_es": "Necesidades técnicas, índices y particiones",
+                  "solution": "1",
+                  "textClarification_es": "<p>El diseñador equilibra tres fuentes de requisitos: <b>deseos del cliente</b>, <b>necesidades técnicas</b> del problema y exigencias del <b>entorno</b> (leyes, normativa, estándares).</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Cuál es un ejemplo de exigencia del entorno?",
+                  "answer1_es": "Una obligación legal aplicable al sistema",
+                  "answer2_es": "Una preferencia estética del cliente",
+                  "answer3_es": "Una idea futura no reconocida",
+                  "answer4_es": "Una implementación elegida sin requerimiento",
+                  "solution": "1",
+                  "textClarification_es": "<p>Las <b>obligaciones legales</b> (como el RGPD), normativas sectoriales o estándares externos son imposiciones del entorno que no son negociables.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Qué caracteriza al gold plating en este temario?",
+                  "answer1_es": "Preparar una arquitectura flexible sin implementar funciones futuras",
+                  "answer2_es": "Implementar un requisito vigente y validado",
+                  "answer3_es": "Transformar el esquema conceptual en lógico",
+                  "answer4_es": "Ampliar unilateralmente el alcance con funciones o complejidades no justificadas",
+                  "solution": "4",
+                  "textClarification_es": "<p>El <i><b>gold plating</b></i> (baño de oro) consiste en añadir características, optimizaciones o complejidades extra que no han sido solicitadas ni justificadas por requisitos validados.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Cuándo debe incorporarse una funcionalidad futura?",
+                  "answer1_es": "Cuando el diseñador prevea que puede resultar útil",
+                  "answer2_es": "Al comienzo del diseño conceptual aunque no se necesite",
+                  "answer3_es": "Cuando sea un requisito formalmente reconocido y validado",
+                  "answer4_es": "Cuando exista una tecnología que permita implementarla",
+                  "solution": "3",
+                  "textClarification_es": "<p>Solo debe añadirse al sistema en el momento en que pase a ser un <b>requisito formalmente reconocido y validado</b>.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Cuál es el orden de las fases del diseño de BD?",
+                  "answer1_es": "Lógico, conceptual, físico",
+                  "answer2_es": "Conceptual, lógico, físico",
+                  "answer3_es": "Físico, lógico, conceptual",
+                  "answer4_es": "Conceptual, físico, lógico",
+                  "solution": "2",
+                  "textClarification_es": "<p>Regla mnemotécnica <b>CLF</b>: <b>C</b>onceptual → <b>L</b>ógico → <b>F</b>ísico.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿De qué depende el diseño conceptual en relación con el SGBD?",
+                  "answer1_es": "Del tipo, pero no del específico",
+                  "answer2_es": "Del específico, pero no del tipo",
+                  "answer3_es": "Del tipo y del específico",
+                  "answer4_es": "Ni del tipo ni del SGBD específico",
+                  "solution": "4",
+                  "textClarification_es": "<p>El <b>diseño conceptual</b> es totalmente <b>independiente</b> tanto del tipo de SGBD como del software concreto.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿De qué depende el diseño lógico en relación con el SGBD?",
+                  "answer1_es": "Del tipo, pero no del SGBD específico",
+                  "answer2_es": "Del tipo y del específico",
+                  "answer3_es": "Ni del tipo ni del específico",
+                  "answer4_es": "Del específico, pero no del tipo",
+                  "solution": "1",
+                  "textClarification_es": "<p>El <b>diseño lógico</b> depende del <b>tipo/modelo</b> de SGBD (relacional, documental, grafos...), pero <b>no</b> del producto o marca específica.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿De qué depende el diseño físico en relación con el SGBD?",
+                  "answer1_es": "Solo del tipo",
+                  "answer2_es": "Del tipo y del SGBD específico",
+                  "answer3_es": "Solo del específico",
+                  "answer4_es": "De ninguno de los dos",
+                  "solution": "2",
+                  "textClarification_es": "<p>El <b>diseño físico</b> depende <b>tanto del tipo como del SGBD específico</b> (PostgreSQL, Oracle, SQL Server, MySQL...).</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Qué fase produce el esquema conceptual?",
+                  "answer1_es": "Diseño lógico",
+                  "answer2_es": "Diseño físico",
+                  "answer3_es": "Diseño conceptual",
+                  "answer4_es": "Implementación física",
+                  "solution": "3",
+                  "textClarification_es": "<p>El <b>diseño conceptual</b> toma los requisitos y produce el <b>esquema conceptual</b> (habitualmente mediante un diagrama E-R).</p>"
+                }
+              },
+              {
+                "order": "21",
+                "q": {
+                  "text_es": "¿Cuál es la entrada y salida del diseño lógico?",
+                  "answer1_es": "Esquema lógico → esquema físico",
+                  "answer2_es": "Requisitos → esquema físico",
+                  "answer3_es": "Esquema conceptual → esquema lógico",
+                  "answer4_es": "Esquema físico → esquema conceptual",
+                  "solution": "3",
+                  "textClarification_es": "<p>El diseño lógico recibe como entrada el <b>esquema conceptual</b> y devuelve el <b>esquema lógico</b>.</p>"
+                }
+              },
+              {
+                "order": "22",
+                "q": {
+                  "text_es": "¿Cuál es la entrada y salida del diseño físico?",
+                  "answer1_es": "Esquema conceptual → esquema lógico",
+                  "answer2_es": "Esquema lógico → esquema físico",
+                  "answer3_es": "Requisitos → esquema conceptual",
+                  "answer4_es": "Esquema físico → esquema lógico",
+                  "solution": "2",
+                  "textClarification_es": "<p>El diseño físico recibe el <b>esquema lógico</b> y genera el <b>esquema físico</b> listo para su implementación.</p>"
+                }
+              },
+              {
+                "order": "23",
+                "q": {
+                  "text_es": "¿En qué fase se decide usar el modelo relacional sin elegir aún PostgreSQL o MySQL?",
+                  "answer1_es": "Diseño lógico",
+                  "answer2_es": "Diseño conceptual",
+                  "answer3_es": "Diseño físico",
+                  "answer4_es": "Validación normativa",
+                  "solution": "1",
+                  "textClarification_es": "<p>Decidir el <b>modelo de datos</b> (relacional) sin fijar todavía el producto concreto corresponde al <b>diseño lógico</b>.</p>"
+                }
+              },
+              {
+                "order": "24",
+                "q": {
+                  "text_es": "¿En qué fase se adaptan índices y opciones de almacenamiento a PostgreSQL?",
+                  "answer1_es": "Diseño conceptual",
+                  "answer2_es": "Diseño lógico independiente del producto",
+                  "answer3_es": "Especificación de requisitos",
+                  "answer4_es": "Diseño físico",
+                  "solution": "4",
+                  "textClarification_es": "<p>Ajustar índices, particiones, <i>tablespaces</i> y opciones internas propias de un motor concreto (<b>PostgreSQL</b>) es tarea exclusiva del <b>diseño físico</b>.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1000 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926314",
+              "926315",
+              "926316"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926314",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926314",
+          "name": "Fases del diseño de BD y esquematización",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "1",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Cuál es el objetivo final de dividir el diseño de BD en fases?",
+                  "answer1_es": "Obtener un esquema conceptual independiente como resultado definitivo",
+                  "answer2_es": "Seleccionar exclusivamente el motor de almacenamiento",
+                  "answer3_es": "Obtener un esquema físico que posteriormente se plasmará en un SGBD",
+                  "answer4_es": "Definir únicamente el modelo lógico sin implementarlo",
+                  "solution": "3",
+                  "textClarification_es": "<p>El propósito final de toda la metodología por fases es alcanzar un <b>esquema físico</b> concreto y optimizado que pueda implementarse directamente en el SGBD elegido.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Cuál es el punto de partida del proceso?",
+                  "answer1_es": "Especificación de requisitos del usuario",
+                  "answer2_es": "Esquema conceptual",
+                  "answer3_es": "Esquema lógico",
+                  "answer4_es": "Esquema físico",
+                  "solution": "1",
+                  "textClarification_es": "<p>Todo diseño comienza con la <b>especificación de requisitos</b> del usuario, una etapa previa indispensable que recoge qué necesita el sistema.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuál es un conjunto completo de aspectos imprescindibles de la especificación?",
+                  "answer1_es": "Entender, definir índices, escalabilidad, participación",
+                  "answer2_es": "Entender, descubrir necesidades, rigidez y automatización",
+                  "answer3_es": "Descubrir necesidades, implantar futuras funciones, flexibilidad, participación",
+                  "answer4_es": "Entender, descubrir necesidades, flexibilidad y escalabilidad, participación",
+                  "solution": "4",
+                  "textClarification_es": "<p>Los cuatro pilares imprescindibles de la especificación son: <b>entender</b> lo expresado, <b>descubrir</b> necesidades reales, prever <b>flexibilidad y escalabilidad</b> y garantizar la <b>participación</b> activa de cliente y usuarios.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Durante qué periodo debe participar el cliente y los usuarios?",
+                  "answer1_es": "Solo en el diseño conceptual",
+                  "answer2_es": "Durante todo el proceso",
+                  "answer3_es": "Solo durante la especificación inicial",
+                  "answer4_es": "Únicamente al finalizar el diseño físico",
+                  "solution": "2",
+                  "textClarification_es": "<p>La validación continua requiere la <b>participación del cliente y los usuarios durante todo el proceso</b> de diseño, no solo al inicio.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué relación distingue correctamente requisitos y diseño?",
+                  "answer1_es": "Requisitos: cómo, solución; diseño: qué, problema",
+                  "answer2_es": "Requisitos: qué, problema; diseño: cómo, solución",
+                  "answer3_es": "Requisitos: qué, solución; diseño: cómo, problema",
+                  "answer4_es": "Requisitos y diseño: únicamente cómo implementar",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los <b>requisitos</b> describen el <b>qué</b> (el problema a resolver); el <b>diseño</b> define el <b>cómo</b> (la solución técnica que satisface ese problema).</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué aspecto delimita qué se incorpora al sistema actual?",
+                  "answer1_es": "La posibilidad de implementar una función en el futuro",
+                  "answer2_es": "La preferencia unilateral del diseñador",
+                  "answer3_es": "La mera identificación de una necesidad potencial",
+                  "answer4_es": "La validación de una necesidad justificada dentro del alcance vigente",
+                  "solution": "4",
+                  "textClarification_es": "<p>No basta con detectar una posible necesidad; la frontera para incorporarla al alcance actual es que esté <b>justificada y formalmente validada</b>.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué tres tipos de justificación o validación recoge el texto?",
+                  "answer1_es": "Funcional, técnica o normativa",
+                  "answer2_es": "Conceptual, lógica o física",
+                  "answer3_es": "Explícita, tácita o latente",
+                  "answer4_es": "Sintáctica, temporal o espacial",
+                  "solution": "1",
+                  "textClarification_es": "<p>Cada elemento incluido en el alcance vigente debe justificarse de forma <b>funcional</b> (lo pide el negocio), <b>técnica</b> (lo exige la arquitectura/sistema) o <b>normativa</b> (lo impone una ley o estándar).</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "Un cliente expresa que necesita registrar pedidos. ¿Qué tipo de necesidad es?",
+                  "answer1_es": "Tácita",
+                  "answer2_es": "Latente",
+                  "answer3_es": "Explícita",
+                  "answer4_es": "Sobreingeniería",
+                  "solution": "3",
+                  "textClarification_es": "<p>Es una necesidad <b>explícita</b> porque el cliente la conoce y la ha manifestado abiertamente.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "Un cliente necesita una característica, pero no es capaz de expresarla adecuadamente. ¿Qué tipo de necesidad es?",
+                  "answer1_es": "Explícita",
+                  "answer2_es": "Latente",
+                  "answer3_es": "Normativa necesariamente",
+                  "answer4_es": "Tácita",
+                  "solution": "4",
+                  "textClarification_es": "<p>Es una necesidad <b>tácita</b>: el cliente intuye o necesita algo, pero no sabe verbalizarlo o expresarlo con claridad técnica.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "Un cliente desconoce que necesita conservar un historial. ¿Qué tipo de necesidad representa?",
+                  "answer1_es": "Tácita necesariamente",
+                  "answer2_es": "Explícita",
+                  "answer3_es": "Latente",
+                  "answer4_es": "Gold plating necesariamente",
+                  "solution": "3",
+                  "textClarification_es": "<p>Es una necesidad <b>latente</b>: el cliente ni siquiera es consciente de que la necesita hasta que el analista o el entorno la ponen de manifiesto (tras lo cual debe validarse).</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Cuál es la actuación adecuada ante una posible necesidad futura aún no validada?",
+                  "answer1_es": "Implementarla anticipadamente para evitar cambios",
+                  "answer2_es": "Facilitar la evolución sin incorporarla al alcance actual",
+                  "answer3_es": "Rechazar toda posibilidad de evolución",
+                  "answer4_es": "Añadirla si el diseñador la considera interesante",
+                  "solution": "2",
+                  "textClarification_es": "<p>Ser flexible implica diseñar de modo que el sistema pueda <b>evolucionar fácilmente</b>, pero <b>sin implementar anticipadamente</b> funciones que aún no forman parte del alcance validado.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Qué tres criterios debe considerar el diseñador según el apartado?",
+                  "answer1_es": "Deseos, necesidades técnicas y entorno",
+                  "answer2_es": "Deseos, redundancia y concurrencia",
+                  "answer3_es": "Explícito, lógico y físico",
+                  "answer4_es": "Necesidades técnicas, índices y particiones",
+                  "solution": "1",
+                  "textClarification_es": "<p>El diseñador equilibra tres fuentes de requisitos: <b>deseos del cliente</b>, <b>necesidades técnicas</b> del problema y exigencias del <b>entorno</b> (leyes, normativa, estándares).</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Cuál es un ejemplo de exigencia del entorno?",
+                  "answer1_es": "Una obligación legal aplicable al sistema",
+                  "answer2_es": "Una preferencia estética del cliente",
+                  "answer3_es": "Una idea futura no reconocida",
+                  "answer4_es": "Una implementación elegida sin requerimiento",
+                  "solution": "1",
+                  "textClarification_es": "<p>Las <b>obligaciones legales</b> (como el RGPD), normativas sectoriales o estándares externos son imposiciones del entorno que no son negociables.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Qué caracteriza al gold plating en este temario?",
+                  "answer1_es": "Preparar una arquitectura flexible sin implementar funciones futuras",
+                  "answer2_es": "Implementar un requisito vigente y validado",
+                  "answer3_es": "Transformar el esquema conceptual en lógico",
+                  "answer4_es": "Ampliar unilateralmente el alcance con funciones o complejidades no justificadas",
+                  "solution": "4",
+                  "textClarification_es": "<p>El <i><b>gold plating</b></i> (baño de oro) consiste en añadir características, optimizaciones o complejidades extra que no han sido solicitadas ni justificadas por requisitos validados.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Cuándo debe incorporarse una funcionalidad futura?",
+                  "answer1_es": "Cuando el diseñador prevea que puede resultar útil",
+                  "answer2_es": "Al comienzo del diseño conceptual aunque no se necesite",
+                  "answer3_es": "Cuando sea un requisito formalmente reconocido y validado",
+                  "answer4_es": "Cuando exista una tecnología que permita implementarla",
+                  "solution": "3",
+                  "textClarification_es": "<p>Solo debe añadirse al sistema en el momento en que pase a ser un <b>requisito formalmente reconocido y validado</b>.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Cuál es el orden de las fases del diseño de BD?",
+                  "answer1_es": "Lógico, conceptual, físico",
+                  "answer2_es": "Conceptual, lógico, físico",
+                  "answer3_es": "Físico, lógico, conceptual",
+                  "answer4_es": "Conceptual, físico, lógico",
+                  "solution": "2",
+                  "textClarification_es": "<p>Regla mnemotécnica <b>CLF</b>: <b>C</b>onceptual → <b>L</b>ógico → <b>F</b>ísico.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿De qué depende el diseño conceptual en relación con el SGBD?",
+                  "answer1_es": "Del tipo, pero no del específico",
+                  "answer2_es": "Del específico, pero no del tipo",
+                  "answer3_es": "Del tipo y del específico",
+                  "answer4_es": "Ni del tipo ni del SGBD específico",
+                  "solution": "4",
+                  "textClarification_es": "<p>El <b>diseño conceptual</b> es totalmente <b>independiente</b> tanto del tipo de SGBD como del software concreto.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿De qué depende el diseño lógico en relación con el SGBD?",
+                  "answer1_es": "Del tipo, pero no del SGBD específico",
+                  "answer2_es": "Del tipo y del específico",
+                  "answer3_es": "Ni del tipo ni del específico",
+                  "answer4_es": "Del específico, pero no del tipo",
+                  "solution": "1",
+                  "textClarification_es": "<p>El <b>diseño lógico</b> depende del <b>tipo/modelo</b> de SGBD (relacional, documental, grafos...), pero <b>no</b> del producto o marca específica.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿De qué depende el diseño físico en relación con el SGBD?",
+                  "answer1_es": "Solo del tipo",
+                  "answer2_es": "Del tipo y del SGBD específico",
+                  "answer3_es": "Solo del específico",
+                  "answer4_es": "De ninguno de los dos",
+                  "solution": "2",
+                  "textClarification_es": "<p>El <b>diseño físico</b> depende <b>tanto del tipo como del SGBD específico</b> (PostgreSQL, Oracle, SQL Server, MySQL...).</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Qué fase produce el esquema conceptual?",
+                  "answer1_es": "Diseño lógico",
+                  "answer2_es": "Diseño físico",
+                  "answer3_es": "Diseño conceptual",
+                  "answer4_es": "Implementación física",
+                  "solution": "3",
+                  "textClarification_es": "<p>El <b>diseño conceptual</b> toma los requisitos y produce el <b>esquema conceptual</b> (habitualmente mediante un diagrama E-R).</p>"
+                }
+              },
+              {
+                "order": "21",
+                "q": {
+                  "text_es": "¿Cuál es la entrada y salida del diseño lógico?",
+                  "answer1_es": "Esquema lógico → esquema físico",
+                  "answer2_es": "Requisitos → esquema físico",
+                  "answer3_es": "Esquema conceptual → esquema lógico",
+                  "answer4_es": "Esquema físico → esquema conceptual",
+                  "solution": "3",
+                  "textClarification_es": "<p>El diseño lógico recibe como entrada el <b>esquema conceptual</b> y devuelve el <b>esquema lógico</b>.</p>"
+                }
+              },
+              {
+                "order": "22",
+                "q": {
+                  "text_es": "¿Cuál es la entrada y salida del diseño físico?",
+                  "answer1_es": "Esquema conceptual → esquema lógico",
+                  "answer2_es": "Esquema lógico → esquema físico",
+                  "answer3_es": "Requisitos → esquema conceptual",
+                  "answer4_es": "Esquema físico → esquema lógico",
+                  "solution": "2",
+                  "textClarification_es": "<p>El diseño físico recibe el <b>esquema lógico</b> y genera el <b>esquema físico</b> listo para su implementación.</p>"
+                }
+              },
+              {
+                "order": "23",
+                "q": {
+                  "text_es": "¿En qué fase se decide usar el modelo relacional sin elegir aún PostgreSQL o MySQL?",
+                  "answer1_es": "Diseño lógico",
+                  "answer2_es": "Diseño conceptual",
+                  "answer3_es": "Diseño físico",
+                  "answer4_es": "Validación normativa",
+                  "solution": "1",
+                  "textClarification_es": "<p>Decidir el <b>modelo de datos</b> (relacional) sin fijar todavía el producto concreto corresponde al <b>diseño lógico</b>.</p>"
+                }
+              },
+              {
+                "order": "24",
+                "q": {
+                  "text_es": "¿En qué fase se adaptan índices y opciones de almacenamiento a PostgreSQL?",
+                  "answer1_es": "Diseño conceptual",
+                  "answer2_es": "Diseño lógico independiente del producto",
+                  "answer3_es": "Especificación de requisitos",
+                  "answer4_es": "Diseño físico",
+                  "solution": "4",
+                  "textClarification_es": "<p>Ajustar índices, particiones, <i>tablespaces</i> y opciones internas propias de un motor concreto (<b>PostgreSQL</b>) es tarea exclusiva del <b>diseño físico</b>.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "926315",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926315",
+          "name": "Objetivos y cualidades de un buen diseño de BD",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "2",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué dos objetivos debe perseguir el diseño?",
+                  "answer1_es": "Maximizar duplicados y reducir consultas",
+                  "answer2_es": "Satisfacer requisitos y facilitar el mantenimiento",
+                  "answer3_es": "Uniformar informes y eliminar toda concurrencia",
+                  "answer4_es": "Garantizar seguridad y prescindir de mantenimiento",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los dos objetivos expresos del diseño de bases de datos son <b>satisfacer los requisitos</b> de información del usuario/sistema y <b>facilitar su mantenimiento</b> y evolución futura.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué aspectos debe definir un buen diseño según el texto?",
+                  "answer1_es": "Solo la estructura física",
+                  "answer2_es": "Solo los permisos de acceso",
+                  "answer3_es": "Solo índices y bloqueos",
+                  "answer4_es": "Estructura, tipo y obligatoriedad de los datos",
+                  "solution": "4",
+                  "textClarification_es": "<p>Un buen diseño define claramente la <b>estructura</b> (tablas/relaciones), el <b>tipo de dato</b> (dominio) y la <b>obligatoriedad</b> (si admite nulos o no) de los datos.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Qué problema existe cuando el mismo teléfono se almacena innecesariamente en dos tablas?",
+                  "answer1_es": "Redundancia",
+                  "answer2_es": "Inconsistencia necesariamente",
+                  "answer3_es": "Dificultad de procesamiento",
+                  "answer4_es": "Acceso concurrente",
+                  "solution": "1",
+                  "textClarification_es": "<p>La mera duplicación innecesaria de un dato es <b>redundancia</b>. Solo deriva en inconsistencia cuando las distintas copias dejan de coincidir.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "Dos registros del mismo dato actual tienen valores contradictorios. ¿Cuál es el problema específico?",
+                  "answer1_es": "Redundancia exclusivamente",
+                  "answer2_es": "Dificultad de acceso",
+                  "answer3_es": "Inconsistencia",
+                  "answer4_es": "Dificultad de procesamiento",
+                  "solution": "3",
+                  "textClarification_es": "<p>Cuando un mismo dato actual presenta valores distintos o contradictorios entre varias copias, el problema específico es la <b>inconsistencia</b> (suele ser consecuencia directa de una redundancia mal gestionada).</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué problema aparece si una consulta requiere convertir y combinar formatos de distintas tablas?",
+                  "answer1_es": "Problemas de seguridad",
+                  "answer2_es": "Dificultad de acceso",
+                  "answer3_es": "Pérdida de actualizaciones",
+                  "answer4_es": "Falta de autorización",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los formatos heterogéneos y la dispersión de los datos complican la obtención de información al consultarlos (<b>dificultad de acceso</b>).</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Cuál es un ejemplo de concurrencia no controlada?",
+                  "answer1_es": "Una herramienta no admite el formato de un informe",
+                  "answer2_es": "Un dato obligatorio no está presente",
+                  "answer3_es": "Un visitante sin permiso abre un registro",
+                  "answer4_es": "Dos procesos escriben el saldo simultáneamente y se pierde una actualización",
+                  "solution": "4",
+                  "textClarification_es": "<p>El acceso simultáneo sin mecanismos de coordinación puede provocar anomalías como la <b>pérdida de actualizaciones</b> (<i>lost update</i>), típica de la concurrencia no controlada.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué técnica cita el temario para coordinar operaciones simultáneas?",
+                  "answer1_es": "Bloqueos",
+                  "answer2_es": "Conversión de formatos",
+                  "answer3_es": "Duplicación de filas",
+                  "answer4_es": "Generación de informes",
+                  "solution": "1",
+                  "textClarification_es": "<p>Los <b>bloqueos</b> (<i>locks</i>) son el mecanismo clásico de control de concurrencia utilizado para coordinar el acceso simultáneo a los mismos registros.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Cuál de estos NO es una consecuencia típica de la concurrencia no controlada citada en el texto?",
+                  "answer1_es": "Pérdida de actualizaciones",
+                  "answer2_es": "Lectura de datos no confirmados",
+                  "answer3_es": "Incompatibilidad de formato con una herramienta de informes",
+                  "answer4_es": "Obtención de información inconsistente",
+                  "solution": "3",
+                  "textClarification_es": "<p>La incompatibilidad de formato con software externo pertenece al problema de <b>dificultad de procesamiento</b>, no a la concurrencia.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "Un usuario sin autorización obtiene datos confidenciales. ¿Qué problema ilustra directamente?",
+                  "answer1_es": "Dificultad de procesamiento",
+                  "answer2_es": "Problemas de seguridad",
+                  "answer3_es": "Redundancia",
+                  "answer4_es": "Dificultad de acceso",
+                  "solution": "2",
+                  "textClarification_es": "<p>La <b>seguridad</b> comprende la protección de los datos frente a accesos, modificaciones o divulgaciones no autorizadas.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "Una herramienta de informes no admite el formato de los datos. ¿Qué problema describe el temario?",
+                  "answer1_es": "Inconsistencia",
+                  "answer2_es": "Acceso concurrente",
+                  "answer3_es": "Redundancia",
+                  "answer4_es": "Dificultad de procesamiento",
+                  "solution": "4",
+                  "textClarification_es": "<p>La <b>dificultad de procesamiento</b> alude a los problemas que surgen al intentar reutilizar o procesar los datos almacenados mediante otras aplicaciones o herramientas de informes.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué conjunto recoge los cuatro defectos asociados a falta de integridad?",
+                  "answer1_es": "Duplicados, faltantes, alterados e incorrectos",
+                  "answer2_es": "Duplicados, indexados, alterados y cifrados",
+                  "answer3_es": "Faltantes, bloqueados, replicados y cifrados",
+                  "answer4_es": "Incorrectos, históricos, obligatorios y concurrentes",
+                  "solution": "1",
+                  "textClarification_es": "<p>Los cuatro defectos clásicos que comprometen la integridad de los datos enumerados en el temario son: <b>duplicados, faltantes, alterados e incorrectos</b>.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "Si se modifica el mismo dato actual presente en varios ficheros, según el temario ¿qué debe hacerse?",
+                  "answer1_es": "Actualizar únicamente el más consultado",
+                  "answer2_es": "Mantener todas las versiones contradictorias",
+                  "answer3_es": "Actualizarlo en todos los ficheros donde aparezca",
+                  "answer4_es": "Eliminar todas las relaciones",
+                  "solution": "3",
+                  "textClarification_es": "<p>Si existe redundancia controlada de un dato actual, <b>debe actualizarse en todos los ficheros/tablas donde figure</b> para evitar inconsistencias.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Qué pareja pertenece a las cualidades de Grayson relativas a la representación?",
+                  "answer1_es": "Evitar redundancia y restringir todo acceso",
+                  "answer2_es": "Reflejar el problema real y representar datos esperados incluso con el tiempo",
+                  "answer3_es": "Mantener copias contradictorias y aplicar bloqueos",
+                  "answer4_es": "Representar exclusivamente los datos actuales y eliminar relaciones",
+                  "solution": "2",
+                  "textClarification_es": "<p>Entre las cualidades de <b>Thomas H. Grayson</b>, las relativas a la representación exigen reflejar fielmente la estructura del problema real y permitir representar los datos necesarios incluso a lo largo del tiempo.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Qué pareja de cualidades de Grayson se relaciona con eficiencia?",
+                  "answer1_es": "Acceso eficaz y almacenamiento redundante",
+                  "answer2_es": "Datos contradictorios y claridad",
+                  "answer3_es": "Mantenimiento e inexistencia de permisos",
+                  "answer4_es": "Evitar redundancia y proporcionar acceso eficaz",
+                  "solution": "4",
+                  "textClarification_es": "<p><b>Evitar información redundante</b> y <b>facilitar un acceso eficaz</b> son las dos cualidades de Grayson directamente vinculadas a la eficiencia del sistema.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Qué debe mantener el diseño según Grayson a lo largo del tiempo?",
+                  "answer1_es": "Integridad de los datos",
+                  "answer2_es": "Duplicación de todos los atributos",
+                  "answer3_es": "Invariabilidad de todos los valores",
+                  "answer4_es": "El mismo formato físico sin cambios",
+                  "solution": "1",
+                  "textClarification_es": "<p>El diseño debe garantizar la <b>integridad de los datos</b> a lo largo del tiempo frente a inserciones, borrados y actualizaciones.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Qué otra cualidad exige Grayson al diseño?",
+                  "answer1_es": "Ser opaco para los desarrolladores",
+                  "answer2_es": "Ser dependiente de una herramienta concreta",
+                  "answer3_es": "Ser claro, coherente y de fácil comprensión",
+                  "answer4_es": "Ser redundante de forma sistemática",
+                  "solution": "3",
+                  "textClarification_es": "<p>La <b>claridad, coherencia y facilidad de comprensión</b> del esquema son esenciales para facilitar el trabajo del equipo y el mantenimiento.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿Cuántos objetivos, problemas, cualidades de Grayson y defectos de integridad enumera el texto, respectivamente?",
+                  "answer1_es": "2, 6, 7, 4",
+                  "answer2_es": "2, 7, 6, 4",
+                  "answer3_es": "3, 7, 6, 4",
+                  "answer4_es": "2, 7, 4, 6",
+                  "solution": "2",
+                  "textClarification_es": "<p>Regla de anclaje numérico: <b>2–7–6–4</b> (<b>2</b> objetivos, <b>7</b> problemas clásicos, <b>6</b> cualidades de Grayson y <b>4</b> defectos de integridad).</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Cuál es un diseño que evita duplicar innecesariamente el domicilio actual de un cliente?",
+                  "answer1_es": "Almacenar el domicilio en cada pedido sin coordinar cambios",
+                  "answer2_es": "Mantener dos fuentes actuales independientes",
+                  "answer3_es": "Eliminar toda referencia al cliente",
+                  "answer4_es": "Almacenar el dato en Clientes y relacionar Pedido mediante cliente_id",
+                  "solution": "4",
+                  "textClarification_es": "<p>Mantener una única fuente de verdad (la tabla <code>Clientes</code>) y referenciarla desde <code>Pedidos</code> mediante la clave foránea <code>cliente_id</code> elimina la redundancia del dato actual y evita inconsistencias.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "926316",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926316",
+          "name": "Simulacro TAI — Tipos de bases de datos",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "3",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué cuatro criterios de clasificación estudia el apartado?",
+                  "answer1_es": "Capacidades, consistencia, concurrencia y seguridad.",
+                  "answer2_es": "Modelo, topología, licencia y lenguaje.",
+                  "answer3_es": "Modelo, capacidades, propósito y especialización.",
+                  "answer4_es": "Propósito, volumen, redundancia y rendimiento.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Regla mnemotécnica <b>MCPE</b>: <b>M</b>odelo (relacional, NoSQL...), <b>C</b>apacidades (unimodelo/multimodelo), <b>P</b>ropósito (OLTP/OLAP) y <b>E</b>specialización (GIS, series de tiempo, en memoria). Son ejes distintos que pueden combinarse sobre un mismo motor.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué caracteriza al modelo relacional?",
+                  "answer1_es": "Documentos BSON sin relaciones declarativas.",
+                  "answer2_es": "Nodos y aristas como estructura primaria.",
+                  "answer3_es": "Árbol con un padre por registro.",
+                  "answer4_es": "Tablas con filas y columnas y relaciones mediante claves.",
+                  "solution": "4",
+                  "textClarification_es": "<p>El modelo relacional (E. F. Codd) organiza los datos en tablas (relaciones) compuestas por filas (tuplas) y columnas (atributos), vinculándolas mediante claves primarias y foráneas.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Qué restricción garantiza que una referencia apunta a una clave válida?",
+                  "answer1_es": "Índice no único.",
+                  "answer2_es": "Clave foránea.",
+                  "answer3_es": "Restricción de longitud.",
+                  "answer4_es": "Clave de partición.",
+                  "solution": "2",
+                  "textClarification_es": "<p>La <b>clave foránea</b> (<i>foreign key</i>) implementa la <b>integridad referencial</b>, asegurando que el valor de referencia exista previamente en la clave primaria de la tabla destino (o sea <code>NULL</code> si se permite).</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué significa ACID?",
+                  "answer1_es": "Atomicidad, consistencia, aislamiento y durabilidad.",
+                  "answer2_es": "Atomicidad, concurrencia, integridad y distribución.",
+                  "answer3_es": "Accesibilidad, consistencia, integración y durabilidad.",
+                  "answer4_es": "Atomicidad, coherencia, indexación y disponibilidad.",
+                  "solution": "1",
+                  "textClarification_es": "<p>Acrónimo de las propiedades transaccionales clásicas: <b>A</b>tomicity (todo o nada), <b>C</b>onsistency (pasa de un estado válido a otro), <b>I</b>solation (<b>aislamiento</b> entre transacciones concurrentes) y <b>D</b>urability (los cambios confirmados persisten ante fallos).</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué característica es frecuente en NoSQL?",
+                  "answer1_es": "Esquema flexible y escalabilidad horizontal.",
+                  "answer2_es": "Esquema idéntico obligatorio y escalabilidad solo vertical.",
+                  "answer3_es": "Ausencia absoluta de transacciones y restricciones.",
+                  "answer4_es": "Dependencia obligatoria de SQL y JOINs.",
+                  "solution": "1",
+                  "textClarification_es": "<p>Las bases NoSQL suelen priorizar esquemas dinámicos/flexibles y el escalado horizontal (<i>scale-out</i> añadiendo nodos). No son reglas absolutas: muchos motores modernos admiten transacciones y lenguajes similares a SQL.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Por qué muchos diseños NoSQL evitan JOINs complejos?",
+                  "answer1_es": "Porque ningún motor NoSQL admite operaciones relacionadas.",
+                  "answer2_es": "Porque los documentos no pueden anidarse.",
+                  "answer3_es": "Para imponer integridad referencial mediante claves foráneas.",
+                  "answer4_es": "Para optimizar patrones de acceso y rendimiento distribuido.",
+                  "solution": "4",
+                  "textClarification_es": "<p>En entornos distribuidos, los <code>JOIN</code> entre distintos nodos resultan costosos en red y latencia. Por ello se suele desnormalizar o anidar datos según los patrones de consulta previstos, sin que ello signifique que las relaciones estén prohibidas.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué afirmación sobre MongoDB es correcta?",
+                  "answer1_es": "Solo admite transacciones sin aislamiento.",
+                  "answer2_es": "Admite transacciones ACID multidocumento.",
+                  "answer3_es": "No puede realizar transacciones distribuidas.",
+                  "answer4_es": "Exige que todos los documentos tengan idénticos campos.",
+                  "solution": "2",
+                  "textClarification_es": "<p>Desde la versión 4.0 (y en clústeres fragmentados desde la 4.2), <b>MongoDB</b> soporta transacciones <b>ACID multidocumento</b>. Además, su esquema es flexible (no exige campos idénticos).</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Qué subtipos enumera el temario en NoSQL?",
+                  "answer1_es": "Jerárquico, red, objetos y tablas.",
+                  "answer2_es": "OLTP, OLAP, GIS y temporal.",
+                  "answer3_es": "Documentos, clave-valor, grafos y columnas.",
+                  "answer4_es": "Documentos, objetos, tablas y GIS.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Regla mnemotécnica <b>DCGC</b>: <b>D</b>ocumentos, <b>C</b>lave-valor, <b>G</b>rafos y <b>C</b>olumnas (wide-column). No deben confundirse con modelos históricos (jerárquico, red) ni con propósitos (OLTP/OLAP).</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué formato utiliza MongoDB para representar documentos almacenados?",
+                  "answer1_es": "BSON.",
+                  "answer2_es": "CSV.",
+                  "answer3_es": "HTML.",
+                  "answer4_es": "SOAP.",
+                  "solution": "1",
+                  "textClarification_es": "<p>MongoDB almacena internamente los documentos en <b>BSON</b> (<i>Binary JSON</i>), un formato binario que extiende JSON añadiendo tipos de datos adicionales (fechas, enteros de 32/64 bits, ObjectId, etc.) y mejorando el rendimiento de recorrido.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Qué modelo encaja con un catálogo de productos con propiedades anidadas variables?",
+                  "answer1_es": "Documentos.",
+                  "answer2_es": "Jerárquico rígido.",
+                  "answer3_es": "En memoria como criterio exclusivo.",
+                  "answer4_es": "Series de tiempo.",
+                  "solution": "1",
+                  "textClarification_es": "<p>El modelo <b>documental</b> resulta idóneo cuando cada registro (por ejemplo, un producto) posee atributos distintos y estructuras anidadas variables sin necesidad de crear decenas de columnas vacías (<code>NULL</code>).</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué caracteriza el modelo clave-valor?",
+                  "answer1_es": "Cada nodo tiene exactamente un padre.",
+                  "answer2_es": "Cada valor se divide obligatoriamente en columnas analíticas.",
+                  "answer3_es": "Los registros se enlazan mediante claves foráneas.",
+                  "answer4_es": "Una clave única asociada a un valor.",
+                  "solution": "4",
+                  "textClarification_es": "<p>Es el modelo NoSQL más simple: funciona como un diccionario o tabla <i>hash</i> donde una <b>clave única</b> identifica y permite recuperar de forma muy rápida un <b>valor</b> opaco o estructurado.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Qué pareja se asocia a cachés clave-valor?",
+                  "answer1_es": "Redis y Memcached.",
+                  "answer2_es": "PostgreSQL y MySQL.",
+                  "answer3_es": "ArangoDB y PostgreSQL exclusivamente.",
+                  "answer4_es": "MongoDB y Spanner exclusivamente.",
+                  "solution": "1",
+                  "textClarification_es": "<p><b>Redis</b> y <b>Memcached</b> son los ejemplos clásicos de almacenes clave-valor en memoria empleados para caché, gestión de sesiones y contadores de baja latencia.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Qué elementos representan entidades y relaciones en un grafo?",
+                  "answer1_es": "Filas y sectores.",
+                  "answer2_es": "Claves y páginas.",
+                  "answer3_es": "Documentos y columnas.",
+                  "answer4_es": "Nodos y aristas.",
+                  "solution": "4",
+                  "textClarification_es": "<p>En las bases de datos orientadas a grafos (como Neo4j), los <b>nodos</b> (vértices) representan las entidades y las <b>aristas</b> (relaciones/ejes) conectan dichos nodos, pudiendo ambos almacenar propiedades.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Qué modelo resulta especialmente natural para detectar relaciones complejas de fraude?",
+                  "answer1_es": "Clave-valor simple.",
+                  "answer2_es": "Grafos.",
+                  "answer3_es": "Jerárquico de padre único.",
+                  "answer4_es": "Columnar analítico.",
+                  "solution": "2",
+                  "textClarification_es": "<p>La detección de fraude, recomendaciones y redes sociales requieren recorrer múltiples saltos y conexiones indirectas entre entidades; los <b>grafos</b> están optimizados para navegar esas relaciones sin el coste de múltiples <code>JOIN</code>.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Por qué el almacenamiento columnar favorece OLAP?",
+                  "answer1_es": "Obliga a recuperar todas las filas completas.",
+                  "answer2_es": "Elimina todas las transacciones y consultas.",
+                  "answer3_es": "Permite leer y comprimir columnas relevantes para agregaciones.",
+                  "answer4_es": "Convierte todos los registros en árboles.",
+                  "solution": "3",
+                  "textClarification_es": "<p>En consultas analíticas (OLAP) suelen agregarse unas pocas columnas sobre millones de registros. Al almacenar juntas las columnas (valores del mismo tipo), el motor solo lee del disco los datos necesarios y logra ratios de compresión muy elevados.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Qué distingue un wide-column store de un almacén columnar analítico?",
+                  "answer1_es": "Ambos son siempre exactamente el mismo modelo.",
+                  "answer2_es": "Organiza filas en familias de columnas; no equivale al almacenamiento físico columnar OLAP.",
+                  "answer3_es": "El primero es obligatoriamente una base relacional.",
+                  "answer4_es": "El segundo solo almacena pares clave-valor.",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los <i>wide-column stores</i> (como Cassandra o HBase) agrupan atributos en familias de columnas por fila para escrituras distribuidas masivas; no son equivalentes al almacenamiento físico puramente columnar usado en <i>data warehouses</i> OLAP (como ClickHouse o Parquet).</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿Cómo se organiza el modelo jerárquico?",
+                  "answer1_es": "Red, múltiples padres por registro.",
+                  "answer2_es": "Grafo sin restricciones de jerarquía.",
+                  "answer3_es": "Tabla con claves foráneas obligatorias.",
+                  "answer4_es": "Árbol, un padre por registro salvo la raíz.",
+                  "solution": "4",
+                  "textClarification_es": "<p>El modelo jerárquico (histórico, ej. IMS de IBM) estructura los registros en forma de <b>árbol invertido</b> con relaciones 1:N estrictas: cada nodo hijo tiene exactamente un padre, salvo la raíz.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Qué modelo histórico admite múltiples padres y relaciones N:M?",
+                  "answer1_es": "Jerárquico.",
+                  "answer2_es": "En red.",
+                  "answer3_es": "Columnar.",
+                  "answer4_es": "Clave-valor.",
+                  "solution": "2",
+                  "textClarification_es": "<p>El modelo <b>en red</b> (estándar CODASYL) evolucionó el modelo jerárquico permitiendo que un registro hijo tenga <b>varios padres</b>, lo que facilita representar relaciones muchos a muchos (N:M).</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Qué conserva una base orientada a objetos?",
+                  "answer1_es": "Solo pares clave-valor de texto.",
+                  "answer2_es": "Exclusivamente tablas SQL normalizadas.",
+                  "answer3_es": "Herencia, encapsulamiento y relaciones entre objetos.",
+                  "answer4_es": "Únicamente coordenadas espaciales.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Las bases de datos orientadas a objetos (BDOO) almacenan directamente objetos con identidad, atributos, métodos, <b>herencia</b> y <b>encapsulamiento</b>, evitando la discordancia de impedancia frente al código OO.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Qué significa unimodelo según el criterio del temario?",
+                  "answer1_es": "Un modelo de datos principal soportado nativamente.",
+                  "answer2_es": "Un único usuario concurrente.",
+                  "answer3_es": "Un único servidor físico.",
+                  "answer4_es": "Una única tabla por base.",
+                  "solution": "1",
+                  "textClarification_es": "<p>El criterio <i>unimodelo / multimodelo</i> se refiere exclusivamente a la cantidad de <b>modelos de datos</b> (relacional, documental, grafo, etc.) soportados de forma nativa por el motor, no al número de usuarios ni nodos.</p>"
+                }
+              },
+              {
+                "order": "21",
+                "q": {
+                  "text_es": "¿Qué ventaja principal aporta un motor multimodelo?",
+                  "answer1_es": "Garantía de ser más rápido para cualquier carga.",
+                  "answer2_es": "Obligación de replicar todos los datos en cada modelo.",
+                  "answer3_es": "Flexibilidad y menor necesidad de mantener motores diferentes.",
+                  "answer4_es": "Eliminación de toda necesidad de diseñar esquemas.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Un motor multimodelo reduce la complejidad operativa (una sola plataforma para respaldar, monitorizar y escalar) al cubrir varios modelos desde un mismo sistema, aunque no garantiza ser el más rápido en todo escenario.</p>"
+                }
+              },
+              {
+                "order": "22",
+                "q": {
+                  "text_es": "¿Qué ejemplos multimodelo propone el temario?",
+                  "answer1_es": "MySQL y Memcached como modelos históricamente nativos múltiples.",
+                  "answer2_es": "Redis y Memcached únicamente por almacenar en RAM.",
+                  "answer3_es": "MongoDB y MySQL únicamente por ser escalables.",
+                  "answer4_es": "PostgreSQL con JSONB y extensiones, y ArangoDB.",
+                  "solution": "4",
+                  "textClarification_es": "<p><b>PostgreSQL</b> (relacional extensible con <code>JSONB</code> y extensiones como PostGIS o pgvector) y <b>ArangoDB</b> (diseñado nativamente para documentos, grafos y clave-valor) son los ejemplos de referencia.</p>"
+                }
+              },
+              {
+                "order": "23",
+                "q": {
+                  "text_es": "¿Qué es la persistencia políglota?",
+                  "answer1_es": "Usar varias lenguas en las consultas de un solo modelo.",
+                  "answer2_es": "Emplear varios motores de almacenamiento según necesidades.",
+                  "answer3_es": "Replicar una única tabla en servidores idénticos.",
+                  "answer4_es": "Combinar columnas de diferentes tipos en una fila.",
+                  "solution": "2",
+                  "textClarification_es": "<p>La <b>persistencia políglota</b> consiste en combinar <b>múltiples motores de bases de datos</b> dentro de una misma arquitectura de software para utilizar en cada caso el más adecuado (ej. PostgreSQL para pedidos, Redis para sesiones y Elasticsearch para búsqueda).</p>"
+                }
+              },
+              {
+                "order": "24",
+                "q": {
+                  "text_es": "¿Qué significa OLTP?",
+                  "answer1_es": "Online Temporal Processing.",
+                  "answer2_es": "Online Transaction Processing.",
+                  "answer3_es": "Online Table Partitioning.",
+                  "answer4_es": "Operational Linked Transaction Protocol.",
+                  "solution": "2",
+                  "textClarification_es": "<p><b>OLTP</b> (<i>Online Transaction Processing</i>): procesamiento transaccional en línea orientado a operaciones cortas, atómicas y muy frecuentes de lectura/escritura (ej. cajeros, reservas, comercio electrónico).</p>"
+                }
+              },
+              {
+                "order": "25",
+                "q": {
+                  "text_es": "¿Qué carga caracteriza OLAP?",
+                  "answer1_es": "Inserciones puntuales de pedidos como objetivo principal.",
+                  "answer2_es": "Gestión exclusiva de claves de caché.",
+                  "answer3_es": "Actualización de sesiones de usuario como objetivo principal.",
+                  "answer4_es": "Consultas complejas y agregaciones sobre datos históricos.",
+                  "solution": "4",
+                  "textClarification_es": "<p><b>OLAP</b> (<i>Online Analytical Processing</i>): procesamiento analítico en línea orientado a informes, <i>Business Intelligence</i> (BI) y agregaciones complejas sobre grandes volúmenes de datos históricos.</p>"
+                }
+              },
+              {
+                "order": "26",
+                "q": {
+                  "text_es": "¿Qué pareja distingue correctamente OLTP de OLAP?",
+                  "answer1_es": "OLAP registra compras; OLTP analiza tendencias de ventas.",
+                  "answer2_es": "OLTP y OLAP se distinguen solo por la memoria RAM.",
+                  "answer3_es": "OLTP registra compras; OLAP analiza tendencias de ventas.",
+                  "answer4_es": "OLTP es un modelo de grafos y OLAP uno documental.",
+                  "solution": "3",
+                  "textClarification_es": "<p><b>OLTP</b> gestiona la operativa diaria (<i>registrar compras</i>), mientras que <b>OLAP</b> analiza grandes volúmenes de datos acumulados (<i>analizar tendencias</i>).</p>"
+                }
+              },
+              {
+                "order": "27",
+                "q": {
+                  "text_es": "¿Qué base es adecuada para calcular intersecciones entre parcelas?",
+                  "answer1_es": "Series de tiempo.",
+                  "answer2_es": "Clave-valor simple.",
+                  "answer3_es": "Geográfica GIS.",
+                  "answer4_es": "Orientada a objetos por definición.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Las bases de datos espaciales o <b>GIS</b> (<i>Geographic Information Systems</i>, como PostGIS) incorporan tipos geométricos e índices espaciales para resolver intersecciones, distancias y áreas.</p>"
+                }
+              },
+              {
+                "order": "28",
+                "q": {
+                  "text_es": "¿Qué base optimiza consultas por intervalos de tiempo de métricas IoT?",
+                  "answer1_es": "Geográfica.",
+                  "answer2_es": "Modelo jerárquico exclusivamente.",
+                  "answer3_es": "Series de tiempo.",
+                  "answer4_es": "Modelo en red histórico.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Las bases de <b>series de tiempo</b> (ej. InfluxDB, TimescaleDB) indexan los datos por marca temporal (<i>timestamp</i>), optimizando inserciones continuas, compresión y consultas por rangos de tiempo.</p>"
+                }
+              },
+              {
+                "order": "29",
+                "q": {
+                  "text_es": "¿Qué distingue a una base en memoria?",
+                  "answer1_es": "Solo puede almacenar información no estructurada.",
+                  "answer2_es": "Debe carecer de persistencia.",
+                  "answer3_es": "Solo admite consultas analíticas.",
+                  "answer4_es": "Almacena datos principalmente en RAM para reducir latencia.",
+                  "solution": "4",
+                  "textClarification_es": "<p>Las bases <i>in-memory</i> mantienen el conjunto de trabajo principal en <b>memoria RAM</b> para ofrecer latencias mínimas. Pueden (y suelen) incluir mecanismos opcionales de persistencia en disco (<i>snapshots</i>, <i>logs</i> AOF).</p>"
+                }
+              },
+              {
+                "order": "30",
+                "q": {
+                  "text_es": "¿Qué clasificación simultánea es coherente para Redis usado como caché?",
+                  "answer1_es": "Geográfica y OLAP necesariamente.",
+                  "answer2_es": "Clave-valor y en memoria.",
+                  "answer3_es": "Jerárquica y relacional simultáneamente por definición.",
+                  "answer4_es": "Orientada a columnas y GIS necesariamente.",
+                  "solution": "2",
+                  "textClarification_es": "<p>Modelo (<b>clave-valor</b>) y especialización (<b>en memoria</b>) pertenecen a ejes distintos y compatibles que describen perfectamente el uso típico de Redis como caché.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

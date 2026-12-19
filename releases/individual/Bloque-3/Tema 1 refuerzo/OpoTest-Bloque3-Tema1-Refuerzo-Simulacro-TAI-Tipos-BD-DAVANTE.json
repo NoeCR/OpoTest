@@ -1,0 +1,446 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926316"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926316",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926316",
+          "name": "Simulacro TAI — Tipos de bases de datos",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "3",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué cuatro criterios de clasificación estudia el apartado?",
+                  "answer1_es": "Capacidades, consistencia, concurrencia y seguridad.",
+                  "answer2_es": "Modelo, topología, licencia y lenguaje.",
+                  "answer3_es": "Modelo, capacidades, propósito y especialización.",
+                  "answer4_es": "Propósito, volumen, redundancia y rendimiento.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Regla mnemotécnica <b>MCPE</b>: <b>M</b>odelo (relacional, NoSQL...), <b>C</b>apacidades (unimodelo/multimodelo), <b>P</b>ropósito (OLTP/OLAP) y <b>E</b>specialización (GIS, series de tiempo, en memoria). Son ejes distintos que pueden combinarse sobre un mismo motor.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué caracteriza al modelo relacional?",
+                  "answer1_es": "Documentos BSON sin relaciones declarativas.",
+                  "answer2_es": "Nodos y aristas como estructura primaria.",
+                  "answer3_es": "Árbol con un padre por registro.",
+                  "answer4_es": "Tablas con filas y columnas y relaciones mediante claves.",
+                  "solution": "4",
+                  "textClarification_es": "<p>El modelo relacional (E. F. Codd) organiza los datos en tablas (relaciones) compuestas por filas (tuplas) y columnas (atributos), vinculándolas mediante claves primarias y foráneas.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Qué restricción garantiza que una referencia apunta a una clave válida?",
+                  "answer1_es": "Índice no único.",
+                  "answer2_es": "Clave foránea.",
+                  "answer3_es": "Restricción de longitud.",
+                  "answer4_es": "Clave de partición.",
+                  "solution": "2",
+                  "textClarification_es": "<p>La <b>clave foránea</b> (<i>foreign key</i>) implementa la <b>integridad referencial</b>, asegurando que el valor de referencia exista previamente en la clave primaria de la tabla destino (o sea <code>NULL</code> si se permite).</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué significa ACID?",
+                  "answer1_es": "Atomicidad, consistencia, aislamiento y durabilidad.",
+                  "answer2_es": "Atomicidad, concurrencia, integridad y distribución.",
+                  "answer3_es": "Accesibilidad, consistencia, integración y durabilidad.",
+                  "answer4_es": "Atomicidad, coherencia, indexación y disponibilidad.",
+                  "solution": "1",
+                  "textClarification_es": "<p>Acrónimo de las propiedades transaccionales clásicas: <b>A</b>tomicity (todo o nada), <b>C</b>onsistency (pasa de un estado válido a otro), <b>I</b>solation (<b>aislamiento</b> entre transacciones concurrentes) y <b>D</b>urability (los cambios confirmados persisten ante fallos).</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué característica es frecuente en NoSQL?",
+                  "answer1_es": "Esquema flexible y escalabilidad horizontal.",
+                  "answer2_es": "Esquema idéntico obligatorio y escalabilidad solo vertical.",
+                  "answer3_es": "Ausencia absoluta de transacciones y restricciones.",
+                  "answer4_es": "Dependencia obligatoria de SQL y JOINs.",
+                  "solution": "1",
+                  "textClarification_es": "<p>Las bases NoSQL suelen priorizar esquemas dinámicos/flexibles y el escalado horizontal (<i>scale-out</i> añadiendo nodos). No son reglas absolutas: muchos motores modernos admiten transacciones y lenguajes similares a SQL.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Por qué muchos diseños NoSQL evitan JOINs complejos?",
+                  "answer1_es": "Porque ningún motor NoSQL admite operaciones relacionadas.",
+                  "answer2_es": "Porque los documentos no pueden anidarse.",
+                  "answer3_es": "Para imponer integridad referencial mediante claves foráneas.",
+                  "answer4_es": "Para optimizar patrones de acceso y rendimiento distribuido.",
+                  "solution": "4",
+                  "textClarification_es": "<p>En entornos distribuidos, los <code>JOIN</code> entre distintos nodos resultan costosos en red y latencia. Por ello se suele desnormalizar o anidar datos según los patrones de consulta previstos, sin que ello signifique que las relaciones estén prohibidas.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué afirmación sobre MongoDB es correcta?",
+                  "answer1_es": "Solo admite transacciones sin aislamiento.",
+                  "answer2_es": "Admite transacciones ACID multidocumento.",
+                  "answer3_es": "No puede realizar transacciones distribuidas.",
+                  "answer4_es": "Exige que todos los documentos tengan idénticos campos.",
+                  "solution": "2",
+                  "textClarification_es": "<p>Desde la versión 4.0 (y en clústeres fragmentados desde la 4.2), <b>MongoDB</b> soporta transacciones <b>ACID multidocumento</b>. Además, su esquema es flexible (no exige campos idénticos).</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Qué subtipos enumera el temario en NoSQL?",
+                  "answer1_es": "Jerárquico, red, objetos y tablas.",
+                  "answer2_es": "OLTP, OLAP, GIS y temporal.",
+                  "answer3_es": "Documentos, clave-valor, grafos y columnas.",
+                  "answer4_es": "Documentos, objetos, tablas y GIS.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Regla mnemotécnica <b>DCGC</b>: <b>D</b>ocumentos, <b>C</b>lave-valor, <b>G</b>rafos y <b>C</b>olumnas (wide-column). No deben confundirse con modelos históricos (jerárquico, red) ni con propósitos (OLTP/OLAP).</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué formato utiliza MongoDB para representar documentos almacenados?",
+                  "answer1_es": "BSON.",
+                  "answer2_es": "CSV.",
+                  "answer3_es": "HTML.",
+                  "answer4_es": "SOAP.",
+                  "solution": "1",
+                  "textClarification_es": "<p>MongoDB almacena internamente los documentos en <b>BSON</b> (<i>Binary JSON</i>), un formato binario que extiende JSON añadiendo tipos de datos adicionales (fechas, enteros de 32/64 bits, ObjectId, etc.) y mejorando el rendimiento de recorrido.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Qué modelo encaja con un catálogo de productos con propiedades anidadas variables?",
+                  "answer1_es": "Documentos.",
+                  "answer2_es": "Jerárquico rígido.",
+                  "answer3_es": "En memoria como criterio exclusivo.",
+                  "answer4_es": "Series de tiempo.",
+                  "solution": "1",
+                  "textClarification_es": "<p>El modelo <b>documental</b> resulta idóneo cuando cada registro (por ejemplo, un producto) posee atributos distintos y estructuras anidadas variables sin necesidad de crear decenas de columnas vacías (<code>NULL</code>).</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué caracteriza el modelo clave-valor?",
+                  "answer1_es": "Cada nodo tiene exactamente un padre.",
+                  "answer2_es": "Cada valor se divide obligatoriamente en columnas analíticas.",
+                  "answer3_es": "Los registros se enlazan mediante claves foráneas.",
+                  "answer4_es": "Una clave única asociada a un valor.",
+                  "solution": "4",
+                  "textClarification_es": "<p>Es el modelo NoSQL más simple: funciona como un diccionario o tabla <i>hash</i> donde una <b>clave única</b> identifica y permite recuperar de forma muy rápida un <b>valor</b> opaco o estructurado.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Qué pareja se asocia a cachés clave-valor?",
+                  "answer1_es": "Redis y Memcached.",
+                  "answer2_es": "PostgreSQL y MySQL.",
+                  "answer3_es": "ArangoDB y PostgreSQL exclusivamente.",
+                  "answer4_es": "MongoDB y Spanner exclusivamente.",
+                  "solution": "1",
+                  "textClarification_es": "<p><b>Redis</b> y <b>Memcached</b> son los ejemplos clásicos de almacenes clave-valor en memoria empleados para caché, gestión de sesiones y contadores de baja latencia.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Qué elementos representan entidades y relaciones en un grafo?",
+                  "answer1_es": "Filas y sectores.",
+                  "answer2_es": "Claves y páginas.",
+                  "answer3_es": "Documentos y columnas.",
+                  "answer4_es": "Nodos y aristas.",
+                  "solution": "4",
+                  "textClarification_es": "<p>En las bases de datos orientadas a grafos (como Neo4j), los <b>nodos</b> (vértices) representan las entidades y las <b>aristas</b> (relaciones/ejes) conectan dichos nodos, pudiendo ambos almacenar propiedades.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Qué modelo resulta especialmente natural para detectar relaciones complejas de fraude?",
+                  "answer1_es": "Clave-valor simple.",
+                  "answer2_es": "Grafos.",
+                  "answer3_es": "Jerárquico de padre único.",
+                  "answer4_es": "Columnar analítico.",
+                  "solution": "2",
+                  "textClarification_es": "<p>La detección de fraude, recomendaciones y redes sociales requieren recorrer múltiples saltos y conexiones indirectas entre entidades; los <b>grafos</b> están optimizados para navegar esas relaciones sin el coste de múltiples <code>JOIN</code>.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Por qué el almacenamiento columnar favorece OLAP?",
+                  "answer1_es": "Obliga a recuperar todas las filas completas.",
+                  "answer2_es": "Elimina todas las transacciones y consultas.",
+                  "answer3_es": "Permite leer y comprimir columnas relevantes para agregaciones.",
+                  "answer4_es": "Convierte todos los registros en árboles.",
+                  "solution": "3",
+                  "textClarification_es": "<p>En consultas analíticas (OLAP) suelen agregarse unas pocas columnas sobre millones de registros. Al almacenar juntas las columnas (valores del mismo tipo), el motor solo lee del disco los datos necesarios y logra ratios de compresión muy elevados.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Qué distingue un wide-column store de un almacén columnar analítico?",
+                  "answer1_es": "Ambos son siempre exactamente el mismo modelo.",
+                  "answer2_es": "Organiza filas en familias de columnas; no equivale al almacenamiento físico columnar OLAP.",
+                  "answer3_es": "El primero es obligatoriamente una base relacional.",
+                  "answer4_es": "El segundo solo almacena pares clave-valor.",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los <i>wide-column stores</i> (como Cassandra o HBase) agrupan atributos en familias de columnas por fila para escrituras distribuidas masivas; no son equivalentes al almacenamiento físico puramente columnar usado en <i>data warehouses</i> OLAP (como ClickHouse o Parquet).</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿Cómo se organiza el modelo jerárquico?",
+                  "answer1_es": "Red, múltiples padres por registro.",
+                  "answer2_es": "Grafo sin restricciones de jerarquía.",
+                  "answer3_es": "Tabla con claves foráneas obligatorias.",
+                  "answer4_es": "Árbol, un padre por registro salvo la raíz.",
+                  "solution": "4",
+                  "textClarification_es": "<p>El modelo jerárquico (histórico, ej. IMS de IBM) estructura los registros en forma de <b>árbol invertido</b> con relaciones 1:N estrictas: cada nodo hijo tiene exactamente un padre, salvo la raíz.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Qué modelo histórico admite múltiples padres y relaciones N:M?",
+                  "answer1_es": "Jerárquico.",
+                  "answer2_es": "En red.",
+                  "answer3_es": "Columnar.",
+                  "answer4_es": "Clave-valor.",
+                  "solution": "2",
+                  "textClarification_es": "<p>El modelo <b>en red</b> (estándar CODASYL) evolucionó el modelo jerárquico permitiendo que un registro hijo tenga <b>varios padres</b>, lo que facilita representar relaciones muchos a muchos (N:M).</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Qué conserva una base orientada a objetos?",
+                  "answer1_es": "Solo pares clave-valor de texto.",
+                  "answer2_es": "Exclusivamente tablas SQL normalizadas.",
+                  "answer3_es": "Herencia, encapsulamiento y relaciones entre objetos.",
+                  "answer4_es": "Únicamente coordenadas espaciales.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Las bases de datos orientadas a objetos (BDOO) almacenan directamente objetos con identidad, atributos, métodos, <b>herencia</b> y <b>encapsulamiento</b>, evitando la discordancia de impedancia frente al código OO.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Qué significa unimodelo según el criterio del temario?",
+                  "answer1_es": "Un modelo de datos principal soportado nativamente.",
+                  "answer2_es": "Un único usuario concurrente.",
+                  "answer3_es": "Un único servidor físico.",
+                  "answer4_es": "Una única tabla por base.",
+                  "solution": "1",
+                  "textClarification_es": "<p>El criterio <i>unimodelo / multimodelo</i> se refiere exclusivamente a la cantidad de <b>modelos de datos</b> (relacional, documental, grafo, etc.) soportados de forma nativa por el motor, no al número de usuarios ni nodos.</p>"
+                }
+              },
+              {
+                "order": "21",
+                "q": {
+                  "text_es": "¿Qué ventaja principal aporta un motor multimodelo?",
+                  "answer1_es": "Garantía de ser más rápido para cualquier carga.",
+                  "answer2_es": "Obligación de replicar todos los datos en cada modelo.",
+                  "answer3_es": "Flexibilidad y menor necesidad de mantener motores diferentes.",
+                  "answer4_es": "Eliminación de toda necesidad de diseñar esquemas.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Un motor multimodelo reduce la complejidad operativa (una sola plataforma para respaldar, monitorizar y escalar) al cubrir varios modelos desde un mismo sistema, aunque no garantiza ser el más rápido en todo escenario.</p>"
+                }
+              },
+              {
+                "order": "22",
+                "q": {
+                  "text_es": "¿Qué ejemplos multimodelo propone el temario?",
+                  "answer1_es": "MySQL y Memcached como modelos históricamente nativos múltiples.",
+                  "answer2_es": "Redis y Memcached únicamente por almacenar en RAM.",
+                  "answer3_es": "MongoDB y MySQL únicamente por ser escalables.",
+                  "answer4_es": "PostgreSQL con JSONB y extensiones, y ArangoDB.",
+                  "solution": "4",
+                  "textClarification_es": "<p><b>PostgreSQL</b> (relacional extensible con <code>JSONB</code> y extensiones como PostGIS o pgvector) y <b>ArangoDB</b> (diseñado nativamente para documentos, grafos y clave-valor) son los ejemplos de referencia.</p>"
+                }
+              },
+              {
+                "order": "23",
+                "q": {
+                  "text_es": "¿Qué es la persistencia políglota?",
+                  "answer1_es": "Usar varias lenguas en las consultas de un solo modelo.",
+                  "answer2_es": "Emplear varios motores de almacenamiento según necesidades.",
+                  "answer3_es": "Replicar una única tabla en servidores idénticos.",
+                  "answer4_es": "Combinar columnas de diferentes tipos en una fila.",
+                  "solution": "2",
+                  "textClarification_es": "<p>La <b>persistencia políglota</b> consiste en combinar <b>múltiples motores de bases de datos</b> dentro de una misma arquitectura de software para utilizar en cada caso el más adecuado (ej. PostgreSQL para pedidos, Redis para sesiones y Elasticsearch para búsqueda).</p>"
+                }
+              },
+              {
+                "order": "24",
+                "q": {
+                  "text_es": "¿Qué significa OLTP?",
+                  "answer1_es": "Online Temporal Processing.",
+                  "answer2_es": "Online Transaction Processing.",
+                  "answer3_es": "Online Table Partitioning.",
+                  "answer4_es": "Operational Linked Transaction Protocol.",
+                  "solution": "2",
+                  "textClarification_es": "<p><b>OLTP</b> (<i>Online Transaction Processing</i>): procesamiento transaccional en línea orientado a operaciones cortas, atómicas y muy frecuentes de lectura/escritura (ej. cajeros, reservas, comercio electrónico).</p>"
+                }
+              },
+              {
+                "order": "25",
+                "q": {
+                  "text_es": "¿Qué carga caracteriza OLAP?",
+                  "answer1_es": "Inserciones puntuales de pedidos como objetivo principal.",
+                  "answer2_es": "Gestión exclusiva de claves de caché.",
+                  "answer3_es": "Actualización de sesiones de usuario como objetivo principal.",
+                  "answer4_es": "Consultas complejas y agregaciones sobre datos históricos.",
+                  "solution": "4",
+                  "textClarification_es": "<p><b>OLAP</b> (<i>Online Analytical Processing</i>): procesamiento analítico en línea orientado a informes, <i>Business Intelligence</i> (BI) y agregaciones complejas sobre grandes volúmenes de datos históricos.</p>"
+                }
+              },
+              {
+                "order": "26",
+                "q": {
+                  "text_es": "¿Qué pareja distingue correctamente OLTP de OLAP?",
+                  "answer1_es": "OLAP registra compras; OLTP analiza tendencias de ventas.",
+                  "answer2_es": "OLTP y OLAP se distinguen solo por la memoria RAM.",
+                  "answer3_es": "OLTP registra compras; OLAP analiza tendencias de ventas.",
+                  "answer4_es": "OLTP es un modelo de grafos y OLAP uno documental.",
+                  "solution": "3",
+                  "textClarification_es": "<p><b>OLTP</b> gestiona la operativa diaria (<i>registrar compras</i>), mientras que <b>OLAP</b> analiza grandes volúmenes de datos acumulados (<i>analizar tendencias</i>).</p>"
+                }
+              },
+              {
+                "order": "27",
+                "q": {
+                  "text_es": "¿Qué base es adecuada para calcular intersecciones entre parcelas?",
+                  "answer1_es": "Series de tiempo.",
+                  "answer2_es": "Clave-valor simple.",
+                  "answer3_es": "Geográfica GIS.",
+                  "answer4_es": "Orientada a objetos por definición.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Las bases de datos espaciales o <b>GIS</b> (<i>Geographic Information Systems</i>, como PostGIS) incorporan tipos geométricos e índices espaciales para resolver intersecciones, distancias y áreas.</p>"
+                }
+              },
+              {
+                "order": "28",
+                "q": {
+                  "text_es": "¿Qué base optimiza consultas por intervalos de tiempo de métricas IoT?",
+                  "answer1_es": "Geográfica.",
+                  "answer2_es": "Modelo jerárquico exclusivamente.",
+                  "answer3_es": "Series de tiempo.",
+                  "answer4_es": "Modelo en red histórico.",
+                  "solution": "3",
+                  "textClarification_es": "<p>Las bases de <b>series de tiempo</b> (ej. InfluxDB, TimescaleDB) indexan los datos por marca temporal (<i>timestamp</i>), optimizando inserciones continuas, compresión y consultas por rangos de tiempo.</p>"
+                }
+              },
+              {
+                "order": "29",
+                "q": {
+                  "text_es": "¿Qué distingue a una base en memoria?",
+                  "answer1_es": "Solo puede almacenar información no estructurada.",
+                  "answer2_es": "Debe carecer de persistencia.",
+                  "answer3_es": "Solo admite consultas analíticas.",
+                  "answer4_es": "Almacena datos principalmente en RAM para reducir latencia.",
+                  "solution": "4",
+                  "textClarification_es": "<p>Las bases <i>in-memory</i> mantienen el conjunto de trabajo principal en <b>memoria RAM</b> para ofrecer latencias mínimas. Pueden (y suelen) incluir mecanismos opcionales de persistencia en disco (<i>snapshots</i>, <i>logs</i> AOF).</p>"
+                }
+              },
+              {
+                "order": "30",
+                "q": {
+                  "text_es": "¿Qué clasificación simultánea es coherente para Redis usado como caché?",
+                  "answer1_es": "Geográfica y OLAP necesariamente.",
+                  "answer2_es": "Clave-valor y en memoria.",
+                  "answer3_es": "Jerárquica y relacional simultáneamente por definición.",
+                  "answer4_es": "Orientada a columnas y GIS necesariamente.",
+                  "solution": "2",
+                  "textClarification_es": "<p>Modelo (<b>clave-valor</b>) y especialización (<b>en memoria</b>) pertenecen a ejes distintos y compatibles que describen perfectamente el uso típico de Redis como caché.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

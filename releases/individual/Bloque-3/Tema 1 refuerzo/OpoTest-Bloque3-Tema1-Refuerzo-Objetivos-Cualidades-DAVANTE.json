@@ -1,0 +1,302 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926315"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926315",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926315",
+          "name": "Objetivos y cualidades de un buen diseño de BD",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "2",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué dos objetivos debe perseguir el diseño?",
+                  "answer1_es": "Maximizar duplicados y reducir consultas",
+                  "answer2_es": "Satisfacer requisitos y facilitar el mantenimiento",
+                  "answer3_es": "Uniformar informes y eliminar toda concurrencia",
+                  "answer4_es": "Garantizar seguridad y prescindir de mantenimiento",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los dos objetivos expresos del diseño de bases de datos son <b>satisfacer los requisitos</b> de información del usuario/sistema y <b>facilitar su mantenimiento</b> y evolución futura.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué aspectos debe definir un buen diseño según el texto?",
+                  "answer1_es": "Solo la estructura física",
+                  "answer2_es": "Solo los permisos de acceso",
+                  "answer3_es": "Solo índices y bloqueos",
+                  "answer4_es": "Estructura, tipo y obligatoriedad de los datos",
+                  "solution": "4",
+                  "textClarification_es": "<p>Un buen diseño define claramente la <b>estructura</b> (tablas/relaciones), el <b>tipo de dato</b> (dominio) y la <b>obligatoriedad</b> (si admite nulos o no) de los datos.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Qué problema existe cuando el mismo teléfono se almacena innecesariamente en dos tablas?",
+                  "answer1_es": "Redundancia",
+                  "answer2_es": "Inconsistencia necesariamente",
+                  "answer3_es": "Dificultad de procesamiento",
+                  "answer4_es": "Acceso concurrente",
+                  "solution": "1",
+                  "textClarification_es": "<p>La mera duplicación innecesaria de un dato es <b>redundancia</b>. Solo deriva en inconsistencia cuando las distintas copias dejan de coincidir.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "Dos registros del mismo dato actual tienen valores contradictorios. ¿Cuál es el problema específico?",
+                  "answer1_es": "Redundancia exclusivamente",
+                  "answer2_es": "Dificultad de acceso",
+                  "answer3_es": "Inconsistencia",
+                  "answer4_es": "Dificultad de procesamiento",
+                  "solution": "3",
+                  "textClarification_es": "<p>Cuando un mismo dato actual presenta valores distintos o contradictorios entre varias copias, el problema específico es la <b>inconsistencia</b> (suele ser consecuencia directa de una redundancia mal gestionada).</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué problema aparece si una consulta requiere convertir y combinar formatos de distintas tablas?",
+                  "answer1_es": "Problemas de seguridad",
+                  "answer2_es": "Dificultad de acceso",
+                  "answer3_es": "Pérdida de actualizaciones",
+                  "answer4_es": "Falta de autorización",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los formatos heterogéneos y la dispersión de los datos complican la obtención de información al consultarlos (<b>dificultad de acceso</b>).</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Cuál es un ejemplo de concurrencia no controlada?",
+                  "answer1_es": "Una herramienta no admite el formato de un informe",
+                  "answer2_es": "Un dato obligatorio no está presente",
+                  "answer3_es": "Un visitante sin permiso abre un registro",
+                  "answer4_es": "Dos procesos escriben el saldo simultáneamente y se pierde una actualización",
+                  "solution": "4",
+                  "textClarification_es": "<p>El acceso simultáneo sin mecanismos de coordinación puede provocar anomalías como la <b>pérdida de actualizaciones</b> (<i>lost update</i>), típica de la concurrencia no controlada.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué técnica cita el temario para coordinar operaciones simultáneas?",
+                  "answer1_es": "Bloqueos",
+                  "answer2_es": "Conversión de formatos",
+                  "answer3_es": "Duplicación de filas",
+                  "answer4_es": "Generación de informes",
+                  "solution": "1",
+                  "textClarification_es": "<p>Los <b>bloqueos</b> (<i>locks</i>) son el mecanismo clásico de control de concurrencia utilizado para coordinar el acceso simultáneo a los mismos registros.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Cuál de estos NO es una consecuencia típica de la concurrencia no controlada citada en el texto?",
+                  "answer1_es": "Pérdida de actualizaciones",
+                  "answer2_es": "Lectura de datos no confirmados",
+                  "answer3_es": "Incompatibilidad de formato con una herramienta de informes",
+                  "answer4_es": "Obtención de información inconsistente",
+                  "solution": "3",
+                  "textClarification_es": "<p>La incompatibilidad de formato con software externo pertenece al problema de <b>dificultad de procesamiento</b>, no a la concurrencia.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "Un usuario sin autorización obtiene datos confidenciales. ¿Qué problema ilustra directamente?",
+                  "answer1_es": "Dificultad de procesamiento",
+                  "answer2_es": "Problemas de seguridad",
+                  "answer3_es": "Redundancia",
+                  "answer4_es": "Dificultad de acceso",
+                  "solution": "2",
+                  "textClarification_es": "<p>La <b>seguridad</b> comprende la protección de los datos frente a accesos, modificaciones o divulgaciones no autorizadas.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "Una herramienta de informes no admite el formato de los datos. ¿Qué problema describe el temario?",
+                  "answer1_es": "Inconsistencia",
+                  "answer2_es": "Acceso concurrente",
+                  "answer3_es": "Redundancia",
+                  "answer4_es": "Dificultad de procesamiento",
+                  "solution": "4",
+                  "textClarification_es": "<p>La <b>dificultad de procesamiento</b> alude a los problemas que surgen al intentar reutilizar o procesar los datos almacenados mediante otras aplicaciones o herramientas de informes.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué conjunto recoge los cuatro defectos asociados a falta de integridad?",
+                  "answer1_es": "Duplicados, faltantes, alterados e incorrectos",
+                  "answer2_es": "Duplicados, indexados, alterados y cifrados",
+                  "answer3_es": "Faltantes, bloqueados, replicados y cifrados",
+                  "answer4_es": "Incorrectos, históricos, obligatorios y concurrentes",
+                  "solution": "1",
+                  "textClarification_es": "<p>Los cuatro defectos clásicos que comprometen la integridad de los datos enumerados en el temario son: <b>duplicados, faltantes, alterados e incorrectos</b>.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "Si se modifica el mismo dato actual presente en varios ficheros, según el temario ¿qué debe hacerse?",
+                  "answer1_es": "Actualizar únicamente el más consultado",
+                  "answer2_es": "Mantener todas las versiones contradictorias",
+                  "answer3_es": "Actualizarlo en todos los ficheros donde aparezca",
+                  "answer4_es": "Eliminar todas las relaciones",
+                  "solution": "3",
+                  "textClarification_es": "<p>Si existe redundancia controlada de un dato actual, <b>debe actualizarse en todos los ficheros/tablas donde figure</b> para evitar inconsistencias.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Qué pareja pertenece a las cualidades de Grayson relativas a la representación?",
+                  "answer1_es": "Evitar redundancia y restringir todo acceso",
+                  "answer2_es": "Reflejar el problema real y representar datos esperados incluso con el tiempo",
+                  "answer3_es": "Mantener copias contradictorias y aplicar bloqueos",
+                  "answer4_es": "Representar exclusivamente los datos actuales y eliminar relaciones",
+                  "solution": "2",
+                  "textClarification_es": "<p>Entre las cualidades de <b>Thomas H. Grayson</b>, las relativas a la representación exigen reflejar fielmente la estructura del problema real y permitir representar los datos necesarios incluso a lo largo del tiempo.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Qué pareja de cualidades de Grayson se relaciona con eficiencia?",
+                  "answer1_es": "Acceso eficaz y almacenamiento redundante",
+                  "answer2_es": "Datos contradictorios y claridad",
+                  "answer3_es": "Mantenimiento e inexistencia de permisos",
+                  "answer4_es": "Evitar redundancia y proporcionar acceso eficaz",
+                  "solution": "4",
+                  "textClarification_es": "<p><b>Evitar información redundante</b> y <b>facilitar un acceso eficaz</b> son las dos cualidades de Grayson directamente vinculadas a la eficiencia del sistema.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Qué debe mantener el diseño según Grayson a lo largo del tiempo?",
+                  "answer1_es": "Integridad de los datos",
+                  "answer2_es": "Duplicación de todos los atributos",
+                  "answer3_es": "Invariabilidad de todos los valores",
+                  "answer4_es": "El mismo formato físico sin cambios",
+                  "solution": "1",
+                  "textClarification_es": "<p>El diseño debe garantizar la <b>integridad de los datos</b> a lo largo del tiempo frente a inserciones, borrados y actualizaciones.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Qué otra cualidad exige Grayson al diseño?",
+                  "answer1_es": "Ser opaco para los desarrolladores",
+                  "answer2_es": "Ser dependiente de una herramienta concreta",
+                  "answer3_es": "Ser claro, coherente y de fácil comprensión",
+                  "answer4_es": "Ser redundante de forma sistemática",
+                  "solution": "3",
+                  "textClarification_es": "<p>La <b>claridad, coherencia y facilidad de comprensión</b> del esquema son esenciales para facilitar el trabajo del equipo y el mantenimiento.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿Cuántos objetivos, problemas, cualidades de Grayson y defectos de integridad enumera el texto, respectivamente?",
+                  "answer1_es": "2, 6, 7, 4",
+                  "answer2_es": "2, 7, 6, 4",
+                  "answer3_es": "3, 7, 6, 4",
+                  "answer4_es": "2, 7, 4, 6",
+                  "solution": "2",
+                  "textClarification_es": "<p>Regla de anclaje numérico: <b>2–7–6–4</b> (<b>2</b> objetivos, <b>7</b> problemas clásicos, <b>6</b> cualidades de Grayson y <b>4</b> defectos de integridad).</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Cuál es un diseño que evita duplicar innecesariamente el domicilio actual de un cliente?",
+                  "answer1_es": "Almacenar el domicilio en cada pedido sin coordinar cambios",
+                  "answer2_es": "Mantener dos fuentes actuales independientes",
+                  "answer3_es": "Eliminar toda referencia al cliente",
+                  "answer4_es": "Almacenar el dato en Clientes y relacionar Pedido mediante cliente_id",
+                  "solution": "4",
+                  "textClarification_es": "<p>Mantener una única fuente de verdad (la tabla <code>Clientes</code>) y referenciarla desde <code>Pedidos</code> mediante la clave foránea <code>cliente_id</code> elimina la redundancia del dato actual y evita inconsistencias.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
