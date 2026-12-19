@@ -1,0 +1,28 @@
+{
+  "device": "HA1ZHZBY",
+  "captured_at": "2026-12-19T15:34+01:00",
+  "pack_source": "releases/individual/Bloque-3/Tema 1 refuerzo/OpoTest-Bloque3-Tema1-Refuerzo-todos-DAVANTE.json",
+  "pack_git_head": "afa9ea5df45dd05646bf48942f99953ef95ccd8e",
+  "pack_obtain_method": "git pull origin master (stash local app_database.dart)",
+  "adb_push": "/sdcard/Download/OpoTest-Bloque3-Tema1-Refuerzo-todos-DAVANTE.json",
+  "app_version_before": "1.26.0+43",
+  "app_version_after": "1.26.1+44",
+  "apk_install": "Success (adb install -r app-release.apk from master pubspec 1.26.1+44)",
+  "import_ui_message": "Contenido importado: 1 leyes · 1 títulos · 3 tests oficiales · 0 propios",
+  "home_tests_imported": { "before": 1035, "after": 1038, "delta": 3 },
+  "davante_tests_tab": { "before": "Tests (115)", "after": "Tests (118)", "delta": 3 },
+  "external_temario_test_ids": { "before": 843, "after": 843, "delta": 0, "note": "Espejo externo no refleja ids nuevos; mismo comportamiento que import Bloque3 Tema1 2026-12-18." },
+  "structure_verified": {
+    "law": "DAVANTE (62)",
+    "title": "Bloque 3 (9152)",
+    "chapter": "Tema 1 refuerzo (9302)",
+    "chapter_ui_progress": "0/3",
+    "tests": [
+      { "id": "926314", "ui_label": "Test 01", "name": "Fases del diseño de BD y esquematización", "questions": 24, "sample_opened": true },
+      { "id": "926315", "ui_label": "Test 02", "name": "Objetivos y cualidades de un buen diseño de BD", "questions": 18 },
+      { "id": "926316", "ui_label": "Test 03", "name": "Simulacro TAI — Tipos de bases de datos", "questions": 30 }
+    ]
+  },
+  "bloque3_title_ui": "0/5 (Tema 1 0/2 + Tema 1 refuerzo 0/3)",
+  "result": "success"
+}
