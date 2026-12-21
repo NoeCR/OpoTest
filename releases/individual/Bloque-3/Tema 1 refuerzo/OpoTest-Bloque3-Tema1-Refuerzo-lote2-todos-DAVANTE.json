@@ -1,0 +1,591 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926317",
+              "926318"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926317",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926317",
+          "name": "Simulacro DFD — Diagramas de flujo de datos",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "4",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué pretende obtener un DFD lógico?",
+                  "answer1_es": "Un esquema de almacenamiento físico",
+                  "answer2_es": "Un modelo de procesos independiente de restricciones físicas",
+                  "answer3_es": "Un diagrama de orden de ejecución de instrucciones",
+                  "answer4_es": "Un modelo relacional normalizado",
+                  "solution": "2",
+                  "textClarification_es": "<p>Describe funciones, flujo y transformación de datos, límites y lógica; facilita comprensión y mantenimiento.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Cuáles son las tres características de un DFD según los apuntes?",
+                  "answer1_es": "Secuencial, físico y cronológico",
+                  "answer2_es": "Simbólico, relacional y normalizado",
+                  "answer3_es": "Sintético, simbolizado y gráfico",
+                  "answer4_es": "Sintético, temporal y ejecutable",
+                  "solution": "3",
+                  "textClarification_es": "<p>La información se resume, se representa mediante símbolos y se comprende visualmente.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Qué cuatro elementos básicos componen el DFD clásico?",
+                  "answer1_es": "Entidad externa, proceso, almacén y flujo de datos",
+                  "answer2_es": "Entidad, atributo, relación y cardinalidad",
+                  "answer3_es": "Proceso, decisión, inicio y fin",
+                  "answer4_es": "Proceso de control, evento, clave y almacén",
+                  "solution": "1",
+                  "textClarification_es": "<p>Los elementos básicos son EPAF. Los de control pertenecen a la ampliación.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué conexión directa está permitida en un DFD?",
+                  "answer1_es": "Entidad externa con almacén",
+                  "answer2_es": "Proceso con almacén",
+                  "answer3_es": "Almacén con almacén",
+                  "answer4_es": "Entidad externa con entidad externa",
+                  "solution": "2",
+                  "textClarification_es": "<p>Un proceso interviene en las conexiones entidad-proceso, proceso-proceso y proceso-almacén.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué caracteriza a un almacén de datos?",
+                  "answer1_es": "Es el origen de nuevas transformaciones",
+                  "answer2_es": "Representa información en reposo sin transformarla",
+                  "answer3_es": "Es un ente externo al sistema por definición",
+                  "answer4_es": "Coordina la ejecución de procesos",
+                  "solution": "2",
+                  "textClarification_es": "<p>Puede ser una base de datos, fichero o soporte en papel. No crea, transforma ni destruye datos.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "Según Métrica v3, ¿cuándo aparece por primera vez un almacén?",
+                  "answer1_es": "En el nivel en que acceden a él dos o más procesos",
+                  "answer2_es": "Siempre en el diagrama de contexto",
+                  "answer3_es": "En el primer nivel que lo consulta una entidad externa",
+                  "answer4_es": "En el último nivel de todos los diagramas",
+                  "solution": "1",
+                  "textClarification_es": "<p>Dos o más procesos acceden al almacén; no se comunica directamente con otros almacenes o entidades externas.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué afirmación es correcta sobre la entidad externa?",
+                  "answer1_es": "Se descompone en procesos internos del sistema",
+                  "answer2_es": "Sus relaciones con otras entidades externas se modelan siempre",
+                  "answer3_es": "Debe estar necesariamente en todos los niveles",
+                  "answer4_es": "Puede repetirse para mejorar la claridad del diagrama",
+                  "solution": "4",
+                  "textClarification_es": "<p>Puede aparecer en niveles inferiores y repetirse para evitar cruces; queda fuera del ámbito estudiado.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Qué requisito mínimo debe cumplir un proceso de datos ordinario?",
+                  "answer1_es": "Dos entradas y una salida",
+                  "answer2_es": "Una salida sin entrada obligatoriamente",
+                  "answer3_es": "Una entrada sin salida obligatoriamente",
+                  "answer4_es": "Al menos una entrada y una salida",
+                  "solution": "4",
+                  "textClarification_es": "<p>Transforma información recibida; no es fuente ni destino último de los datos.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Hacia dónde apunta el flujo de consulta entre almacén y proceso?",
+                  "answer1_es": "Desde proceso hacia almacén",
+                  "answer2_es": "Desde entidad hacia almacén",
+                  "answer3_es": "Desde almacén hacia proceso",
+                  "answer4_es": "Desde almacén hacia otro almacén",
+                  "solution": "3",
+                  "textClarification_es": "<p>La consulta usa información que se encuentra almacenada.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Qué acción representa un flujo de actualización?",
+                  "answer1_es": "Leer datos sin cambiarlos",
+                  "answer2_es": "Activar un proceso mediante una señal",
+                  "answer3_es": "Crear, modificar o eliminar datos del almacén",
+                  "answer4_es": "Transferir datos directamente entre dos almacenes",
+                  "solution": "3",
+                  "textClarification_es": "<p>Su sentido es del proceso al almacén y altera su contenido.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué actualización vacía y recarga íntegramente los datos?",
+                  "answer1_es": "Completa",
+                  "answer2_es": "Incremental",
+                  "answer3_es": "De consulta",
+                  "answer4_es": "De diálogo",
+                  "solution": "1",
+                  "textClarification_es": "<p>La completa reemplaza el conjunto; la incremental procesa un subconjunto según criterios de selección, por ejemplo temporales.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "En Métrica v3, ¿qué es un flujo de diálogo?",
+                  "answer1_es": "Consulta y actualización entre proceso y almacén",
+                  "answer2_es": "Flujo entre dos entidades externas",
+                  "answer3_es": "Solo una consulta entre proceso y almacén",
+                  "answer4_es": "Señal entre proceso de control y proceso ordinario",
+                  "solution": "1",
+                  "textClarification_es": "<p>Es bidireccional entre el proceso y el almacén; no equivale a cualquier conversación con entidad externa.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Qué establece Métrica v3 sobre un flujo entre dos procesos?",
+                  "answer1_es": "Los procesos se ejecutan siempre en paralelo",
+                  "answer2_es": "Información síncrona: el destino comienza al finalizar el origen",
+                  "answer3_es": "El flujo solo puede transportar señales de control",
+                  "answer4_es": "Debe pasar siempre por un almacén",
+                  "solution": "2",
+                  "textClarification_es": "<p>La formulación literal de Métrica v3 impone sincronía. En un DFD lógico general los flujos no describen un algoritmo ni un programa de control.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Qué función tiene el proceso de control en un DFD extendido?",
+                  "answer1_es": "Almacenar datos estáticos",
+                  "answer2_es": "Transformar datos como proceso ordinario",
+                  "answer3_es": "Representar una entidad externa",
+                  "answer4_es": "Coordinar y sincronizar otros procesos",
+                  "solution": "4",
+                  "textClarification_es": "<p>Coordina activación y sincronización; el flujo de control transporta eventos como señales o interrupciones e informa del estado.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Qué diferencia las notaciones Yourdon-Coad y Gane-Sarson?",
+                  "answer1_es": "El número mínimo de entradas permitido",
+                  "answer2_es": "La necesidad de incluir tablas relacionales",
+                  "answer3_es": "Los símbolos gráficos, manteniendo los mismos elementos básicos",
+                  "answer4_es": "El sentido de las flechas de consulta",
+                  "solution": "3",
+                  "textClarification_es": "<p>En Yourdon el proceso suele ser circular y el almacén dos líneas; Gane-Sarson usa proceso rectangular redondeado y almacén identificado.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Qué tres componentes aparecen en el diagrama de contexto?",
+                  "answer1_es": "Varios procesos, claves y dominios",
+                  "answer2_es": "Un almacén, relaciones y atributos",
+                  "answer3_es": "Procesos primitivos, índices y tablas",
+                  "answer4_es": "Un proceso, entidades externas y flujos de datos",
+                  "solution": "4",
+                  "textClarification_es": "<p>El contexto representa el sistema completo como un único proceso, sus interfaces externas y flujos.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "Según la nomenclatura del temario, ¿qué corresponde al diagrama 0?",
+                  "answer1_es": "Nivel 0, exclusivamente el contexto",
+                  "answer2_es": "Nivel 1, con procesos principales",
+                  "answer3_es": "Nivel 2, siempre procesos primitivos",
+                  "answer4_es": "Último nivel, especificación física",
+                  "solution": "2",
+                  "textClarification_es": "<p>No confundir Diagrama 0 con Nivel 0 (contexto).</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Qué debe mantenerse al explotar un proceso en un DFD hijo?",
+                  "answer1_es": "La información de entrada y salida de su interfaz",
+                  "answer2_es": "El número exacto de todos los flujos internos",
+                  "answer3_es": "La ausencia absoluta de almacenes nuevos",
+                  "answer4_es": "El mismo número de procesos que el padre",
+                  "solution": "1",
+                  "textClarification_es": "<p>El balance conserva las entradas y salidas externas; pueden aparecer flujos internos y descomponerse flujos compuestos conservando su contenido.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Qué es un proceso primitivo?",
+                  "answer1_es": "El único proceso de contexto por definición",
+                  "answer2_es": "Cualquier proceso con exactamente dos flujos",
+                  "answer3_es": "Proceso suficientemente detallado que no requiere descomposición",
+                  "answer4_es": "La única entidad externa del DFD",
+                  "solution": "3",
+                  "textClarification_es": "<p>Se documentan entradas, salidas y descripción de la función. Puede alcanzar ese detalle a distinta profundidad.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Cómo se realiza la descomposición de los DFD?",
+                  "answer1_es": "Bottom-up, desde tablas físicas obligatoriamente",
+                  "answer2_es": "En exactamente cinco niveles para todo sistema",
+                  "answer3_es": "Descomponiendo también todas las entidades externas",
+                  "answer4_es": "Top-down, con tantos niveles como sean necesarios",
+                  "solution": "4",
+                  "textClarification_es": "<p>Se evita en lo posible una profundidad desigual; no es obligatorio un número fijo de niveles. Las entidades externas no se explotan.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "926318",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926318",
+          "name": "Simulacro E/R — Relaciones, cardinalidad y especialización",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "5",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué mide el grado de una relación?",
+                  "answer1_es": "Número de ocurrencias asociadas",
+                  "answer2_es": "Número de tipos de entidad participantes",
+                  "answer3_es": "Número de atributos identificadores",
+                  "answer4_es": "Número máximo de asociaciones",
+                  "solution": "2",
+                  "textClarification_es": "<p>El grado cuenta tipos participantes según la clasificación del temario.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué grado tiene COMPRA entre CLIENTE y PRODUCTO?",
+                  "answer1_es": "1, reflexiva",
+                  "answer2_es": "3, ternaria",
+                  "answer3_es": "2, binaria",
+                  "answer4_es": "N, múltiple",
+                  "solution": "3",
+                  "textClarification_es": "<p>Compra asocia dos tipos de entidad.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Qué grado tiene TRATAMIENTO si asocia PACIENTE, MÉDICO y ENFERMEDAD?",
+                  "answer1_es": "3, ternaria",
+                  "answer2_es": "2, binaria",
+                  "answer3_es": "1, reflexiva",
+                  "answer4_es": "N, múltiple",
+                  "solution": "1",
+                  "textClarification_es": "<p>El vínculo incluye tres tipos distintos.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "EMPLEADO supervisa a EMPLEADO. ¿Cómo se clasifica por grado según el temario?",
+                  "answer1_es": "2, binaria regular",
+                  "answer2_es": "1, reflexiva o recursiva",
+                  "answer3_es": "3, ternaria",
+                  "answer4_es": "0, opcional",
+                  "solution": "2",
+                  "textClarification_es": "<p>El mismo tipo interviene en dos roles distintos; el temario la clasifica como unaria.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué significa participación total de un tipo de entidad?",
+                  "answer1_es": "Cada ocurrencia participa exactamente una vez",
+                  "answer2_es": "Todas sus ocurrencias deben participar al menos una vez",
+                  "answer3_es": "Todas participan como máximo una vez",
+                  "answer4_es": "Todas participan con todas las demás",
+                  "solution": "2",
+                  "textClarification_es": "<p>El mínimo es 1, con máximo 1 o muchos.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué significa participación parcial de un tipo de entidad?",
+                  "answer1_es": "Puede haber ocurrencias que no participen",
+                  "answer2_es": "Todas deben participar exactamente una vez",
+                  "answer3_es": "Solo puede participar una ocurrencia",
+                  "answer4_es": "Todas deben participar varias veces",
+                  "solution": "1",
+                  "textClarification_es": "<p>La participación mínima es 0.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Cuáles son las tres características de una relación según Métrica v3?",
+                  "answer1_es": "Nombre, dominio e identificador",
+                  "answer2_es": "Grado, dominio y atributo",
+                  "answer3_es": "Nombre, clave y participación total",
+                  "answer4_es": "Nombre, cardinalidad y tipo de correspondencia",
+                  "solution": "4",
+                  "textClarification_es": "<p>Son características de la relación; el nombre permite distinguirla.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Para qué sirve el nombre de una relación?",
+                  "answer1_es": "Identificar cada ocurrencia de las entidades",
+                  "answer2_es": "Representar los máximos de participación",
+                  "answer3_es": "Indicar la obligatoriedad",
+                  "answer4_es": "Distinguirla unívocamente dentro del modelo",
+                  "solution": "4",
+                  "textClarification_es": "<p>Identifica el tipo de relación dentro del esquema.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué representa una dupla (mínimo, máximo)?",
+                  "answer1_es": "Solo el tipo de correspondencia",
+                  "answer2_es": "El grado y la cardinalidad",
+                  "answer3_es": "Los límites de participación",
+                  "answer4_es": "La cantidad de tipos y sus atributos",
+                  "solution": "3",
+                  "textClarification_es": "<p>El mínimo determina la obligatoriedad; el máximo determina cuántos vínculos admite.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Cuál es la participación de una entidad con dupla (0,N)?",
+                  "answer1_es": "Total, admite una o varias asociaciones",
+                  "answer2_es": "Parcial, admite cero o una asociación",
+                  "answer3_es": "Parcial, admite cero o varias asociaciones",
+                  "answer4_es": "Total, admite exactamente una asociación",
+                  "solution": "3",
+                  "textClarification_es": "<p>El mínimo 0 permite no participar y N admite muchos.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué límites determinan el tipo de correspondencia binario?",
+                  "answer1_es": "Los máximos de ambas participaciones",
+                  "answer2_es": "Los mínimos de ambas participaciones",
+                  "answer3_es": "El mínimo de una y máximo de otra siempre",
+                  "answer4_es": "El grado de cada entidad",
+                  "solution": "1",
+                  "textClarification_es": "<p>Métrica v3 distingue la pareja mínimo-máximo de los máximos de correspondencia.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "Si cada persona puede tener cero o un pasaporte y viceversa, ¿qué correspondencia existe?",
+                  "answer1_es": "1:1, con participación parcial en ambos lados",
+                  "answer2_es": "1:N, con participación total",
+                  "answer3_es": "M:N, con participación parcial",
+                  "answer4_es": "1:1, con participación total",
+                  "solution": "1",
+                  "textClarification_es": "<p>Ambos máximos son uno y ambos mínimos cero.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "Departamento admite muchos empleados y empleado un departamento. ¿Correspondencia departamento → empleado?",
+                  "answer1_es": "N:1",
+                  "answer2_es": "1:N",
+                  "answer3_es": "1:1",
+                  "answer4_es": "M:N",
+                  "solution": "2",
+                  "textClarification_es": "<p>Al invertir el orden de los tipos se escribe N:1; la asociación sigue siendo la misma.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "Cada alumno puede cursar muchas asignaturas y cada asignatura admite muchos alumnos. ¿Qué correspondencia existe?",
+                  "answer1_es": "1:N",
+                  "answer2_es": "N:1",
+                  "answer3_es": "1:1",
+                  "answer4_es": "M:N",
+                  "solution": "4",
+                  "textClarification_es": "<p>Los máximos son muchos en ambos sentidos.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Qué expresa que VENDEDOR y MECÁNICO sean especializaciones de EMPLEADO?",
+                  "answer1_es": "Cada empleado es vendedor y mecánico a la vez",
+                  "answer2_es": "Cada subtipo debe tener un identificador ajeno al empleado",
+                  "answer3_es": "Cada vendedor y mecánico también es un empleado",
+                  "answer4_es": "El supertipo hereda todas las propiedades específicas de los subtipos",
+                  "solution": "3",
+                  "textClarification_es": "<p>Los subtipos son subconjuntos del supertipo y heredan sus propiedades.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Qué operación obtiene un supertipo a partir de varios subtipos?",
+                  "answer1_es": "Especialización",
+                  "answer2_es": "Agregación",
+                  "answer3_es": "Identificación",
+                  "answer4_es": "Generalización",
+                  "solution": "4",
+                  "textClarification_es": "<p>Generalizar reúne lo común; especializar descompone un supertipo.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿Qué heredan las especializaciones del supertipo?",
+                  "answer1_es": "Solo el nombre y la clave",
+                  "answer2_es": "Todos sus atributos y relaciones",
+                  "answer3_es": "Solo los atributos obligatorios",
+                  "answer4_es": "Solo los atributos propios del subtipo",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los subtipos heredan las propiedades del supertipo y pueden añadir propias.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "Todos los empleados tienen subtipo y alguno pertenece a dos. ¿Qué jerarquía es?",
+                  "answer1_es": "Total y superpuesta",
+                  "answer2_es": "Total y exclusiva",
+                  "answer3_es": "Parcial y exclusiva",
+                  "answer4_es": "Parcial y superpuesta",
+                  "solution": "1",
+                  "textClarification_es": "<p>Todos tienen al menos un subtipo y existe solapamiento.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "Hay empleados sin subtipo y ningún empleado puede pertenecer a dos subtipos a la vez. ¿Qué jerarquía es?",
+                  "answer1_es": "Total y exclusiva",
+                  "answer2_es": "Total y superpuesta",
+                  "answer3_es": "Parcial y exclusiva",
+                  "answer4_es": "Parcial y superpuesta",
+                  "solution": "3",
+                  "textClarification_es": "<p>Admite cero subtipos y limita la pertenencia a uno.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "Según la definición de subconjunto de tu temario, ¿qué clasificación tiene siempre?",
+                  "answer1_es": "Total y exclusiva, con una sola subentidad",
+                  "answer2_es": "Parcial y superpuesta, con varias subentidades",
+                  "answer3_es": "Total y superpuesta, con una sola subentidad",
+                  "answer4_es": "Parcial y exclusiva, con una sola subentidad",
+                  "solution": "4",
+                  "textClarification_es": "<p>El subconjunto del temario es un subtipo propio único. En sentido matemático general un subconjunto podría coincidir con el conjunto.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

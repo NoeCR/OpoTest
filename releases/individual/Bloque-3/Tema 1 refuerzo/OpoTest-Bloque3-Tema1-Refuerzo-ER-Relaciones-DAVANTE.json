@@ -1,0 +1,326 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926318"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926318",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926318",
+          "name": "Simulacro E/R — Relaciones, cardinalidad y especialización",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "5",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué mide el grado de una relación?",
+                  "answer1_es": "Número de ocurrencias asociadas",
+                  "answer2_es": "Número de tipos de entidad participantes",
+                  "answer3_es": "Número de atributos identificadores",
+                  "answer4_es": "Número máximo de asociaciones",
+                  "solution": "2",
+                  "textClarification_es": "<p>El grado cuenta tipos participantes según la clasificación del temario.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué grado tiene COMPRA entre CLIENTE y PRODUCTO?",
+                  "answer1_es": "1, reflexiva",
+                  "answer2_es": "3, ternaria",
+                  "answer3_es": "2, binaria",
+                  "answer4_es": "N, múltiple",
+                  "solution": "3",
+                  "textClarification_es": "<p>Compra asocia dos tipos de entidad.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Qué grado tiene TRATAMIENTO si asocia PACIENTE, MÉDICO y ENFERMEDAD?",
+                  "answer1_es": "3, ternaria",
+                  "answer2_es": "2, binaria",
+                  "answer3_es": "1, reflexiva",
+                  "answer4_es": "N, múltiple",
+                  "solution": "1",
+                  "textClarification_es": "<p>El vínculo incluye tres tipos distintos.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "EMPLEADO supervisa a EMPLEADO. ¿Cómo se clasifica por grado según el temario?",
+                  "answer1_es": "2, binaria regular",
+                  "answer2_es": "1, reflexiva o recursiva",
+                  "answer3_es": "3, ternaria",
+                  "answer4_es": "0, opcional",
+                  "solution": "2",
+                  "textClarification_es": "<p>El mismo tipo interviene en dos roles distintos; el temario la clasifica como unaria.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué significa participación total de un tipo de entidad?",
+                  "answer1_es": "Cada ocurrencia participa exactamente una vez",
+                  "answer2_es": "Todas sus ocurrencias deben participar al menos una vez",
+                  "answer3_es": "Todas participan como máximo una vez",
+                  "answer4_es": "Todas participan con todas las demás",
+                  "solution": "2",
+                  "textClarification_es": "<p>El mínimo es 1, con máximo 1 o muchos.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué significa participación parcial de un tipo de entidad?",
+                  "answer1_es": "Puede haber ocurrencias que no participen",
+                  "answer2_es": "Todas deben participar exactamente una vez",
+                  "answer3_es": "Solo puede participar una ocurrencia",
+                  "answer4_es": "Todas deben participar varias veces",
+                  "solution": "1",
+                  "textClarification_es": "<p>La participación mínima es 0.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Cuáles son las tres características de una relación según Métrica v3?",
+                  "answer1_es": "Nombre, dominio e identificador",
+                  "answer2_es": "Grado, dominio y atributo",
+                  "answer3_es": "Nombre, clave y participación total",
+                  "answer4_es": "Nombre, cardinalidad y tipo de correspondencia",
+                  "solution": "4",
+                  "textClarification_es": "<p>Son características de la relación; el nombre permite distinguirla.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Para qué sirve el nombre de una relación?",
+                  "answer1_es": "Identificar cada ocurrencia de las entidades",
+                  "answer2_es": "Representar los máximos de participación",
+                  "answer3_es": "Indicar la obligatoriedad",
+                  "answer4_es": "Distinguirla unívocamente dentro del modelo",
+                  "solution": "4",
+                  "textClarification_es": "<p>Identifica el tipo de relación dentro del esquema.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué representa una dupla (mínimo, máximo)?",
+                  "answer1_es": "Solo el tipo de correspondencia",
+                  "answer2_es": "El grado y la cardinalidad",
+                  "answer3_es": "Los límites de participación",
+                  "answer4_es": "La cantidad de tipos y sus atributos",
+                  "solution": "3",
+                  "textClarification_es": "<p>El mínimo determina la obligatoriedad; el máximo determina cuántos vínculos admite.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Cuál es la participación de una entidad con dupla (0,N)?",
+                  "answer1_es": "Total, admite una o varias asociaciones",
+                  "answer2_es": "Parcial, admite cero o una asociación",
+                  "answer3_es": "Parcial, admite cero o varias asociaciones",
+                  "answer4_es": "Total, admite exactamente una asociación",
+                  "solution": "3",
+                  "textClarification_es": "<p>El mínimo 0 permite no participar y N admite muchos.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué límites determinan el tipo de correspondencia binario?",
+                  "answer1_es": "Los máximos de ambas participaciones",
+                  "answer2_es": "Los mínimos de ambas participaciones",
+                  "answer3_es": "El mínimo de una y máximo de otra siempre",
+                  "answer4_es": "El grado de cada entidad",
+                  "solution": "1",
+                  "textClarification_es": "<p>Métrica v3 distingue la pareja mínimo-máximo de los máximos de correspondencia.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "Si cada persona puede tener cero o un pasaporte y viceversa, ¿qué correspondencia existe?",
+                  "answer1_es": "1:1, con participación parcial en ambos lados",
+                  "answer2_es": "1:N, con participación total",
+                  "answer3_es": "M:N, con participación parcial",
+                  "answer4_es": "1:1, con participación total",
+                  "solution": "1",
+                  "textClarification_es": "<p>Ambos máximos son uno y ambos mínimos cero.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "Departamento admite muchos empleados y empleado un departamento. ¿Correspondencia departamento → empleado?",
+                  "answer1_es": "N:1",
+                  "answer2_es": "1:N",
+                  "answer3_es": "1:1",
+                  "answer4_es": "M:N",
+                  "solution": "2",
+                  "textClarification_es": "<p>Al invertir el orden de los tipos se escribe N:1; la asociación sigue siendo la misma.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "Cada alumno puede cursar muchas asignaturas y cada asignatura admite muchos alumnos. ¿Qué correspondencia existe?",
+                  "answer1_es": "1:N",
+                  "answer2_es": "N:1",
+                  "answer3_es": "1:1",
+                  "answer4_es": "M:N",
+                  "solution": "4",
+                  "textClarification_es": "<p>Los máximos son muchos en ambos sentidos.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Qué expresa que VENDEDOR y MECÁNICO sean especializaciones de EMPLEADO?",
+                  "answer1_es": "Cada empleado es vendedor y mecánico a la vez",
+                  "answer2_es": "Cada subtipo debe tener un identificador ajeno al empleado",
+                  "answer3_es": "Cada vendedor y mecánico también es un empleado",
+                  "answer4_es": "El supertipo hereda todas las propiedades específicas de los subtipos",
+                  "solution": "3",
+                  "textClarification_es": "<p>Los subtipos son subconjuntos del supertipo y heredan sus propiedades.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Qué operación obtiene un supertipo a partir de varios subtipos?",
+                  "answer1_es": "Especialización",
+                  "answer2_es": "Agregación",
+                  "answer3_es": "Identificación",
+                  "answer4_es": "Generalización",
+                  "solution": "4",
+                  "textClarification_es": "<p>Generalizar reúne lo común; especializar descompone un supertipo.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿Qué heredan las especializaciones del supertipo?",
+                  "answer1_es": "Solo el nombre y la clave",
+                  "answer2_es": "Todos sus atributos y relaciones",
+                  "answer3_es": "Solo los atributos obligatorios",
+                  "answer4_es": "Solo los atributos propios del subtipo",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los subtipos heredan las propiedades del supertipo y pueden añadir propias.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "Todos los empleados tienen subtipo y alguno pertenece a dos. ¿Qué jerarquía es?",
+                  "answer1_es": "Total y superpuesta",
+                  "answer2_es": "Total y exclusiva",
+                  "answer3_es": "Parcial y exclusiva",
+                  "answer4_es": "Parcial y superpuesta",
+                  "solution": "1",
+                  "textClarification_es": "<p>Todos tienen al menos un subtipo y existe solapamiento.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "Hay empleados sin subtipo y ningún empleado puede pertenecer a dos subtipos a la vez. ¿Qué jerarquía es?",
+                  "answer1_es": "Total y exclusiva",
+                  "answer2_es": "Total y superpuesta",
+                  "answer3_es": "Parcial y exclusiva",
+                  "answer4_es": "Parcial y superpuesta",
+                  "solution": "3",
+                  "textClarification_es": "<p>Admite cero subtipos y limita la pertenencia a uno.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "Según la definición de subconjunto de tu temario, ¿qué clasificación tiene siempre?",
+                  "answer1_es": "Total y exclusiva, con una sola subentidad",
+                  "answer2_es": "Parcial y superpuesta, con varias subentidades",
+                  "answer3_es": "Total y superpuesta, con una sola subentidad",
+                  "answer4_es": "Parcial y exclusiva, con una sola subentidad",
+                  "solution": "4",
+                  "textClarification_es": "<p>El subconjunto del temario es un subtipo propio único. En sentido matemático general un subconjunto podría coincidir con el conjunto.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
