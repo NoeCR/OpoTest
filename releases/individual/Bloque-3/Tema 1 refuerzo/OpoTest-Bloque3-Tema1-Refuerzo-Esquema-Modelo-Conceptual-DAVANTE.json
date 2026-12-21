@@ -1,0 +1,374 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926320"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926320",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926320",
+          "name": "Esquema y modelo conceptual de bases de datos",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "7",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué caracteriza al esquema conceptual?",
+                  "answer1_es": "Descripción física específica del motor de almacenamiento",
+                  "answer2_es": "Conjunto de consultas para un lenguaje concreto",
+                  "answer3_es": "Descripción de alto nivel de los datos y relaciones, independiente de tecnología",
+                  "answer4_es": "Definición de índices y particiones del SGBD",
+                  "solution": "3",
+                  "textClarification_es": "<p>Representa la estructura de datos sin decisiones físicas.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué fase produce el esquema conceptual y cuál lo recibe?",
+                  "answer1_es": "Diseño conceptual → diseño lógico",
+                  "answer2_es": "Diseño lógico → diseño conceptual",
+                  "answer3_es": "Diseño conceptual → diseño físico directamente",
+                  "answer4_es": "Diseño físico → diseño lógico",
+                  "solution": "1",
+                  "textClarification_es": "<p>Es producto final de la fase conceptual y entrada de la lógica.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuál es una representación gráfica típica del esquema conceptual con MER?",
+                  "answer1_es": "Diagrama de despliegue físico",
+                  "answer2_es": "Diagrama de secuencias de ejecución",
+                  "answer3_es": "Diagrama de archivos de almacenamiento",
+                  "answer4_es": "Diagrama Entidad-Relación",
+                  "solution": "4",
+                  "textClarification_es": "<p>El DER representa gráficamente el esquema construido con MER.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué son los esquemas conceptuales locales?",
+                  "answer1_es": "Copias físicas de una base de datos por servidor",
+                  "answer2_es": "Vistas particulares de usuarios o grupos de usuarios",
+                  "answer3_es": "Fragmentos de tablas distribuidas físicamente",
+                  "answer4_es": "Versiones lógicas específicas de cada SGBD",
+                  "solution": "2",
+                  "textClarification_es": "<p>Son vistas de los usuarios, no copias físicas.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Cómo se obtiene el esquema conceptual global según el temario?",
+                  "answer1_es": "Eligiendo el esquema local con más atributos",
+                  "answer2_es": "Integrando y consolidando los esquemas conceptuales locales",
+                  "answer3_es": "Replicando cada vista sin reconciliar diferencias",
+                  "answer4_es": "Normalizando los ficheros físicos de cada usuario",
+                  "solution": "2",
+                  "textClarification_es": "<p>La integración reúne de manera coherente los requisitos de la organización.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué es un modelo conceptual?",
+                  "answer1_es": "El resultado gráfico específico construido con esas herramientas",
+                  "answer2_es": "Un lenguaje de programación para almacenar datos",
+                  "answer3_es": "La configuración de un SGBD específico",
+                  "answer4_es": "Lenguaje o marco formal que proporciona herramientas para representar la realidad",
+                  "solution": "4",
+                  "textClarification_es": "<p>Modelo es el marco de representación; esquema, el resultado.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué relación distingue modelo y esquema conceptual?",
+                  "answer1_es": "Modelo: herramientas; esquema: producto",
+                  "answer2_es": "Modelo: producto; esquema: herramientas",
+                  "answer3_es": "Modelo: almacenamiento; esquema: código",
+                  "answer4_es": "Modelo y esquema son siempre el mismo artefacto",
+                  "solution": "1",
+                  "textClarification_es": "<p>El modelo aporta herramientas para elaborar el esquema.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Qué factor no se tiene en cuenta en el modelo conceptual?",
+                  "answer1_es": "La semántica de los datos",
+                  "answer2_es": "Las entidades relevantes",
+                  "answer3_es": "El lenguaje de programación que se utilizará",
+                  "answer4_es": "Las relaciones entre entidades",
+                  "solution": "3",
+                  "textClarification_es": "<p>La representación conceptual es independiente del lenguaje de programación.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué conjunto contiene las cuatro propiedades del modelo conceptual?",
+                  "answer1_es": "Expresividad, escalabilidad, minimalidad y formalidad",
+                  "answer2_es": "Simplicidad, persistencia, formalidad y concurrencia",
+                  "answer3_es": "Expresividad, seguridad, cardinalidad y formalidad",
+                  "answer4_es": "Expresividad, simplicidad, minimalidad y formalidad",
+                  "solution": "4",
+                  "textClarification_es": "<p>Las cuatro propiedades del temario son ESMF.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Qué propiedad permite describir toda la realidad necesaria?",
+                  "answer1_es": "Minimalidad",
+                  "answer2_es": "Formalidad",
+                  "answer3_es": "Expresividad",
+                  "answer4_es": "Simplicidad",
+                  "solution": "3",
+                  "textClarification_es": "<p>La expresividad se refiere a la capacidad de representación.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué propiedad facilita una representación sencilla y comprensible?",
+                  "answer1_es": "Formalidad",
+                  "answer2_es": "Simplicidad",
+                  "answer3_es": "Minimalidad",
+                  "answer4_es": "Expresividad",
+                  "solution": "2",
+                  "textClarification_es": "<p>Se diferencia de expresividad por la facilidad de representación y comprensión.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Qué propiedad consiste en evitar elementos redundantes?",
+                  "answer1_es": "Minimalidad",
+                  "answer2_es": "Simplicidad",
+                  "answer3_es": "Expresividad",
+                  "answer4_es": "Formalidad",
+                  "solution": "1",
+                  "textClarification_es": "<p>La minimalidad evita elementos redundantes.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Qué propiedad exige reglas bien definidas?",
+                  "answer1_es": "Formalidad",
+                  "answer2_es": "Expresividad",
+                  "answer3_es": "Simplicidad",
+                  "answer4_es": "Minimalidad",
+                  "solution": "1",
+                  "textClarification_es": "<p>La formalidad se refiere a reglas precisas.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Qué conjunto reúne las tres finalidades del modelo conceptual?",
+                  "answer1_es": "Describir datos, elegir SGBD y fijar índices",
+                  "answer2_es": "Definir dominios físicos, elegir lenguaje y configurar archivos",
+                  "answer3_es": "Capturar semántica, almacenar datos y ejecutar transacciones",
+                  "answer4_es": "Describir datos y relaciones, capturar semántica y definir restricciones de consistencia",
+                  "solution": "4",
+                  "textClarification_es": "<p>DSR: descripción, semántica y restricciones a nivel semántico.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Qué restricción exige que cada instancia sea identificable de forma única?",
+                  "answer1_es": "Cardinalidad",
+                  "answer2_es": "Dominio o valor",
+                  "answer3_es": "Integridad de clave",
+                  "answer4_es": "Participación total",
+                  "solution": "3",
+                  "textClarification_es": "<p>La clave identifica unívocamente las instancias.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "Según la terminología del temario, ¿cómo se llama la participación obligatoria de una entidad en una relación?",
+                  "answer1_es": "Integridad de clave",
+                  "answer2_es": "Integridad de entidad",
+                  "answer3_es": "Dominio o valor",
+                  "answer4_es": "Restricción de unicidad de atributo",
+                  "solution": "2",
+                  "textClarification_es": "<p>El temario usa ese término; en terminología estándar del MER se trata de participación total u obligatoria.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "En el MER, ¿cómo se denomina técnicamente que todo alumno tenga al menos una matrícula?",
+                  "answer1_es": "Integridad de entidad del modelo relacional",
+                  "answer2_es": "Integridad de clave",
+                  "answer3_es": "Restricción de dominio",
+                  "answer4_es": "Participación total u obligatoria",
+                  "solution": "4",
+                  "textClarification_es": "<p>La participación mínima de uno obliga a cada instancia a intervenir en la relación.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "En el modelo relacional, ¿qué exige la integridad de entidad respecto a la clave primaria?",
+                  "answer1_es": "Que ningún componente sea nulo",
+                  "answer2_es": "Que todos los atributos de la tabla sean nulos",
+                  "answer3_es": "Que cada fila participe necesariamente en toda relación",
+                  "answer4_es": "Que la clave tenga exactamente un componente",
+                  "solution": "1",
+                  "textClarification_es": "<p>En el modelo relacional ningún atributo de la clave primaria puede ser nulo.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Qué restricción establece los límites numéricos de una relación 1:1, 1:N o N:M?",
+                  "answer1_es": "Dominio o valor",
+                  "answer2_es": "Cardinalidad",
+                  "answer3_es": "Integridad de clave",
+                  "answer4_es": "Integridad de entidad relacional",
+                  "solution": "2",
+                  "textClarification_es": "<p>La cardinalidad delimita el número de asociaciones.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Qué restricción delimita el conjunto de valores válidos de un atributo?",
+                  "answer1_es": "Cardinalidad",
+                  "answer2_es": "Participación total",
+                  "answer3_es": "Dominio o valor",
+                  "answer4_es": "Integridad de clave",
+                  "solution": "3",
+                  "textClarification_es": "<p>El dominio especifica los valores admitidos por el atributo.</p>"
+                }
+              },
+              {
+                "order": "21",
+                "q": {
+                  "text_es": "Si la edad debe ser un entero mayor que cero, ¿qué tipo de restricción expresa directamente?",
+                  "answer1_es": "Cardinalidad",
+                  "answer2_es": "Integridad de clave",
+                  "answer3_es": "Dominio o valor",
+                  "answer4_es": "Participación obligatoria",
+                  "solution": "3",
+                  "textClarification_es": "<p>El requisito delimita el conjunto permitido de valores de un atributo concreto.</p>"
+                }
+              },
+              {
+                "order": "22",
+                "q": {
+                  "text_es": "La fecha de fin de un contrato no puede ser anterior a la de inicio. ¿Qué restricción expresa?",
+                  "answer1_es": "Cardinalidad",
+                  "answer2_es": "Regla de negocio o restricción semántica",
+                  "answer3_es": "Integridad de clave",
+                  "answer4_es": "Dominio de un atributo por separado",
+                  "solution": "2",
+                  "textClarification_es": "<p>Compara dos atributos de acuerdo con la lógica del problema.</p>"
+                }
+              },
+              {
+                "order": "23",
+                "q": {
+                  "text_es": "¿Qué caracteriza a las restricciones semánticas o reglas de negocio?",
+                  "answer1_es": "Dependen del contexto y pueden requerir lógica que trasciende cardinalidades o dominios",
+                  "answer2_es": "Se limitan a establecer relaciones 1:1",
+                  "answer3_es": "Definen exclusivamente el tipo de dato físico",
+                  "answer4_es": "Especifican siempre la unicidad de la clave primaria",
+                  "solution": "1",
+                  "textClarification_es": "<p>Capturan lógica específica del dominio del problema.</p>"
+                }
+              },
+              {
+                "order": "24",
+                "q": {
+                  "text_es": "¿Qué afirmación concilia el diseño conceptual con las restricciones semánticas?",
+                  "answer1_es": "No puede representar ninguna restricción de participación",
+                  "answer2_es": "Debe elegir tipos físicos del SGBD para expresar cualquier regla",
+                  "answer3_es": "Debe implementar cada regla en código antes de crear un esquema",
+                  "answer4_es": "Puede expresar reglas de consistencia sin especificar su implementación en un SGBD",
+                  "solution": "4",
+                  "textClarification_es": "<p>Las reglas conceptuales representan requisitos, sin especificar aún mecanismos técnicos concretos.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

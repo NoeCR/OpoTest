@@ -1,0 +1,278 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926319"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926319",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926319",
+          "name": "Diseño conceptual de bases de datos",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "6",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Cuál es la entrada del diseño conceptual?",
+                  "answer1_es": "Esquema lógico",
+                  "answer2_es": "Especificación de requisitos",
+                  "answer3_es": "Esquema físico",
+                  "answer4_es": "Diagrama físico",
+                  "solution": "2",
+                  "textClarification_es": "<p>La especificación de requisitos es la entrada de la primera fase.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿En qué momento comienza el diseño conceptual según el temario?",
+                  "answer1_es": "Al finalizar el diseño lógico",
+                  "answer2_es": "Al elegir el SGBD específico",
+                  "answer3_es": "Después de crear el esquema físico",
+                  "answer4_es": "Al finalizar la especificación de requisitos",
+                  "solution": "4",
+                  "textClarification_es": "<p>Comienza después de la especificación de requisitos.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuál es el resultado directo del diseño conceptual?",
+                  "answer1_es": "Esquema conceptual",
+                  "answer2_es": "Esquema lógico",
+                  "answer3_es": "Esquema físico",
+                  "answer4_es": "Especificación de requisitos",
+                  "solution": "1",
+                  "textClarification_es": "<p>Su salida es el esquema conceptual.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué fase recibe el esquema conceptual como entrada?",
+                  "answer1_es": "Diseño físico",
+                  "answer2_es": "Especificación de requisitos",
+                  "answer3_es": "Diseño lógico",
+                  "answer4_es": "Implementación física",
+                  "solution": "3",
+                  "textClarification_es": "<p>El diseño lógico transforma el esquema conceptual en lógico.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Cuál es el objeto del diseño conceptual?",
+                  "answer1_es": "Elegir el almacenamiento físico",
+                  "answer2_es": "Optimizar índices del SGBD específico",
+                  "answer3_es": "Descubrir y comprender la semántica del sistema",
+                  "answer4_es": "Definir exclusivamente dominios y tipos de datos",
+                  "solution": "3",
+                  "textClarification_es": "<p>Su objeto es comprender la semántica y plasmarla en un esquema conceptual.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿En qué se basa la construcción del esquema conceptual?",
+                  "answer1_es": "En un modelo conceptual",
+                  "answer2_es": "En un esquema físico previo",
+                  "answer3_es": "En los índices del motor elegido",
+                  "answer4_es": "En la configuración física de archivos",
+                  "solution": "1",
+                  "textClarification_es": "<p>Se construye en base a un modelo conceptual.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Cuál es el modelo conceptual más usual citado en el temario?",
+                  "answer1_es": "Modelo físico de almacenamiento",
+                  "answer2_es": "Modelo relacional físico",
+                  "answer3_es": "Modelo de índices",
+                  "answer4_es": "Modelo Entidad-Relación",
+                  "solution": "4",
+                  "textClarification_es": "<p>El MER es el más usual según el temario.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Cuál es otro modelo conceptual posible según el texto?",
+                  "answer1_es": "Modelo de bloques de disco",
+                  "answer2_es": "Modelo orientado a objetos",
+                  "answer3_es": "Modelo de paginación de memoria",
+                  "answer4_es": "Modelo de índices físicos",
+                  "solution": "2",
+                  "textClarification_es": "<p>El temario cita el orientado a objetos como alternativa.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué significa DER?",
+                  "answer1_es": "Diagrama Entidad-Relación",
+                  "answer2_es": "Diseño Entidad-Relación",
+                  "answer3_es": "Diagrama Esquema Relacional",
+                  "answer4_es": "Dominio Entidad-Relación",
+                  "solution": "1",
+                  "textClarification_es": "<p>DER es Diagrama Entidad-Relación, la representación gráfica habitual del esquema MER.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Cuál es la diferencia entre MER y DER?",
+                  "answer1_es": "MER es el diagrama; DER es el modelo",
+                  "answer2_es": "Ambos son esquemas físicos",
+                  "answer3_es": "MER es el modelo; DER es la representación gráfica del esquema",
+                  "answer4_es": "MER es el SGBD; DER su almacenamiento",
+                  "solution": "3",
+                  "textClarification_es": "<p>M corresponde a modelo y D a diagrama.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué tres elementos identifica principalmente el diseño conceptual?",
+                  "answer1_es": "Tablas físicas, índices y particiones",
+                  "answer2_es": "Entidades, atributos principales y relaciones",
+                  "answer3_es": "Dominios, índices y volúmenes",
+                  "answer4_es": "Tipos físicos, archivos y permisos",
+                  "solution": "2",
+                  "textClarification_es": "<p>La estructura conceptual se expresa mediante entidades, atributos y relaciones.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Qué conjunto de detalles no desarrolla el diseño conceptual según el temario?",
+                  "answer1_es": "Entidades, atributos principales y relaciones",
+                  "answer2_es": "Entidades, relaciones y significado del sistema",
+                  "answer3_es": "Atributos principales, entidades y relaciones entre ellas",
+                  "answer4_es": "Dominios de atributos, tipos de datos y restricciones de integridad complejas",
+                  "solution": "4",
+                  "textClarification_es": "<p>Esos detalles se reservan para niveles posteriores según el enfoque didáctico; puede haber restricciones conceptuales.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Cuál es la dependencia tecnológica del diseño conceptual?",
+                  "answer1_es": "Depende del tipo, pero no del específico",
+                  "answer2_es": "Depende del tipo y del específico",
+                  "answer3_es": "Depende del específico, pero no del tipo",
+                  "answer4_es": "No depende del tipo de SGBD ni del SGBD específico",
+                  "solution": "4",
+                  "textClarification_es": "<p>Es independiente de cualquier SGBD.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Quién desarrolló el MER según el temario?",
+                  "answer1_es": "Edgar F. Codd",
+                  "answer2_es": "Peter Chen",
+                  "answer3_es": "Charles Bachman",
+                  "answer4_es": "James Martin",
+                  "solution": "2",
+                  "textClarification_es": "<p>Peter Chen presentó el Modelo Entidad-Relación en 1976.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿En qué año se sitúa el Modelo Entidad-Relación de Peter Chen?",
+                  "answer1_es": "1976",
+                  "answer2_es": "1970",
+                  "answer3_es": "1972",
+                  "answer4_es": "1986",
+                  "solution": "1",
+                  "textClarification_es": "<p>La fecha indicada para el MER de Peter Chen es 1976.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "Un equipo identifica Cliente, Pedido y la asociación Realiza sin elegir motor. ¿Qué fase realiza?",
+                  "answer1_es": "Diseño físico",
+                  "answer2_es": "Diseño lógico dependiente del modelo relacional",
+                  "answer3_es": "Diseño conceptual",
+                  "answer4_es": "Implementación del SGBD",
+                  "solution": "3",
+                  "textClarification_es": "<p>Se modelan entidades y relaciones independientemente de la tecnología.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926323"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926323",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926323",
+          "name": "Simulacro TAI 2 — Construcción del modelo conceptual",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "10",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Cuál es la secuencia correcta de los cuatro primeros pasos?",
+                  "answer1_es": "Información, relaciones, entidades, atributos",
+                  "answer2_es": "Información, entidades, relaciones, atributos",
+                  "answer3_es": "Entidades, información, atributos, relaciones",
+                  "answer4_es": "Información, atributos, entidades, relaciones",
+                  "solution": "2",
+                  "textClarification_es": "<p>Tras recopilar información se identifican entidades, luego relaciones y después atributos.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué paso debe aparecer inmediatamente antes de determinar las claves en la secuencia propuesta?",
+                  "answer1_es": "Identificar entidades débiles",
+                  "answer2_es": "Identificar generalizaciones",
+                  "answer3_es": "Identificar atributos",
+                  "answer4_es": "Determinar dominios",
+                  "solution": "4",
+                  "textClarification_es": "<p>Los dominios se determinan en el paso 5 y las claves en el 6.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuál es el orden correcto de los pasos 7 a 9?",
+                  "answer1_es": "Jerarquías, entidades débiles, validación interna",
+                  "answer2_es": "Entidades débiles, jerarquías, validación interna",
+                  "answer3_es": "Jerarquías, validación interna, entidades débiles",
+                  "answer4_es": "Validación interna, entidades débiles, jerarquías",
+                  "solution": "1",
+                  "textClarification_es": "<p>Las jerarquías son el paso 7; entidades débiles, el 8; validación interna, el 9.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué actividad se sitúa entre la validación interna y la documentación final?",
+                  "answer1_es": "Determinar claves alternativas",
+                  "answer2_es": "Definir dominios",
+                  "answer3_es": "Revisar el modelo con los usuarios",
+                  "answer4_es": "Identificar relaciones",
+                  "solution": "3",
+                  "textClarification_es": "<p>La revisión con usuarios es el paso 10, entre la validación y la documentación.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "En una entrevista, el usuario explica qué datos consulta hoy y cuáles podría necesitar en el futuro. ¿A qué actividad corresponde?",
+                  "answer1_es": "Validación interna",
+                  "answer2_es": "Recopilación de información",
+                  "answer3_es": "Identificación de atributos",
+                  "answer4_es": "Generación de documentación",
+                  "solution": "2",
+                  "textClarification_es": "<p>La recopilación considera los datos actuales, necesidades y previsiones; alimenta la especificación de requisitos.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "Una academia necesita registrar cursos, profesores y matrículas. Si MATRICULA tiene identidad propia, ¿qué decisión corresponde al paso 2?",
+                  "answer1_es": "Precisar las restricciones de los códigos",
+                  "answer2_es": "Elegir un verbo para cada asociación",
+                  "answer3_es": "Determinar los dominios de las fechas",
+                  "answer4_es": "Reconocer los tres objetos como entidades y nombrarlos",
+                  "solution": "4",
+                  "textClarification_es": "<p>El paso 2 identifica los objetos relevantes con existencia propia y les asigna nombre.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué tarea diferencia especialmente al paso 3 del paso 2?",
+                  "answer1_es": "Seleccionar expresiones verbales para nombrar asociaciones",
+                  "answer2_es": "Escoger identificadores mínimos para ocurrencias",
+                  "answer3_es": "Asignar nombres a propiedades de los objetos",
+                  "answer4_es": "Definir los valores válidos de cada propiedad",
+                  "solution": "1",
+                  "textClarification_es": "<p>El paso 3 identifica y nombra asociaciones entre entidades; suele emplear verbos.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "Se incorpora a PROYECTO una propiedad FechaFin sin establecer todavía sus valores admisibles. ¿Qué paso se está realizando?",
+                  "answer1_es": "Determinar dominios",
+                  "answer2_es": "Identificar relaciones",
+                  "answer3_es": "Identificar atributos",
+                  "answer4_es": "Detectar entidades débiles",
+                  "solution": "3",
+                  "textClarification_es": "<p>Reconocer una propiedad pertenece al paso 4; sus restricciones se deciden en el 5.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "Al definir la propiedad Estado, se admiten exclusivamente pendiente, activo y cerrado. ¿Qué se ha definido?",
+                  "answer1_es": "Una clave alternativa",
+                  "answer2_es": "Un dominio enumerado",
+                  "answer3_es": "Un subtipo",
+                  "answer4_es": "Un catálogo de requisitos completo",
+                  "solution": "2",
+                  "textClarification_es": "<p>El dominio puede expresarse como conjunto discreto de valores permitidos, además de rangos u otros tipos.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Cuál es la razón para que una combinación de atributos sea descartada como clave candidata si uno de sus componentes ya identifica por sí solo?",
+                  "answer1_es": "Incumple la minimalidad",
+                  "answer2_es": "Incumple el tipo de datos",
+                  "answer3_es": "Incumple la obligatoriedad de las relaciones",
+                  "answer4_es": "Incumple la dependencia existencial",
+                  "solution": "1",
+                  "textClarification_es": "<p>Una candidata es mínima: si sobra un componente, la combinación es una superclave no mínima.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué se debe hacer con los restantes identificadores candidatos después de seleccionar la clave principal?",
+                  "answer1_es": "Convertirlos en atributos derivados",
+                  "answer2_es": "Utilizarlos como dominios",
+                  "answer3_es": "Trasladarlos a entidades débiles",
+                  "answer4_es": "Considerarlos claves alternativas cuando proceda",
+                  "solution": "4",
+                  "textClarification_es": "<p>Las candidatas no seleccionadas como principal son las alternativas según la terminología del temario.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Cómo se denomina la operación que reúne los tipos PROFESOR y ALUMNO en el tipo común PERSONA?",
+                  "answer1_es": "Especialización",
+                  "answer2_es": "Identificación",
+                  "answer3_es": "Generalización",
+                  "answer4_es": "Determinación del dominio",
+                  "solution": "3",
+                  "textClarification_es": "<p>Generalización obtiene un concepto de nivel superior a partir de tipos más específicos.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "Se parte de VEHICULO y se definen TURISMO y FURGONETA con propiedades específicas. ¿Qué operación se realiza?",
+                  "answer1_es": "Generalización",
+                  "answer2_es": "Especialización",
+                  "answer3_es": "Validación",
+                  "answer4_es": "Identificación de una clave",
+                  "solution": "2",
+                  "textClarification_es": "<p>Especializar descompone un tipo general en tipos más específicos.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "Si PERSONA tiene nombre y DNI, y PROFESOR incorpora especialidad, ¿qué ubicación es coherente con la jerarquía?",
+                  "answer1_es": "Nombre y DNI en PERSONA; especialidad en PROFESOR",
+                  "answer2_es": "Nombre y especialidad en PERSONA; DNI en PROFESOR",
+                  "answer3_es": "DNI y especialidad en PERSONA; nombre en PROFESOR",
+                  "answer4_es": "Todos los atributos exclusivamente en PROFESOR",
+                  "solution": "1",
+                  "textClarification_es": "<p>Los atributos comunes se colocan en el supertipo y los específicos en el subtipo.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "En una reserva, el número de asiento solo es único dentro de cada viaje. ¿Qué dato adicional permite identificar cada asignación?",
+                  "answer1_es": "La fecha de alta del usuario",
+                  "answer2_es": "El dominio numérico del asiento",
+                  "answer3_es": "El nombre del viajero",
+                  "answer4_es": "El identificador del viaje",
+                  "solution": "4",
+                  "textClarification_es": "<p>La clave compuesta por identificador del viaje y número de asiento distingue la asignación; existe dependencia de identificación.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Qué necesita comprobar el diseñador antes de presentar el modelo conceptual al usuario?",
+                  "answer1_es": "Que el diccionario incluya obligatoriamente un DFD",
+                  "answer2_es": "Que el SGBD tenga todos sus índices creados",
+                  "answer3_es": "Que el modelo conceptual satisfaga los requisitos recopilados",
+                  "answer4_es": "Que todos los atributos sean claves alternativas",
+                  "solution": "3",
+                  "textClarification_es": "<p>La validación interna contrasta el modelo con los requisitos antes de la revisión con usuarios.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "Al presentar el modelo, un usuario indica que no comprende una relación. ¿Qué procede según la metodología?",
+                  "answer1_es": "Finalizar el esquema y excluir su observación",
+                  "answer2_es": "Revisar el modelo para mejorar su comprensión",
+                  "answer3_es": "Esperar a la implantación física",
+                  "answer4_es": "Eliminar automáticamente todas las relaciones",
+                  "solution": "2",
+                  "textClarification_es": "<p>Si los usuarios no comprenden el modelo o no cubre sus necesidades, debe revisarse.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Cuál de estos documentos del diccionario recoge las necesidades que el sistema debe satisfacer?",
+                  "answer1_es": "Catálogo de requisitos",
+                  "answer2_es": "Dominio de atributos",
+                  "answer3_es": "Descripción del esquema gráfico",
+                  "answer4_es": "Reglas de construcción del DFD",
+                  "solution": "1",
+                  "textClarification_es": "<p>El catálogo documenta los requisitos; los dominios restringen valores y el DFD describe flujos.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Qué documento describe las características y el significado de entidades, relaciones y atributos?",
+                  "answer1_es": "Catálogo de índices",
+                  "answer2_es": "Plan físico de almacenamiento",
+                  "answer3_es": "Registro de ejecución de consultas",
+                  "answer4_es": "Descripción de los elementos del modelo",
+                  "solution": "4",
+                  "textClarification_es": "<p>El diccionario puede contener la descripción de cada elemento conceptual, además de sus dominios y otros documentos.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Qué afirmación diferencia adecuadamente el DFD y el modelo E/R dentro de esta guía?",
+                  "answer1_es": "Ambos se exigen siempre para elegir claves",
+                  "answer2_es": "El DFD sustituye al esquema conceptual",
+                  "answer3_es": "El DFD complementa al E/R con una perspectiva funcional",
+                  "answer4_es": "El E/R describe únicamente flujos de procesos",
+                  "solution": "3",
+                  "textClarification_es": "<p>El DFD representa flujos de datos y procesos; el E/R expresa la estructura conceptual de datos. El DFD es opcional.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

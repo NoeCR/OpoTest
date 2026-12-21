@@ -1,0 +1,1434 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926319",
+              "926320",
+              "926321",
+              "926322",
+              "926323"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926319",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926319",
+          "name": "Diseño conceptual de bases de datos",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "6",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Cuál es la entrada del diseño conceptual?",
+                  "answer1_es": "Esquema lógico",
+                  "answer2_es": "Especificación de requisitos",
+                  "answer3_es": "Esquema físico",
+                  "answer4_es": "Diagrama físico",
+                  "solution": "2",
+                  "textClarification_es": "<p>La especificación de requisitos es la entrada de la primera fase.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿En qué momento comienza el diseño conceptual según el temario?",
+                  "answer1_es": "Al finalizar el diseño lógico",
+                  "answer2_es": "Al elegir el SGBD específico",
+                  "answer3_es": "Después de crear el esquema físico",
+                  "answer4_es": "Al finalizar la especificación de requisitos",
+                  "solution": "4",
+                  "textClarification_es": "<p>Comienza después de la especificación de requisitos.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuál es el resultado directo del diseño conceptual?",
+                  "answer1_es": "Esquema conceptual",
+                  "answer2_es": "Esquema lógico",
+                  "answer3_es": "Esquema físico",
+                  "answer4_es": "Especificación de requisitos",
+                  "solution": "1",
+                  "textClarification_es": "<p>Su salida es el esquema conceptual.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué fase recibe el esquema conceptual como entrada?",
+                  "answer1_es": "Diseño físico",
+                  "answer2_es": "Especificación de requisitos",
+                  "answer3_es": "Diseño lógico",
+                  "answer4_es": "Implementación física",
+                  "solution": "3",
+                  "textClarification_es": "<p>El diseño lógico transforma el esquema conceptual en lógico.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Cuál es el objeto del diseño conceptual?",
+                  "answer1_es": "Elegir el almacenamiento físico",
+                  "answer2_es": "Optimizar índices del SGBD específico",
+                  "answer3_es": "Descubrir y comprender la semántica del sistema",
+                  "answer4_es": "Definir exclusivamente dominios y tipos de datos",
+                  "solution": "3",
+                  "textClarification_es": "<p>Su objeto es comprender la semántica y plasmarla en un esquema conceptual.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿En qué se basa la construcción del esquema conceptual?",
+                  "answer1_es": "En un modelo conceptual",
+                  "answer2_es": "En un esquema físico previo",
+                  "answer3_es": "En los índices del motor elegido",
+                  "answer4_es": "En la configuración física de archivos",
+                  "solution": "1",
+                  "textClarification_es": "<p>Se construye en base a un modelo conceptual.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Cuál es el modelo conceptual más usual citado en el temario?",
+                  "answer1_es": "Modelo físico de almacenamiento",
+                  "answer2_es": "Modelo relacional físico",
+                  "answer3_es": "Modelo de índices",
+                  "answer4_es": "Modelo Entidad-Relación",
+                  "solution": "4",
+                  "textClarification_es": "<p>El MER es el más usual según el temario.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Cuál es otro modelo conceptual posible según el texto?",
+                  "answer1_es": "Modelo de bloques de disco",
+                  "answer2_es": "Modelo orientado a objetos",
+                  "answer3_es": "Modelo de paginación de memoria",
+                  "answer4_es": "Modelo de índices físicos",
+                  "solution": "2",
+                  "textClarification_es": "<p>El temario cita el orientado a objetos como alternativa.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué significa DER?",
+                  "answer1_es": "Diagrama Entidad-Relación",
+                  "answer2_es": "Diseño Entidad-Relación",
+                  "answer3_es": "Diagrama Esquema Relacional",
+                  "answer4_es": "Dominio Entidad-Relación",
+                  "solution": "1",
+                  "textClarification_es": "<p>DER es Diagrama Entidad-Relación, la representación gráfica habitual del esquema MER.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Cuál es la diferencia entre MER y DER?",
+                  "answer1_es": "MER es el diagrama; DER es el modelo",
+                  "answer2_es": "Ambos son esquemas físicos",
+                  "answer3_es": "MER es el modelo; DER es la representación gráfica del esquema",
+                  "answer4_es": "MER es el SGBD; DER su almacenamiento",
+                  "solution": "3",
+                  "textClarification_es": "<p>M corresponde a modelo y D a diagrama.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué tres elementos identifica principalmente el diseño conceptual?",
+                  "answer1_es": "Tablas físicas, índices y particiones",
+                  "answer2_es": "Entidades, atributos principales y relaciones",
+                  "answer3_es": "Dominios, índices y volúmenes",
+                  "answer4_es": "Tipos físicos, archivos y permisos",
+                  "solution": "2",
+                  "textClarification_es": "<p>La estructura conceptual se expresa mediante entidades, atributos y relaciones.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Qué conjunto de detalles no desarrolla el diseño conceptual según el temario?",
+                  "answer1_es": "Entidades, atributos principales y relaciones",
+                  "answer2_es": "Entidades, relaciones y significado del sistema",
+                  "answer3_es": "Atributos principales, entidades y relaciones entre ellas",
+                  "answer4_es": "Dominios de atributos, tipos de datos y restricciones de integridad complejas",
+                  "solution": "4",
+                  "textClarification_es": "<p>Esos detalles se reservan para niveles posteriores según el enfoque didáctico; puede haber restricciones conceptuales.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Cuál es la dependencia tecnológica del diseño conceptual?",
+                  "answer1_es": "Depende del tipo, pero no del específico",
+                  "answer2_es": "Depende del tipo y del específico",
+                  "answer3_es": "Depende del específico, pero no del tipo",
+                  "answer4_es": "No depende del tipo de SGBD ni del SGBD específico",
+                  "solution": "4",
+                  "textClarification_es": "<p>Es independiente de cualquier SGBD.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Quién desarrolló el MER según el temario?",
+                  "answer1_es": "Edgar F. Codd",
+                  "answer2_es": "Peter Chen",
+                  "answer3_es": "Charles Bachman",
+                  "answer4_es": "James Martin",
+                  "solution": "2",
+                  "textClarification_es": "<p>Peter Chen presentó el Modelo Entidad-Relación en 1976.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿En qué año se sitúa el Modelo Entidad-Relación de Peter Chen?",
+                  "answer1_es": "1976",
+                  "answer2_es": "1970",
+                  "answer3_es": "1972",
+                  "answer4_es": "1986",
+                  "solution": "1",
+                  "textClarification_es": "<p>La fecha indicada para el MER de Peter Chen es 1976.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "Un equipo identifica Cliente, Pedido y la asociación Realiza sin elegir motor. ¿Qué fase realiza?",
+                  "answer1_es": "Diseño físico",
+                  "answer2_es": "Diseño lógico dependiente del modelo relacional",
+                  "answer3_es": "Diseño conceptual",
+                  "answer4_es": "Implementación del SGBD",
+                  "solution": "3",
+                  "textClarification_es": "<p>Se modelan entidades y relaciones independientemente de la tecnología.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "926320",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926320",
+          "name": "Esquema y modelo conceptual de bases de datos",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "7",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué caracteriza al esquema conceptual?",
+                  "answer1_es": "Descripción física específica del motor de almacenamiento",
+                  "answer2_es": "Conjunto de consultas para un lenguaje concreto",
+                  "answer3_es": "Descripción de alto nivel de los datos y relaciones, independiente de tecnología",
+                  "answer4_es": "Definición de índices y particiones del SGBD",
+                  "solution": "3",
+                  "textClarification_es": "<p>Representa la estructura de datos sin decisiones físicas.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué fase produce el esquema conceptual y cuál lo recibe?",
+                  "answer1_es": "Diseño conceptual → diseño lógico",
+                  "answer2_es": "Diseño lógico → diseño conceptual",
+                  "answer3_es": "Diseño conceptual → diseño físico directamente",
+                  "answer4_es": "Diseño físico → diseño lógico",
+                  "solution": "1",
+                  "textClarification_es": "<p>Es producto final de la fase conceptual y entrada de la lógica.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuál es una representación gráfica típica del esquema conceptual con MER?",
+                  "answer1_es": "Diagrama de despliegue físico",
+                  "answer2_es": "Diagrama de secuencias de ejecución",
+                  "answer3_es": "Diagrama de archivos de almacenamiento",
+                  "answer4_es": "Diagrama Entidad-Relación",
+                  "solution": "4",
+                  "textClarification_es": "<p>El DER representa gráficamente el esquema construido con MER.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué son los esquemas conceptuales locales?",
+                  "answer1_es": "Copias físicas de una base de datos por servidor",
+                  "answer2_es": "Vistas particulares de usuarios o grupos de usuarios",
+                  "answer3_es": "Fragmentos de tablas distribuidas físicamente",
+                  "answer4_es": "Versiones lógicas específicas de cada SGBD",
+                  "solution": "2",
+                  "textClarification_es": "<p>Son vistas de los usuarios, no copias físicas.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Cómo se obtiene el esquema conceptual global según el temario?",
+                  "answer1_es": "Eligiendo el esquema local con más atributos",
+                  "answer2_es": "Integrando y consolidando los esquemas conceptuales locales",
+                  "answer3_es": "Replicando cada vista sin reconciliar diferencias",
+                  "answer4_es": "Normalizando los ficheros físicos de cada usuario",
+                  "solution": "2",
+                  "textClarification_es": "<p>La integración reúne de manera coherente los requisitos de la organización.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué es un modelo conceptual?",
+                  "answer1_es": "El resultado gráfico específico construido con esas herramientas",
+                  "answer2_es": "Un lenguaje de programación para almacenar datos",
+                  "answer3_es": "La configuración de un SGBD específico",
+                  "answer4_es": "Lenguaje o marco formal que proporciona herramientas para representar la realidad",
+                  "solution": "4",
+                  "textClarification_es": "<p>Modelo es el marco de representación; esquema, el resultado.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué relación distingue modelo y esquema conceptual?",
+                  "answer1_es": "Modelo: herramientas; esquema: producto",
+                  "answer2_es": "Modelo: producto; esquema: herramientas",
+                  "answer3_es": "Modelo: almacenamiento; esquema: código",
+                  "answer4_es": "Modelo y esquema son siempre el mismo artefacto",
+                  "solution": "1",
+                  "textClarification_es": "<p>El modelo aporta herramientas para elaborar el esquema.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Qué factor no se tiene en cuenta en el modelo conceptual?",
+                  "answer1_es": "La semántica de los datos",
+                  "answer2_es": "Las entidades relevantes",
+                  "answer3_es": "El lenguaje de programación que se utilizará",
+                  "answer4_es": "Las relaciones entre entidades",
+                  "solution": "3",
+                  "textClarification_es": "<p>La representación conceptual es independiente del lenguaje de programación.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué conjunto contiene las cuatro propiedades del modelo conceptual?",
+                  "answer1_es": "Expresividad, escalabilidad, minimalidad y formalidad",
+                  "answer2_es": "Simplicidad, persistencia, formalidad y concurrencia",
+                  "answer3_es": "Expresividad, seguridad, cardinalidad y formalidad",
+                  "answer4_es": "Expresividad, simplicidad, minimalidad y formalidad",
+                  "solution": "4",
+                  "textClarification_es": "<p>Las cuatro propiedades del temario son ESMF.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Qué propiedad permite describir toda la realidad necesaria?",
+                  "answer1_es": "Minimalidad",
+                  "answer2_es": "Formalidad",
+                  "answer3_es": "Expresividad",
+                  "answer4_es": "Simplicidad",
+                  "solution": "3",
+                  "textClarification_es": "<p>La expresividad se refiere a la capacidad de representación.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué propiedad facilita una representación sencilla y comprensible?",
+                  "answer1_es": "Formalidad",
+                  "answer2_es": "Simplicidad",
+                  "answer3_es": "Minimalidad",
+                  "answer4_es": "Expresividad",
+                  "solution": "2",
+                  "textClarification_es": "<p>Se diferencia de expresividad por la facilidad de representación y comprensión.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Qué propiedad consiste en evitar elementos redundantes?",
+                  "answer1_es": "Minimalidad",
+                  "answer2_es": "Simplicidad",
+                  "answer3_es": "Expresividad",
+                  "answer4_es": "Formalidad",
+                  "solution": "1",
+                  "textClarification_es": "<p>La minimalidad evita elementos redundantes.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Qué propiedad exige reglas bien definidas?",
+                  "answer1_es": "Formalidad",
+                  "answer2_es": "Expresividad",
+                  "answer3_es": "Simplicidad",
+                  "answer4_es": "Minimalidad",
+                  "solution": "1",
+                  "textClarification_es": "<p>La formalidad se refiere a reglas precisas.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Qué conjunto reúne las tres finalidades del modelo conceptual?",
+                  "answer1_es": "Describir datos, elegir SGBD y fijar índices",
+                  "answer2_es": "Definir dominios físicos, elegir lenguaje y configurar archivos",
+                  "answer3_es": "Capturar semántica, almacenar datos y ejecutar transacciones",
+                  "answer4_es": "Describir datos y relaciones, capturar semántica y definir restricciones de consistencia",
+                  "solution": "4",
+                  "textClarification_es": "<p>DSR: descripción, semántica y restricciones a nivel semántico.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Qué restricción exige que cada instancia sea identificable de forma única?",
+                  "answer1_es": "Cardinalidad",
+                  "answer2_es": "Dominio o valor",
+                  "answer3_es": "Integridad de clave",
+                  "answer4_es": "Participación total",
+                  "solution": "3",
+                  "textClarification_es": "<p>La clave identifica unívocamente las instancias.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "Según la terminología del temario, ¿cómo se llama la participación obligatoria de una entidad en una relación?",
+                  "answer1_es": "Integridad de clave",
+                  "answer2_es": "Integridad de entidad",
+                  "answer3_es": "Dominio o valor",
+                  "answer4_es": "Restricción de unicidad de atributo",
+                  "solution": "2",
+                  "textClarification_es": "<p>El temario usa ese término; en terminología estándar del MER se trata de participación total u obligatoria.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "En el MER, ¿cómo se denomina técnicamente que todo alumno tenga al menos una matrícula?",
+                  "answer1_es": "Integridad de entidad del modelo relacional",
+                  "answer2_es": "Integridad de clave",
+                  "answer3_es": "Restricción de dominio",
+                  "answer4_es": "Participación total u obligatoria",
+                  "solution": "4",
+                  "textClarification_es": "<p>La participación mínima de uno obliga a cada instancia a intervenir en la relación.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "En el modelo relacional, ¿qué exige la integridad de entidad respecto a la clave primaria?",
+                  "answer1_es": "Que ningún componente sea nulo",
+                  "answer2_es": "Que todos los atributos de la tabla sean nulos",
+                  "answer3_es": "Que cada fila participe necesariamente en toda relación",
+                  "answer4_es": "Que la clave tenga exactamente un componente",
+                  "solution": "1",
+                  "textClarification_es": "<p>En el modelo relacional ningún atributo de la clave primaria puede ser nulo.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Qué restricción establece los límites numéricos de una relación 1:1, 1:N o N:M?",
+                  "answer1_es": "Dominio o valor",
+                  "answer2_es": "Cardinalidad",
+                  "answer3_es": "Integridad de clave",
+                  "answer4_es": "Integridad de entidad relacional",
+                  "solution": "2",
+                  "textClarification_es": "<p>La cardinalidad delimita el número de asociaciones.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Qué restricción delimita el conjunto de valores válidos de un atributo?",
+                  "answer1_es": "Cardinalidad",
+                  "answer2_es": "Participación total",
+                  "answer3_es": "Dominio o valor",
+                  "answer4_es": "Integridad de clave",
+                  "solution": "3",
+                  "textClarification_es": "<p>El dominio especifica los valores admitidos por el atributo.</p>"
+                }
+              },
+              {
+                "order": "21",
+                "q": {
+                  "text_es": "Si la edad debe ser un entero mayor que cero, ¿qué tipo de restricción expresa directamente?",
+                  "answer1_es": "Cardinalidad",
+                  "answer2_es": "Integridad de clave",
+                  "answer3_es": "Dominio o valor",
+                  "answer4_es": "Participación obligatoria",
+                  "solution": "3",
+                  "textClarification_es": "<p>El requisito delimita el conjunto permitido de valores de un atributo concreto.</p>"
+                }
+              },
+              {
+                "order": "22",
+                "q": {
+                  "text_es": "La fecha de fin de un contrato no puede ser anterior a la de inicio. ¿Qué restricción expresa?",
+                  "answer1_es": "Cardinalidad",
+                  "answer2_es": "Regla de negocio o restricción semántica",
+                  "answer3_es": "Integridad de clave",
+                  "answer4_es": "Dominio de un atributo por separado",
+                  "solution": "2",
+                  "textClarification_es": "<p>Compara dos atributos de acuerdo con la lógica del problema.</p>"
+                }
+              },
+              {
+                "order": "23",
+                "q": {
+                  "text_es": "¿Qué caracteriza a las restricciones semánticas o reglas de negocio?",
+                  "answer1_es": "Dependen del contexto y pueden requerir lógica que trasciende cardinalidades o dominios",
+                  "answer2_es": "Se limitan a establecer relaciones 1:1",
+                  "answer3_es": "Definen exclusivamente el tipo de dato físico",
+                  "answer4_es": "Especifican siempre la unicidad de la clave primaria",
+                  "solution": "1",
+                  "textClarification_es": "<p>Capturan lógica específica del dominio del problema.</p>"
+                }
+              },
+              {
+                "order": "24",
+                "q": {
+                  "text_es": "¿Qué afirmación concilia el diseño conceptual con las restricciones semánticas?",
+                  "answer1_es": "No puede representar ninguna restricción de participación",
+                  "answer2_es": "Debe elegir tipos físicos del SGBD para expresar cualquier regla",
+                  "answer3_es": "Debe implementar cada regla en código antes de crear un esquema",
+                  "answer4_es": "Puede expresar reglas de consistencia sin especificar su implementación en un SGBD",
+                  "solution": "4",
+                  "textClarification_es": "<p>Las reglas conceptuales representan requisitos, sin especificar aún mecanismos técnicos concretos.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "926321",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926321",
+          "name": "Simulacro E/R — Fundamentos del modelo entidad-relación",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "8",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Quién publicó el modelo E/R y cuándo?",
+                  "answer1_es": "Peter Chen en 1970",
+                  "answer2_es": "Edgar Codd en 1976",
+                  "answer3_es": "Edgar Codd en 1970",
+                  "answer4_es": "Peter Chen en 1976",
+                  "solution": "4",
+                  "textClarification_es": "<p>Chen presentó en 1976 el modelo entidad-relación. Codd se asocia al modelo relacional.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Cuáles son los tres conceptos básicos del E/R?",
+                  "answer1_es": "Entidad, dominio y atributo",
+                  "answer2_es": "Entidad, relación y cardinalidad",
+                  "answer3_es": "Entidad, relación y atributo",
+                  "answer4_es": "Relación, atributo e identificador",
+                  "solution": "3",
+                  "textClarification_es": "<p>La cardinalidad restringe la asociación. La terna básica se recuerda como ERA.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Qué describe el esquema conceptual E/R?",
+                  "answer1_es": "Tablas, columnas, índices y páginas",
+                  "answer2_es": "Procesos, eventos, estados y transiciones",
+                  "answer3_es": "Datos, asociaciones, significado y restricciones",
+                  "answer4_es": "Consultas, permisos, vistas y transacciones",
+                  "solution": "3",
+                  "textClarification_es": "<p>Representa las reglas del negocio con independencia del gestor de base de datos.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué estructura expresa que COCHE y MOTO son subtipos de VEHÍCULO?",
+                  "answer1_es": "Jerarquía de especialización",
+                  "answer2_es": "Relación identificadora",
+                  "answer3_es": "Atributo compuesto",
+                  "answer4_es": "Dominio enumerado",
+                  "solution": "1",
+                  "textClarification_es": "<p>Especializar baja del tipo general a los subtipos. Generalizar recorre el sentido inverso.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué es una entidad según Métrica v3?",
+                  "answer1_es": "Objeto físico que dispone de una clave natural",
+                  "answer2_es": "Conjunto de valores permitidos para una propiedad",
+                  "answer3_es": "Objeto real o abstracto sobre el que se desea guardar información",
+                  "answer4_es": "Asociación obligatoria entre dos objetos identificados",
+                  "solution": "3",
+                  "textClarification_es": "<p>También pueden modelarse sucesos o conceptos, siempre que sean relevantes para el sistema.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "GATO representa una categoría y Bella es uno de sus miembros. ¿Qué representa Bella?",
+                  "answer1_es": "Un tipo de entidad",
+                  "answer2_es": "El dominio de GATO",
+                  "answer3_es": "Una ocurrencia de GATO",
+                  "answer4_es": "Un identificador necesariamente único",
+                  "solution": "3",
+                  "textClarification_es": "<p>El nombre del tipo es único en el esquema. El nombre propio de un gato puede repetirse.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué caracteriza a una entidad regular?",
+                  "answer1_es": "Sus ocurrencias pueden existir por sí mismas",
+                  "answer2_es": "Su identificador solo admite un atributo",
+                  "answer3_es": "Carece de relaciones obligatorias por definición",
+                  "answer4_es": "Todos sus atributos son obligatorios",
+                  "solution": "1",
+                  "textClarification_es": "<p>La independencia existencial no determina cuántos atributos forman el identificador.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Cómo se dibujan una entidad fuerte y una débil, respectivamente, en la notación clásica de Chen habitual en los temarios?",
+                  "answer1_es": "Rectángulo doble y rectángulo simple",
+                  "answer2_es": "Rectángulo simple y rombo doble",
+                  "answer3_es": "Rectángulo simple y rectángulo doble",
+                  "answer4_es": "Rombo simple y rectángulo doble",
+                  "solution": "3",
+                  "textClarification_es": "<p>El rectángulo representa la entidad. El rombo corresponde a una relación.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "Una línea exige factura, pero tiene código global único propio. ¿Qué dependencia hay respecto a la factura según Métrica v3?",
+                  "answer1_es": "De existencia y de identificación",
+                  "answer2_es": "Solo de existencia",
+                  "answer3_es": "Solo de identificación",
+                  "answer4_es": "Ninguna dependencia",
+                  "solution": "2",
+                  "textClarification_es": "<p>La línea necesita la factura para existir, aunque su código basta para distinguirla.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "Cada factura numera sus líneas desde 1. Sin otro código, ¿qué identifica una línea?",
+                  "answer1_es": "Número de factura y número de línea",
+                  "answer2_es": "Número de línea y cantidad",
+                  "answer3_es": "Número de factura y fecha de factura",
+                  "answer4_es": "Número de línea y precio",
+                  "solution": "1",
+                  "textClarification_es": "<p>La numeración se repite entre facturas y el número de factura se repite entre líneas. Juntos distinguen cada línea.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué distingue un identificador de un atributo descriptivo cualquiera?",
+                  "answer1_es": "Exige que cada componente sea único por separado",
+                  "answer2_es": "Distingue cada ocurrencia mediante un valor o combinación única y completa",
+                  "answer3_es": "Admite nulos si los valores conocidos son únicos",
+                  "answer4_es": "Debe ser un único atributo numérico",
+                  "solution": "2",
+                  "textClarification_es": "<p>La unicidad se exige al conjunto. Ningún componente del identificador puede quedar sin valor.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "Si DNI y código interno son obligatorios y cada uno identifica por sí solo al cliente, ¿cuántos identificadores mínimos hay entre esos campos?",
+                  "answer1_es": "Dos individuales",
+                  "answer2_es": "Uno compuesto",
+                  "answer3_es": "Tres contando la pareja",
+                  "answer4_es": "Solo el elegido como principal",
+                  "solution": "1",
+                  "textClarification_es": "<p>Cada uno basta por sí mismo. La pareja añade información redundante y pierde minimalidad.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "Una persona puede registrar cero o un teléfono. ¿Cómo se clasifica ese atributo?",
+                  "answer1_es": "Opcional y univaluado",
+                  "answer2_es": "Obligatorio y univaluado",
+                  "answer3_es": "Opcional y multivaluado",
+                  "answer4_es": "Obligatorio y multivaluado",
+                  "solution": "1",
+                  "textClarification_es": "<p>El cero permite ausencia y el máximo uno impide registrar varios valores.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "Cada persona debe registrar uno o más idiomas. ¿Cómo se clasifica Idiomas?",
+                  "answer1_es": "Opcional y multivaluado",
+                  "answer2_es": "Obligatorio y univaluado",
+                  "answer3_es": "Derivado y opcional",
+                  "answer4_es": "Obligatorio y multivaluado",
+                  "solution": "4",
+                  "textClarification_es": "<p>El mínimo uno exige presencia. El máximo múltiple permite una colección.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "Cada socio registra una sola dirección, dividida en calle, piso y puerta. ¿Cómo se clasifica?",
+                  "answer1_es": "Simple y multivaluada",
+                  "answer2_es": "Compuesta y multivaluada",
+                  "answer3_es": "Simple y univaluada",
+                  "answer4_es": "Compuesta y univaluada",
+                  "solution": "4",
+                  "textClarification_es": "<p>La estructura interna y el número de direcciones son independientes.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "Se guardan varios teléfonos sin descomponer cada número. ¿Cómo se clasifican sus valores y su multiplicidad?",
+                  "answer1_es": "Compuestos y univaluado",
+                  "answer2_es": "Simples y multivaluado",
+                  "answer3_es": "Simples y univaluado",
+                  "answer4_es": "Compuestos y multivaluado",
+                  "solution": "2",
+                  "textClarification_es": "<p>Cada número se trata como una unidad, aunque haya varios para una persona.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿Cómo se dibuja en Chen la edad calculada a partir del nacimiento y la fecha actual?",
+                  "answer1_es": "Elipse doble",
+                  "answer2_es": "Elipse discontinua",
+                  "answer3_es": "Rectángulo doble",
+                  "answer4_es": "Rombo discontinuo",
+                  "solution": "2",
+                  "textClarification_es": "<p>Es un atributo derivado. Una elipse simple representa un atributo ordinario y una doble, uno multivaluado.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Qué representa el conjunto gasolina, diésel, eléctrico e híbrido si son los únicos motores admitidos?",
+                  "answer1_es": "Valor actual del atributo Motor",
+                  "answer2_es": "Identificador alternativo de COCHE",
+                  "answer3_es": "Atributo multivaluado de COCHE",
+                  "answer4_es": "Dominio del atributo Motor",
+                  "solution": "4",
+                  "textClarification_es": "<p>El dominio limita los valores permitidos. Un coche puede elegir un único valor de esa lista.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "Kilómetros admite enteros de 0 a 500000 inclusive. ¿Qué afirmación es correcta?",
+                  "answer1_es": "Cero equivale a dato desconocido",
+                  "answer2_es": "Todo entero positivo pertenece al dominio",
+                  "answer3_es": "Cero es un valor válido distinto de NULL",
+                  "answer4_es": "NULL indica que el kilometraje es cero",
+                  "solution": "3",
+                  "textClarification_es": "<p>El intervalo incluye el cero y excluye 500001. NULL expresa ausencia de valor determinado si se permite.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "En ALUMNO cursa ASIGNATURA, hay una nota final por pareja. ¿Dónde se sitúa Nota en el E/R?",
+                  "answer1_es": "En ALUMNO únicamente",
+                  "answer2_es": "En ASIGNATURA únicamente",
+                  "answer3_es": "En el dominio del identificador de ALUMNO",
+                  "answer4_es": "En la relación CURSA",
+                  "solution": "4",
+                  "textClarification_es": "<p>La nota depende simultáneamente del alumno y de la asignatura. La asociación se dibuja con un rombo.</p>"
+                }
+              },
+              {
+                "order": "21",
+                "q": {
+                  "text_es": "Cada cliente posee de uno a muchos coches y cada coche tiene cero o un cliente. ¿Cuál es la cardinalidad máxima CLIENTE a COCHE?",
+                  "answer1_es": "1 a 1",
+                  "answer2_es": "M a N",
+                  "answer3_es": "N a 1",
+                  "answer4_es": "1 a N",
+                  "solution": "4",
+                  "textClarification_es": "<p>Un cliente se asocia con muchos coches, pero cada coche se asocia como máximo con un cliente.</p>"
+                }
+              },
+              {
+                "order": "22",
+                "q": {
+                  "text_es": "CLIENTE participa (1,N) y COCHE (0,1), con límites propios de cada tipo. ¿Qué participación tiene cada uno?",
+                  "answer1_es": "Cliente parcial y coche total",
+                  "answer2_es": "Cliente total y coche parcial",
+                  "answer3_es": "Ambos total",
+                  "answer4_es": "Ambos parcial",
+                  "solution": "2",
+                  "textClarification_es": "<p>El mínimo 1 obliga a cada cliente a participar. El mínimo 0 permite coches sin propietario.</p>"
+                }
+              },
+              {
+                "order": "23",
+                "q": {
+                  "text_es": "Cada autor puede escribir varios libros y cada libro admitir varios autores. ¿Qué tipo de asociación resulta?",
+                  "answer1_es": "1 a N",
+                  "answer2_es": "M a N",
+                  "answer3_es": "N a 1",
+                  "answer4_es": "1 a 1",
+                  "solution": "2",
+                  "textClarification_es": "<p>Hay pluralidad en ambos sentidos. Si los dos máximos fueran uno sería 1 a 1.</p>"
+                }
+              },
+              {
+                "order": "24",
+                "q": {
+                  "text_es": "En Métrica v3 estructurada, ¿qué tareas elaboran el modelo conceptual detallado y el físico, respectivamente?",
+                  "answer1_es": "ASI 6.1 y DSI 6.1",
+                  "answer2_es": "DSI 6.1 y ASI 6.1",
+                  "answer3_es": "ASI 6.1 y ASI 6.2",
+                  "answer4_es": "DSI 6.1 y DSI 6.2",
+                  "solution": "1",
+                  "textClarification_es": "<p>El análisis desarrolla el modelo conceptual y lógico. El diseño físico adapta la estructura al gestor concreto.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "926322",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926322",
+          "name": "Simulacro E/R — Metodología conceptual (11 pasos)",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "9",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué actividad inicia los 11 pasos de la metodología conceptual?",
+                  "answer1_es": "Identificar atributos clave",
+                  "answer2_es": "Recopilar información y especificar requisitos",
+                  "answer3_es": "Determinar dominios",
+                  "answer4_es": "Validar el modelo",
+                  "solution": "2",
+                  "textClarification_es": "<p>Primero se comprende el universo que se quiere representar y las necesidades presentes y previstas.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué se identifica y nombra en el paso 2?",
+                  "answer1_es": "Relaciones",
+                  "answer2_es": "Atributos",
+                  "answer3_es": "Entidades",
+                  "answer4_es": "Dominios",
+                  "solution": "3",
+                  "textClarification_es": "<p>Se identifican los objetos relevantes con existencia propia.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 3?",
+                  "answer1_es": "Identificar y nombrar relaciones",
+                  "answer2_es": "Identificar atributos",
+                  "answer3_es": "Identificar entidades débiles",
+                  "answer4_es": "Determinar claves",
+                  "solution": "1",
+                  "textClarification_es": "<p>Las asociaciones se identifican y se nombran generalmente con verbos o expresiones verbales.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 4?",
+                  "answer1_es": "Determinar dominios",
+                  "answer2_es": "Identificar y nombrar atributos",
+                  "answer3_es": "Validar requisitos con usuarios",
+                  "answer4_es": "Determinar claves",
+                  "solution": "2",
+                  "textClarification_es": "<p>Se identifican las propiedades de los elementos del modelo.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 5?",
+                  "answer1_es": "Elegir la clave principal",
+                  "answer2_es": "Determinar los dominios de los atributos",
+                  "answer3_es": "Identificar generalizaciones",
+                  "answer4_es": "Validar el modelo",
+                  "solution": "2",
+                  "textClarification_es": "<p>Se fijan valores permitidos, tipo de datos y rango.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 6?",
+                  "answer1_es": "Determinar claves candidatas, principal y alternativas",
+                  "answer2_es": "Identificar las entidades débiles",
+                  "answer3_es": "Recopilar información",
+                  "answer4_es": "Documentar el modelo",
+                  "solution": "1",
+                  "textClarification_es": "<p>Se identifican las claves posibles y se elige una principal; las demás pueden ser alternativas.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 7?",
+                  "answer1_es": "Determinar dominios",
+                  "answer2_es": "Identificar entidades fuertes y débiles",
+                  "answer3_es": "Validar con el usuario",
+                  "answer4_es": "Identificar generalizaciones y especializaciones",
+                  "solution": "4",
+                  "textClarification_es": "<p>Se organizan tipos y subtipos según sus propiedades comunes y específicas.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 8?",
+                  "answer1_es": "Identificar claves alternativas",
+                  "answer2_es": "Validar con usuarios",
+                  "answer3_es": "Elegir los tipos de datos",
+                  "answer4_es": "Identificar entidades débiles y sus relaciones identificadoras",
+                  "solution": "4",
+                  "textClarification_es": "<p>Hay que determinar las dependencias de identificación que contempla esta guía.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 9?",
+                  "answer1_es": "Revisar el modelo con los usuarios",
+                  "answer2_es": "Generar documentación",
+                  "answer3_es": "Validar internamente el modelo conceptual",
+                  "answer4_es": "Determinar atributos",
+                  "solution": "3",
+                  "textClarification_es": "<p>El diseñador revisa el modelo antes de presentárselo a los usuarios.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 10?",
+                  "answer1_es": "Validar internamente el modelo",
+                  "answer2_es": "Recopilar requisitos iniciales",
+                  "answer3_es": "Repasar el modelo conceptual con los usuarios",
+                  "answer4_es": "Generar el diccionario de datos",
+                  "solution": "3",
+                  "textClarification_es": "<p>Los usuarios deben comprenderlo y confirmar que cubre sus necesidades; si no, se revisa.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué actividad completa la secuencia de 11 pasos?",
+                  "answer1_es": "Generar documentación",
+                  "answer2_es": "Repasar con los usuarios",
+                  "answer3_es": "Definir dominios",
+                  "answer4_es": "Identificar relaciones",
+                  "solution": "1",
+                  "textClarification_es": "<p>La información del modelo queda documentada en el diccionario de datos.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Cómo debe aplicarse esta metodología de 11 pasos?",
+                  "answer1_es": "De forma adaptable e iterativa",
+                  "answer2_es": "De forma rígida e irreversible",
+                  "answer3_es": "En orden inverso obligatorio",
+                  "answer4_es": "Solo tras crear el esquema físico",
+                  "solution": "1",
+                  "textClarification_es": "<p>Es una guía propuesta: pueden revisarse decisiones anteriores cuando aparecen nuevos requisitos.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Qué patrón de nombre es apropiado para una relación entre ALUMNO y CURSO?",
+                  "answer1_es": "Alumno_ID",
+                  "answer2_es": "CURSA",
+                  "answer3_es": "FechaNacimiento",
+                  "answer4_es": "CHAR(10)",
+                  "solution": "2",
+                  "textClarification_es": "<p>La relación expresa una asociación mediante un verbo o expresión verbal.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿En qué paso se decide que un atributo Edad admite enteros entre 0 y 120?",
+                  "answer1_es": "4, identificar atributos",
+                  "answer2_es": "6, determinar claves",
+                  "answer3_es": "8, identificar entidades débiles",
+                  "answer4_es": "5, determinar dominios",
+                  "solution": "4",
+                  "textClarification_es": "<p>El dominio define los valores válidos, el tipo y el rango.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "Si DNI y Código son identificadores mínimos independientes y se elige DNI, ¿qué papel tiene Código?",
+                  "answer1_es": "Atributo derivado",
+                  "answer2_es": "Clave principal adicional",
+                  "answer3_es": "Clave alternativa",
+                  "answer4_es": "Entidad débil",
+                  "solution": "3",
+                  "textClarification_es": "<p>Cada clave candidata identifica unívocamente y es mínima. La candidata no elegida es alternativa.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Dónde se sitúan los identificadores y descriptores comunes de VENDEDOR y MECÁNICO al generalizar?",
+                  "answer1_es": "Solo en VENDEDOR",
+                  "answer2_es": "En ambos subtipos por separado obligatoriamente",
+                  "answer3_es": "En una relación ternaria",
+                  "answer4_es": "En el supertipo EMPLEADO",
+                  "solution": "4",
+                  "textClarification_es": "<p>El supertipo reúne las propiedades comunes; los subtipos tienen sus características específicas.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "Si NºLínea se repite en distintas facturas, ¿qué debe documentarse para identificar LÍNEA_FACTURA?",
+                  "answer1_es": "Solo NºLínea como identificador único",
+                  "answer2_es": "La relación identificadora con FACTURA y el identificador compuesto",
+                  "answer3_es": "Una relación entre líneas sin factura",
+                  "answer4_es": "Solo el dominio de NºLínea",
+                  "solution": "2",
+                  "textClarification_es": "<p>La combinación NºFactura y NºLínea distingue las ocurrencias; existe dependencia de identificación.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Dónde queda definida la información recopilada según el paso 11?",
+                  "answer1_es": "En el diccionario de datos",
+                  "answer2_es": "Únicamente en el diagrama E/R",
+                  "answer3_es": "Solo en el esquema físico",
+                  "answer4_es": "Exclusivamente en el catálogo de requisitos",
+                  "solution": "1",
+                  "textClarification_es": "<p>El diccionario reúne las descripciones y demás documentación relevante del modelo.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Qué conjunto de documentos puede incluir el diccionario de datos?",
+                  "answer1_es": "Solo entidades y relaciones sin atributos",
+                  "answer2_es": "Exclusivamente índices y ficheros físicos",
+                  "answer3_es": "Modelo gráfico, esquema, requisitos, problema, elementos y dominios",
+                  "answer4_es": "Solo los diagramas de flujo y sus reglas",
+                  "solution": "3",
+                  "textClarification_es": "<p>También puede incluir documentación adicional pertinente y diagramas de flujo de datos.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Qué papel tiene un DFD en esta metodología de diseño conceptual?",
+                  "answer1_es": "Es obligatorio para definir todos los dominios",
+                  "answer2_es": "Sustituye siempre al modelo E/R",
+                  "answer3_es": "Determina las claves candidatas automáticamente",
+                  "answer4_es": "Es opcional y aporta una visión funcional",
+                  "solution": "4",
+                  "textClarification_es": "<p>El DFD complementa al modelo E/R documentando flujos y procesos, pero no es obligatorio.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "926323",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926323",
+          "name": "Simulacro TAI 2 — Construcción del modelo conceptual",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "10",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Cuál es la secuencia correcta de los cuatro primeros pasos?",
+                  "answer1_es": "Información, relaciones, entidades, atributos",
+                  "answer2_es": "Información, entidades, relaciones, atributos",
+                  "answer3_es": "Entidades, información, atributos, relaciones",
+                  "answer4_es": "Información, atributos, entidades, relaciones",
+                  "solution": "2",
+                  "textClarification_es": "<p>Tras recopilar información se identifican entidades, luego relaciones y después atributos.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué paso debe aparecer inmediatamente antes de determinar las claves en la secuencia propuesta?",
+                  "answer1_es": "Identificar entidades débiles",
+                  "answer2_es": "Identificar generalizaciones",
+                  "answer3_es": "Identificar atributos",
+                  "answer4_es": "Determinar dominios",
+                  "solution": "4",
+                  "textClarification_es": "<p>Los dominios se determinan en el paso 5 y las claves en el 6.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuál es el orden correcto de los pasos 7 a 9?",
+                  "answer1_es": "Jerarquías, entidades débiles, validación interna",
+                  "answer2_es": "Entidades débiles, jerarquías, validación interna",
+                  "answer3_es": "Jerarquías, validación interna, entidades débiles",
+                  "answer4_es": "Validación interna, entidades débiles, jerarquías",
+                  "solution": "1",
+                  "textClarification_es": "<p>Las jerarquías son el paso 7; entidades débiles, el 8; validación interna, el 9.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué actividad se sitúa entre la validación interna y la documentación final?",
+                  "answer1_es": "Determinar claves alternativas",
+                  "answer2_es": "Definir dominios",
+                  "answer3_es": "Revisar el modelo con los usuarios",
+                  "answer4_es": "Identificar relaciones",
+                  "solution": "3",
+                  "textClarification_es": "<p>La revisión con usuarios es el paso 10, entre la validación y la documentación.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "En una entrevista, el usuario explica qué datos consulta hoy y cuáles podría necesitar en el futuro. ¿A qué actividad corresponde?",
+                  "answer1_es": "Validación interna",
+                  "answer2_es": "Recopilación de información",
+                  "answer3_es": "Identificación de atributos",
+                  "answer4_es": "Generación de documentación",
+                  "solution": "2",
+                  "textClarification_es": "<p>La recopilación considera los datos actuales, necesidades y previsiones; alimenta la especificación de requisitos.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "Una academia necesita registrar cursos, profesores y matrículas. Si MATRICULA tiene identidad propia, ¿qué decisión corresponde al paso 2?",
+                  "answer1_es": "Precisar las restricciones de los códigos",
+                  "answer2_es": "Elegir un verbo para cada asociación",
+                  "answer3_es": "Determinar los dominios de las fechas",
+                  "answer4_es": "Reconocer los tres objetos como entidades y nombrarlos",
+                  "solution": "4",
+                  "textClarification_es": "<p>El paso 2 identifica los objetos relevantes con existencia propia y les asigna nombre.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué tarea diferencia especialmente al paso 3 del paso 2?",
+                  "answer1_es": "Seleccionar expresiones verbales para nombrar asociaciones",
+                  "answer2_es": "Escoger identificadores mínimos para ocurrencias",
+                  "answer3_es": "Asignar nombres a propiedades de los objetos",
+                  "answer4_es": "Definir los valores válidos de cada propiedad",
+                  "solution": "1",
+                  "textClarification_es": "<p>El paso 3 identifica y nombra asociaciones entre entidades; suele emplear verbos.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "Se incorpora a PROYECTO una propiedad FechaFin sin establecer todavía sus valores admisibles. ¿Qué paso se está realizando?",
+                  "answer1_es": "Determinar dominios",
+                  "answer2_es": "Identificar relaciones",
+                  "answer3_es": "Identificar atributos",
+                  "answer4_es": "Detectar entidades débiles",
+                  "solution": "3",
+                  "textClarification_es": "<p>Reconocer una propiedad pertenece al paso 4; sus restricciones se deciden en el 5.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "Al definir la propiedad Estado, se admiten exclusivamente pendiente, activo y cerrado. ¿Qué se ha definido?",
+                  "answer1_es": "Una clave alternativa",
+                  "answer2_es": "Un dominio enumerado",
+                  "answer3_es": "Un subtipo",
+                  "answer4_es": "Un catálogo de requisitos completo",
+                  "solution": "2",
+                  "textClarification_es": "<p>El dominio puede expresarse como conjunto discreto de valores permitidos, además de rangos u otros tipos.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Cuál es la razón para que una combinación de atributos sea descartada como clave candidata si uno de sus componentes ya identifica por sí solo?",
+                  "answer1_es": "Incumple la minimalidad",
+                  "answer2_es": "Incumple el tipo de datos",
+                  "answer3_es": "Incumple la obligatoriedad de las relaciones",
+                  "answer4_es": "Incumple la dependencia existencial",
+                  "solution": "1",
+                  "textClarification_es": "<p>Una candidata es mínima: si sobra un componente, la combinación es una superclave no mínima.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué se debe hacer con los restantes identificadores candidatos después de seleccionar la clave principal?",
+                  "answer1_es": "Convertirlos en atributos derivados",
+                  "answer2_es": "Utilizarlos como dominios",
+                  "answer3_es": "Trasladarlos a entidades débiles",
+                  "answer4_es": "Considerarlos claves alternativas cuando proceda",
+                  "solution": "4",
+                  "textClarification_es": "<p>Las candidatas no seleccionadas como principal son las alternativas según la terminología del temario.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Cómo se denomina la operación que reúne los tipos PROFESOR y ALUMNO en el tipo común PERSONA?",
+                  "answer1_es": "Especialización",
+                  "answer2_es": "Identificación",
+                  "answer3_es": "Generalización",
+                  "answer4_es": "Determinación del dominio",
+                  "solution": "3",
+                  "textClarification_es": "<p>Generalización obtiene un concepto de nivel superior a partir de tipos más específicos.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "Se parte de VEHICULO y se definen TURISMO y FURGONETA con propiedades específicas. ¿Qué operación se realiza?",
+                  "answer1_es": "Generalización",
+                  "answer2_es": "Especialización",
+                  "answer3_es": "Validación",
+                  "answer4_es": "Identificación de una clave",
+                  "solution": "2",
+                  "textClarification_es": "<p>Especializar descompone un tipo general en tipos más específicos.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "Si PERSONA tiene nombre y DNI, y PROFESOR incorpora especialidad, ¿qué ubicación es coherente con la jerarquía?",
+                  "answer1_es": "Nombre y DNI en PERSONA; especialidad en PROFESOR",
+                  "answer2_es": "Nombre y especialidad en PERSONA; DNI en PROFESOR",
+                  "answer3_es": "DNI y especialidad en PERSONA; nombre en PROFESOR",
+                  "answer4_es": "Todos los atributos exclusivamente en PROFESOR",
+                  "solution": "1",
+                  "textClarification_es": "<p>Los atributos comunes se colocan en el supertipo y los específicos en el subtipo.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "En una reserva, el número de asiento solo es único dentro de cada viaje. ¿Qué dato adicional permite identificar cada asignación?",
+                  "answer1_es": "La fecha de alta del usuario",
+                  "answer2_es": "El dominio numérico del asiento",
+                  "answer3_es": "El nombre del viajero",
+                  "answer4_es": "El identificador del viaje",
+                  "solution": "4",
+                  "textClarification_es": "<p>La clave compuesta por identificador del viaje y número de asiento distingue la asignación; existe dependencia de identificación.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Qué necesita comprobar el diseñador antes de presentar el modelo conceptual al usuario?",
+                  "answer1_es": "Que el diccionario incluya obligatoriamente un DFD",
+                  "answer2_es": "Que el SGBD tenga todos sus índices creados",
+                  "answer3_es": "Que el modelo conceptual satisfaga los requisitos recopilados",
+                  "answer4_es": "Que todos los atributos sean claves alternativas",
+                  "solution": "3",
+                  "textClarification_es": "<p>La validación interna contrasta el modelo con los requisitos antes de la revisión con usuarios.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "Al presentar el modelo, un usuario indica que no comprende una relación. ¿Qué procede según la metodología?",
+                  "answer1_es": "Finalizar el esquema y excluir su observación",
+                  "answer2_es": "Revisar el modelo para mejorar su comprensión",
+                  "answer3_es": "Esperar a la implantación física",
+                  "answer4_es": "Eliminar automáticamente todas las relaciones",
+                  "solution": "2",
+                  "textClarification_es": "<p>Si los usuarios no comprenden el modelo o no cubre sus necesidades, debe revisarse.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Cuál de estos documentos del diccionario recoge las necesidades que el sistema debe satisfacer?",
+                  "answer1_es": "Catálogo de requisitos",
+                  "answer2_es": "Dominio de atributos",
+                  "answer3_es": "Descripción del esquema gráfico",
+                  "answer4_es": "Reglas de construcción del DFD",
+                  "solution": "1",
+                  "textClarification_es": "<p>El catálogo documenta los requisitos; los dominios restringen valores y el DFD describe flujos.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Qué documento describe las características y el significado de entidades, relaciones y atributos?",
+                  "answer1_es": "Catálogo de índices",
+                  "answer2_es": "Plan físico de almacenamiento",
+                  "answer3_es": "Registro de ejecución de consultas",
+                  "answer4_es": "Descripción de los elementos del modelo",
+                  "solution": "4",
+                  "textClarification_es": "<p>El diccionario puede contener la descripción de cada elemento conceptual, además de sus dominios y otros documentos.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Qué afirmación diferencia adecuadamente el DFD y el modelo E/R dentro de esta guía?",
+                  "answer1_es": "Ambos se exigen siempre para elegir claves",
+                  "answer2_es": "El DFD sustituye al esquema conceptual",
+                  "answer3_es": "El DFD complementa al E/R con una perspectiva funcional",
+                  "answer4_es": "El E/R describe únicamente flujos de procesos",
+                  "solution": "3",
+                  "textClarification_es": "<p>El DFD representa flujos de datos y procesos; el E/R expresa la estructura conceptual de datos. El DFD es opcional.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

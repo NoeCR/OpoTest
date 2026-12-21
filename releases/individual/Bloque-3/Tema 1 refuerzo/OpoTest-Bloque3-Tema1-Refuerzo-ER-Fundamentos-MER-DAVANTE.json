@@ -1,0 +1,374 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926321"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926321",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926321",
+          "name": "Simulacro E/R — Fundamentos del modelo entidad-relación",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "8",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Quién publicó el modelo E/R y cuándo?",
+                  "answer1_es": "Peter Chen en 1970",
+                  "answer2_es": "Edgar Codd en 1976",
+                  "answer3_es": "Edgar Codd en 1970",
+                  "answer4_es": "Peter Chen en 1976",
+                  "solution": "4",
+                  "textClarification_es": "<p>Chen presentó en 1976 el modelo entidad-relación. Codd se asocia al modelo relacional.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Cuáles son los tres conceptos básicos del E/R?",
+                  "answer1_es": "Entidad, dominio y atributo",
+                  "answer2_es": "Entidad, relación y cardinalidad",
+                  "answer3_es": "Entidad, relación y atributo",
+                  "answer4_es": "Relación, atributo e identificador",
+                  "solution": "3",
+                  "textClarification_es": "<p>La cardinalidad restringe la asociación. La terna básica se recuerda como ERA.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Qué describe el esquema conceptual E/R?",
+                  "answer1_es": "Tablas, columnas, índices y páginas",
+                  "answer2_es": "Procesos, eventos, estados y transiciones",
+                  "answer3_es": "Datos, asociaciones, significado y restricciones",
+                  "answer4_es": "Consultas, permisos, vistas y transacciones",
+                  "solution": "3",
+                  "textClarification_es": "<p>Representa las reglas del negocio con independencia del gestor de base de datos.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué estructura expresa que COCHE y MOTO son subtipos de VEHÍCULO?",
+                  "answer1_es": "Jerarquía de especialización",
+                  "answer2_es": "Relación identificadora",
+                  "answer3_es": "Atributo compuesto",
+                  "answer4_es": "Dominio enumerado",
+                  "solution": "1",
+                  "textClarification_es": "<p>Especializar baja del tipo general a los subtipos. Generalizar recorre el sentido inverso.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué es una entidad según Métrica v3?",
+                  "answer1_es": "Objeto físico que dispone de una clave natural",
+                  "answer2_es": "Conjunto de valores permitidos para una propiedad",
+                  "answer3_es": "Objeto real o abstracto sobre el que se desea guardar información",
+                  "answer4_es": "Asociación obligatoria entre dos objetos identificados",
+                  "solution": "3",
+                  "textClarification_es": "<p>También pueden modelarse sucesos o conceptos, siempre que sean relevantes para el sistema.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "GATO representa una categoría y Bella es uno de sus miembros. ¿Qué representa Bella?",
+                  "answer1_es": "Un tipo de entidad",
+                  "answer2_es": "El dominio de GATO",
+                  "answer3_es": "Una ocurrencia de GATO",
+                  "answer4_es": "Un identificador necesariamente único",
+                  "solution": "3",
+                  "textClarification_es": "<p>El nombre del tipo es único en el esquema. El nombre propio de un gato puede repetirse.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué caracteriza a una entidad regular?",
+                  "answer1_es": "Sus ocurrencias pueden existir por sí mismas",
+                  "answer2_es": "Su identificador solo admite un atributo",
+                  "answer3_es": "Carece de relaciones obligatorias por definición",
+                  "answer4_es": "Todos sus atributos son obligatorios",
+                  "solution": "1",
+                  "textClarification_es": "<p>La independencia existencial no determina cuántos atributos forman el identificador.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Cómo se dibujan una entidad fuerte y una débil, respectivamente, en la notación clásica de Chen habitual en los temarios?",
+                  "answer1_es": "Rectángulo doble y rectángulo simple",
+                  "answer2_es": "Rectángulo simple y rombo doble",
+                  "answer3_es": "Rectángulo simple y rectángulo doble",
+                  "answer4_es": "Rombo simple y rectángulo doble",
+                  "solution": "3",
+                  "textClarification_es": "<p>El rectángulo representa la entidad. El rombo corresponde a una relación.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "Una línea exige factura, pero tiene código global único propio. ¿Qué dependencia hay respecto a la factura según Métrica v3?",
+                  "answer1_es": "De existencia y de identificación",
+                  "answer2_es": "Solo de existencia",
+                  "answer3_es": "Solo de identificación",
+                  "answer4_es": "Ninguna dependencia",
+                  "solution": "2",
+                  "textClarification_es": "<p>La línea necesita la factura para existir, aunque su código basta para distinguirla.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "Cada factura numera sus líneas desde 1. Sin otro código, ¿qué identifica una línea?",
+                  "answer1_es": "Número de factura y número de línea",
+                  "answer2_es": "Número de línea y cantidad",
+                  "answer3_es": "Número de factura y fecha de factura",
+                  "answer4_es": "Número de línea y precio",
+                  "solution": "1",
+                  "textClarification_es": "<p>La numeración se repite entre facturas y el número de factura se repite entre líneas. Juntos distinguen cada línea.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué distingue un identificador de un atributo descriptivo cualquiera?",
+                  "answer1_es": "Exige que cada componente sea único por separado",
+                  "answer2_es": "Distingue cada ocurrencia mediante un valor o combinación única y completa",
+                  "answer3_es": "Admite nulos si los valores conocidos son únicos",
+                  "answer4_es": "Debe ser un único atributo numérico",
+                  "solution": "2",
+                  "textClarification_es": "<p>La unicidad se exige al conjunto. Ningún componente del identificador puede quedar sin valor.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "Si DNI y código interno son obligatorios y cada uno identifica por sí solo al cliente, ¿cuántos identificadores mínimos hay entre esos campos?",
+                  "answer1_es": "Dos individuales",
+                  "answer2_es": "Uno compuesto",
+                  "answer3_es": "Tres contando la pareja",
+                  "answer4_es": "Solo el elegido como principal",
+                  "solution": "1",
+                  "textClarification_es": "<p>Cada uno basta por sí mismo. La pareja añade información redundante y pierde minimalidad.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "Una persona puede registrar cero o un teléfono. ¿Cómo se clasifica ese atributo?",
+                  "answer1_es": "Opcional y univaluado",
+                  "answer2_es": "Obligatorio y univaluado",
+                  "answer3_es": "Opcional y multivaluado",
+                  "answer4_es": "Obligatorio y multivaluado",
+                  "solution": "1",
+                  "textClarification_es": "<p>El cero permite ausencia y el máximo uno impide registrar varios valores.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "Cada persona debe registrar uno o más idiomas. ¿Cómo se clasifica Idiomas?",
+                  "answer1_es": "Opcional y multivaluado",
+                  "answer2_es": "Obligatorio y univaluado",
+                  "answer3_es": "Derivado y opcional",
+                  "answer4_es": "Obligatorio y multivaluado",
+                  "solution": "4",
+                  "textClarification_es": "<p>El mínimo uno exige presencia. El máximo múltiple permite una colección.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "Cada socio registra una sola dirección, dividida en calle, piso y puerta. ¿Cómo se clasifica?",
+                  "answer1_es": "Simple y multivaluada",
+                  "answer2_es": "Compuesta y multivaluada",
+                  "answer3_es": "Simple y univaluada",
+                  "answer4_es": "Compuesta y univaluada",
+                  "solution": "4",
+                  "textClarification_es": "<p>La estructura interna y el número de direcciones son independientes.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "Se guardan varios teléfonos sin descomponer cada número. ¿Cómo se clasifican sus valores y su multiplicidad?",
+                  "answer1_es": "Compuestos y univaluado",
+                  "answer2_es": "Simples y multivaluado",
+                  "answer3_es": "Simples y univaluado",
+                  "answer4_es": "Compuestos y multivaluado",
+                  "solution": "2",
+                  "textClarification_es": "<p>Cada número se trata como una unidad, aunque haya varios para una persona.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿Cómo se dibuja en Chen la edad calculada a partir del nacimiento y la fecha actual?",
+                  "answer1_es": "Elipse doble",
+                  "answer2_es": "Elipse discontinua",
+                  "answer3_es": "Rectángulo doble",
+                  "answer4_es": "Rombo discontinuo",
+                  "solution": "2",
+                  "textClarification_es": "<p>Es un atributo derivado. Una elipse simple representa un atributo ordinario y una doble, uno multivaluado.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Qué representa el conjunto gasolina, diésel, eléctrico e híbrido si son los únicos motores admitidos?",
+                  "answer1_es": "Valor actual del atributo Motor",
+                  "answer2_es": "Identificador alternativo de COCHE",
+                  "answer3_es": "Atributo multivaluado de COCHE",
+                  "answer4_es": "Dominio del atributo Motor",
+                  "solution": "4",
+                  "textClarification_es": "<p>El dominio limita los valores permitidos. Un coche puede elegir un único valor de esa lista.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "Kilómetros admite enteros de 0 a 500000 inclusive. ¿Qué afirmación es correcta?",
+                  "answer1_es": "Cero equivale a dato desconocido",
+                  "answer2_es": "Todo entero positivo pertenece al dominio",
+                  "answer3_es": "Cero es un valor válido distinto de NULL",
+                  "answer4_es": "NULL indica que el kilometraje es cero",
+                  "solution": "3",
+                  "textClarification_es": "<p>El intervalo incluye el cero y excluye 500001. NULL expresa ausencia de valor determinado si se permite.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "En ALUMNO cursa ASIGNATURA, hay una nota final por pareja. ¿Dónde se sitúa Nota en el E/R?",
+                  "answer1_es": "En ALUMNO únicamente",
+                  "answer2_es": "En ASIGNATURA únicamente",
+                  "answer3_es": "En el dominio del identificador de ALUMNO",
+                  "answer4_es": "En la relación CURSA",
+                  "solution": "4",
+                  "textClarification_es": "<p>La nota depende simultáneamente del alumno y de la asignatura. La asociación se dibuja con un rombo.</p>"
+                }
+              },
+              {
+                "order": "21",
+                "q": {
+                  "text_es": "Cada cliente posee de uno a muchos coches y cada coche tiene cero o un cliente. ¿Cuál es la cardinalidad máxima CLIENTE a COCHE?",
+                  "answer1_es": "1 a 1",
+                  "answer2_es": "M a N",
+                  "answer3_es": "N a 1",
+                  "answer4_es": "1 a N",
+                  "solution": "4",
+                  "textClarification_es": "<p>Un cliente se asocia con muchos coches, pero cada coche se asocia como máximo con un cliente.</p>"
+                }
+              },
+              {
+                "order": "22",
+                "q": {
+                  "text_es": "CLIENTE participa (1,N) y COCHE (0,1), con límites propios de cada tipo. ¿Qué participación tiene cada uno?",
+                  "answer1_es": "Cliente parcial y coche total",
+                  "answer2_es": "Cliente total y coche parcial",
+                  "answer3_es": "Ambos total",
+                  "answer4_es": "Ambos parcial",
+                  "solution": "2",
+                  "textClarification_es": "<p>El mínimo 1 obliga a cada cliente a participar. El mínimo 0 permite coches sin propietario.</p>"
+                }
+              },
+              {
+                "order": "23",
+                "q": {
+                  "text_es": "Cada autor puede escribir varios libros y cada libro admitir varios autores. ¿Qué tipo de asociación resulta?",
+                  "answer1_es": "1 a N",
+                  "answer2_es": "M a N",
+                  "answer3_es": "N a 1",
+                  "answer4_es": "1 a 1",
+                  "solution": "2",
+                  "textClarification_es": "<p>Hay pluralidad en ambos sentidos. Si los dos máximos fueran uno sería 1 a 1.</p>"
+                }
+              },
+              {
+                "order": "24",
+                "q": {
+                  "text_es": "En Métrica v3 estructurada, ¿qué tareas elaboran el modelo conceptual detallado y el físico, respectivamente?",
+                  "answer1_es": "ASI 6.1 y DSI 6.1",
+                  "answer2_es": "DSI 6.1 y ASI 6.1",
+                  "answer3_es": "ASI 6.1 y ASI 6.2",
+                  "answer4_es": "DSI 6.1 y DSI 6.2",
+                  "solution": "1",
+                  "textClarification_es": "<p>El análisis desarrolla el modelo conceptual y lógico. El diseño físico adapta la estructura al gestor concreto.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

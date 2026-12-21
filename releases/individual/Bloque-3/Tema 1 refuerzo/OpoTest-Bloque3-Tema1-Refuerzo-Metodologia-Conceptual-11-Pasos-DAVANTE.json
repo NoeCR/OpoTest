@@ -1,0 +1,326 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926322"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926322",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926322",
+          "name": "Simulacro E/R — Metodología conceptual (11 pasos)",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "9",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué actividad inicia los 11 pasos de la metodología conceptual?",
+                  "answer1_es": "Identificar atributos clave",
+                  "answer2_es": "Recopilar información y especificar requisitos",
+                  "answer3_es": "Determinar dominios",
+                  "answer4_es": "Validar el modelo",
+                  "solution": "2",
+                  "textClarification_es": "<p>Primero se comprende el universo que se quiere representar y las necesidades presentes y previstas.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué se identifica y nombra en el paso 2?",
+                  "answer1_es": "Relaciones",
+                  "answer2_es": "Atributos",
+                  "answer3_es": "Entidades",
+                  "answer4_es": "Dominios",
+                  "solution": "3",
+                  "textClarification_es": "<p>Se identifican los objetos relevantes con existencia propia.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 3?",
+                  "answer1_es": "Identificar y nombrar relaciones",
+                  "answer2_es": "Identificar atributos",
+                  "answer3_es": "Identificar entidades débiles",
+                  "answer4_es": "Determinar claves",
+                  "solution": "1",
+                  "textClarification_es": "<p>Las asociaciones se identifican y se nombran generalmente con verbos o expresiones verbales.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 4?",
+                  "answer1_es": "Determinar dominios",
+                  "answer2_es": "Identificar y nombrar atributos",
+                  "answer3_es": "Validar requisitos con usuarios",
+                  "answer4_es": "Determinar claves",
+                  "solution": "2",
+                  "textClarification_es": "<p>Se identifican las propiedades de los elementos del modelo.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 5?",
+                  "answer1_es": "Elegir la clave principal",
+                  "answer2_es": "Determinar los dominios de los atributos",
+                  "answer3_es": "Identificar generalizaciones",
+                  "answer4_es": "Validar el modelo",
+                  "solution": "2",
+                  "textClarification_es": "<p>Se fijan valores permitidos, tipo de datos y rango.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 6?",
+                  "answer1_es": "Determinar claves candidatas, principal y alternativas",
+                  "answer2_es": "Identificar las entidades débiles",
+                  "answer3_es": "Recopilar información",
+                  "answer4_es": "Documentar el modelo",
+                  "solution": "1",
+                  "textClarification_es": "<p>Se identifican las claves posibles y se elige una principal; las demás pueden ser alternativas.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 7?",
+                  "answer1_es": "Determinar dominios",
+                  "answer2_es": "Identificar entidades fuertes y débiles",
+                  "answer3_es": "Validar con el usuario",
+                  "answer4_es": "Identificar generalizaciones y especializaciones",
+                  "solution": "4",
+                  "textClarification_es": "<p>Se organizan tipos y subtipos según sus propiedades comunes y específicas.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 8?",
+                  "answer1_es": "Identificar claves alternativas",
+                  "answer2_es": "Validar con usuarios",
+                  "answer3_es": "Elegir los tipos de datos",
+                  "answer4_es": "Identificar entidades débiles y sus relaciones identificadoras",
+                  "solution": "4",
+                  "textClarification_es": "<p>Hay que determinar las dependencias de identificación que contempla esta guía.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 9?",
+                  "answer1_es": "Revisar el modelo con los usuarios",
+                  "answer2_es": "Generar documentación",
+                  "answer3_es": "Validar internamente el modelo conceptual",
+                  "answer4_es": "Determinar atributos",
+                  "solution": "3",
+                  "textClarification_es": "<p>El diseñador revisa el modelo antes de presentárselo a los usuarios.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Qué actividad ocupa el paso 10?",
+                  "answer1_es": "Validar internamente el modelo",
+                  "answer2_es": "Recopilar requisitos iniciales",
+                  "answer3_es": "Repasar el modelo conceptual con los usuarios",
+                  "answer4_es": "Generar el diccionario de datos",
+                  "solution": "3",
+                  "textClarification_es": "<p>Los usuarios deben comprenderlo y confirmar que cubre sus necesidades; si no, se revisa.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué actividad completa la secuencia de 11 pasos?",
+                  "answer1_es": "Generar documentación",
+                  "answer2_es": "Repasar con los usuarios",
+                  "answer3_es": "Definir dominios",
+                  "answer4_es": "Identificar relaciones",
+                  "solution": "1",
+                  "textClarification_es": "<p>La información del modelo queda documentada en el diccionario de datos.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Cómo debe aplicarse esta metodología de 11 pasos?",
+                  "answer1_es": "De forma adaptable e iterativa",
+                  "answer2_es": "De forma rígida e irreversible",
+                  "answer3_es": "En orden inverso obligatorio",
+                  "answer4_es": "Solo tras crear el esquema físico",
+                  "solution": "1",
+                  "textClarification_es": "<p>Es una guía propuesta: pueden revisarse decisiones anteriores cuando aparecen nuevos requisitos.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Qué patrón de nombre es apropiado para una relación entre ALUMNO y CURSO?",
+                  "answer1_es": "Alumno_ID",
+                  "answer2_es": "CURSA",
+                  "answer3_es": "FechaNacimiento",
+                  "answer4_es": "CHAR(10)",
+                  "solution": "2",
+                  "textClarification_es": "<p>La relación expresa una asociación mediante un verbo o expresión verbal.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿En qué paso se decide que un atributo Edad admite enteros entre 0 y 120?",
+                  "answer1_es": "4, identificar atributos",
+                  "answer2_es": "6, determinar claves",
+                  "answer3_es": "8, identificar entidades débiles",
+                  "answer4_es": "5, determinar dominios",
+                  "solution": "4",
+                  "textClarification_es": "<p>El dominio define los valores válidos, el tipo y el rango.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "Si DNI y Código son identificadores mínimos independientes y se elige DNI, ¿qué papel tiene Código?",
+                  "answer1_es": "Atributo derivado",
+                  "answer2_es": "Clave principal adicional",
+                  "answer3_es": "Clave alternativa",
+                  "answer4_es": "Entidad débil",
+                  "solution": "3",
+                  "textClarification_es": "<p>Cada clave candidata identifica unívocamente y es mínima. La candidata no elegida es alternativa.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Dónde se sitúan los identificadores y descriptores comunes de VENDEDOR y MECÁNICO al generalizar?",
+                  "answer1_es": "Solo en VENDEDOR",
+                  "answer2_es": "En ambos subtipos por separado obligatoriamente",
+                  "answer3_es": "En una relación ternaria",
+                  "answer4_es": "En el supertipo EMPLEADO",
+                  "solution": "4",
+                  "textClarification_es": "<p>El supertipo reúne las propiedades comunes; los subtipos tienen sus características específicas.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "Si NºLínea se repite en distintas facturas, ¿qué debe documentarse para identificar LÍNEA_FACTURA?",
+                  "answer1_es": "Solo NºLínea como identificador único",
+                  "answer2_es": "La relación identificadora con FACTURA y el identificador compuesto",
+                  "answer3_es": "Una relación entre líneas sin factura",
+                  "answer4_es": "Solo el dominio de NºLínea",
+                  "solution": "2",
+                  "textClarification_es": "<p>La combinación NºFactura y NºLínea distingue las ocurrencias; existe dependencia de identificación.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Dónde queda definida la información recopilada según el paso 11?",
+                  "answer1_es": "En el diccionario de datos",
+                  "answer2_es": "Únicamente en el diagrama E/R",
+                  "answer3_es": "Solo en el esquema físico",
+                  "answer4_es": "Exclusivamente en el catálogo de requisitos",
+                  "solution": "1",
+                  "textClarification_es": "<p>El diccionario reúne las descripciones y demás documentación relevante del modelo.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Qué conjunto de documentos puede incluir el diccionario de datos?",
+                  "answer1_es": "Solo entidades y relaciones sin atributos",
+                  "answer2_es": "Exclusivamente índices y ficheros físicos",
+                  "answer3_es": "Modelo gráfico, esquema, requisitos, problema, elementos y dominios",
+                  "answer4_es": "Solo los diagramas de flujo y sus reglas",
+                  "solution": "3",
+                  "textClarification_es": "<p>También puede incluir documentación adicional pertinente y diagramas de flujo de datos.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Qué papel tiene un DFD en esta metodología de diseño conceptual?",
+                  "answer1_es": "Es obligatorio para definir todos los dominios",
+                  "answer2_es": "Sustituye siempre al modelo E/R",
+                  "answer3_es": "Determina las claves candidatas automáticamente",
+                  "answer4_es": "Es opcional y aporta una visión funcional",
+                  "solution": "4",
+                  "textClarification_es": "<p>El DFD complementa al modelo E/R documentando flujos y procesos, pero no es obligatorio.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
