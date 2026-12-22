@@ -1,0 +1,326 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926325"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926325",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926325",
+          "name": "Simulacro TAI — Flujogramas",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "12",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué representa un flujograma?",
+                  "answer1_es": "La distribución física de los datos",
+                  "answer2_es": "Un algoritmo o proceso y su flujo de ejecución",
+                  "answer3_es": "Las relaciones entre entidades",
+                  "answer4_es": "Exclusivamente los movimientos de datos entre almacenes",
+                  "solution": "2",
+                  "textClarification_es": "<p>Representa gráficamente un algoritmo o proceso, con símbolos y flechas de ejecución.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué autor y año se citan para las principales utilidades?",
+                  "answer1_es": "Pardo, 2012",
+                  "answer2_es": "Chen, 1976",
+                  "answer3_es": "Codd, 1970",
+                  "answer4_es": "Pardo, 2002",
+                  "solution": "1",
+                  "textClarification_es": "<p>Los apuntes atribuyen las utilidades a Pardo (2012).</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuál es una utilidad indicada por Pardo?",
+                  "answer1_es": "Determinar el lenguaje de programación",
+                  "answer2_es": "Eliminar la necesidad de coordinar agentes",
+                  "answer3_es": "Establecer indicadores operativos",
+                  "answer4_es": "Imponer una estructura física de almacenamiento",
+                  "solution": "3",
+                  "textClarification_es": "<p>Los indicadores operativos permiten medir el funcionamiento del proceso.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué distingue el flujograma matricial?",
+                  "answer1_es": "Solo admite un agente",
+                  "answer2_es": "Todas las tareas son decisiones",
+                  "answer3_es": "Las actividades se ordenan sin responsables",
+                  "answer4_es": "Los agentes figuran en la cabecera y las actividades se subordinan a ellos",
+                  "solution": "4",
+                  "textClarification_es": "<p>El matricial organiza las actividades por los agentes responsables.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué orientación se recomienda para el matricial?",
+                  "answer1_es": "De abajo hacia arriba",
+                  "answer2_es": "De arriba hacia abajo",
+                  "answer3_es": "Exclusivamente de derecha a izquierda",
+                  "answer4_es": "Diagonal",
+                  "solution": "2",
+                  "textClarification_es": "<p>Puede ser vertical u horizontal, pero se recomienda arriba abajo.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Por qué recomienda el experto el lineal?",
+                  "answer1_es": "Porque es más fácil de construir",
+                  "answer2_es": "Porque permite más salidas de un proceso",
+                  "answer3_es": "Porque elimina los conectores",
+                  "answer4_es": "Porque no necesita un final",
+                  "solution": "1",
+                  "textClarification_es": "<p>El lineal es más sencillo de construir.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Cuál es la afirmación correcta sobre inicio y fin?",
+                  "answer1_es": "Solo se permite un inicio y exactamente un final",
+                  "answer2_es": "Son opcionales cuando hay decisiones",
+                  "answer3_es": "Puede haber varios inicios y finales",
+                  "answer4_es": "Solo se representan en el tipo matricial",
+                  "solution": "3",
+                  "textClarification_es": "<p>La existencia de inicio y final es obligatoria, pero pueden ser múltiples.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Cómo debe nombrarse una actividad ordinaria?",
+                  "answer1_es": "Como una pregunta",
+                  "answer2_es": "Con el nombre del agente sin acción",
+                  "answer3_es": "Como un indicador operativo",
+                  "answer4_es": "Con un verbo de acción",
+                  "solution": "4",
+                  "textClarification_es": "<p>La actividad debe incluir un verbo de acción; a veces se usa una operación matemática.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Cómo se debe formular una decisión?",
+                  "answer1_es": "Como una pregunta",
+                  "answer2_es": "Como una orden imperativa",
+                  "answer3_es": "Como un nombre de archivo",
+                  "answer4_es": "Como una etiqueta numérica sin pregunta",
+                  "solution": "1",
+                  "textClarification_es": "<p>La decisión se formula como pregunta y sus respuestas determinan las rutas.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Qué caracteriza al flujo?",
+                  "answer1_es": "Flecha sin sentido definido",
+                  "answer2_es": "Flecha unidireccional que puede etiquetarse",
+                  "answer3_es": "Línea bidireccional obligatoria",
+                  "answer4_es": "Línea que solo puede unir tareas",
+                  "solution": "2",
+                  "textClarification_es": "<p>Cada flecha tiene una única dirección y puede incorporar etiquetas.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué representa un subproceso?",
+                  "answer1_es": "Una tarea que no pertenece al proceso",
+                  "answer2_es": "Una entrada de datos externa",
+                  "answer3_es": "Una bifurcación condicional",
+                  "answer4_es": "Un proceso dentro del principal desarrollable en otro diagrama",
+                  "solution": "4",
+                  "textClarification_es": "<p>El subproceso permite simplificar y visualizar su detalle en otro flujograma.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Dónde pueden conectar las referencias o conectores?",
+                  "answer1_es": "Solo en páginas distintas",
+                  "answer2_es": "Solo en la misma página",
+                  "answer3_es": "En la misma página o distintas páginas",
+                  "answer4_es": "Exclusivamente entre decisiones",
+                  "solution": "3",
+                  "textClarification_es": "<p>Los conectores permiten continuar el flujo dentro de una hoja o entre hojas.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "Según la regla 2, ¿cómo deben trazarse las líneas?",
+                  "answer1_es": "Rectas, verticales u horizontales",
+                  "answer2_es": "Curvas cuando hay decisiones",
+                  "answer3_es": "Diagonales exclusivamente",
+                  "answer4_es": "En cualquier dirección sin restricciones",
+                  "solution": "1",
+                  "textClarification_es": "<p>La regla 2 exige líneas rectas verticales u horizontales.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Qué establece la regla 3?",
+                  "answer1_es": "Las flechas pueden quedar sueltas",
+                  "answer2_es": "Todas las líneas deben estar conectadas a símbolos",
+                  "answer3_es": "Solo se conectan las líneas horizontales",
+                  "answer4_es": "La conexión queda a criterio del dibujante",
+                  "solution": "2",
+                  "textClarification_es": "<p>Todas las líneas deben estar conectadas.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Qué establece la regla 4?",
+                  "answer1_es": "Bottom-up y right to left",
+                  "answer2_es": "Únicamente izquierda a derecha",
+                  "answer3_es": "Arriba abajo y de izquierda a derecha",
+                  "answer4_es": "Solo arriba abajo",
+                  "solution": "3",
+                  "textClarification_es": "<p>La orientación prescrita es top-down y left to right.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Qué establece la regla 5?",
+                  "answer1_es": "Utilizar la sintaxis de Java",
+                  "answer2_es": "Adoptar la notación del lenguaje seleccionado",
+                  "answer3_es": "Utilizar únicamente pseudocódigo",
+                  "answer4_es": "La notación no debe depender del lenguaje de programación",
+                  "solution": "4",
+                  "textClarification_es": "<p>La representación debe ser independiente del lenguaje.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿Qué establece la regla 6?",
+                  "answer1_es": "Los comentarios están prohibidos",
+                  "answer2_es": "Es conveniente comentar las tareas complejas",
+                  "answer3_es": "Todas las actividades requieren un comentario obligatorio",
+                  "answer4_es": "Solo las decisiones pueden comentarse",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los comentarios son recomendables para facilitar la comprensión de tareas complejas.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Qué exige la regla 7 si se necesitan varias hojas?",
+                  "answer1_es": "Conectores adecuados y páginas numeradas",
+                  "answer2_es": "Eliminar las referencias",
+                  "answer3_es": "Repetir todo el diagrama en cada hoja",
+                  "answer4_es": "Utilizar exclusivamente el tipo matricial",
+                  "solution": "1",
+                  "textClarification_es": "<p>Se deben usar conectores adecuados y enumerar las páginas.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Qué establece la regla 8 acerca de un símbolo de proceso?",
+                  "answer1_es": "Puede tener varias salidas sin condición",
+                  "answer2_es": "Solo admite una entrada y dos salidas",
+                  "answer3_es": "No puede recibir líneas convergentes",
+                  "answer4_es": "Puede recibir varias líneas, pero solo sale una; para bifurcar, usar decisión",
+                  "solution": "4",
+                  "textClarification_es": "<p>La convergencia está permitida, pero para varias rutas de salida se utiliza el rombo.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Qué caso no previsto muestra el ejemplo de llamar a un amigo?",
+                  "answer1_es": "Que el amigo responde inmediatamente",
+                  "answer2_es": "Que se ha marcado un número correcto",
+                  "answer3_es": "Que no devuelve la llamada y deben definirse los reintentos",
+                  "answer4_es": "Que todo proceso requiere dos agentes",
+                  "solution": "3",
+                  "textClarification_es": "<p>Se deben anticipar casos no contemplados, como la ausencia de respuesta y el límite de reintentos.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

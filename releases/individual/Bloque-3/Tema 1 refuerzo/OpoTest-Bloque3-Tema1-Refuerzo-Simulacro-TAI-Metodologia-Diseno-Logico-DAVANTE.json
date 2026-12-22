@@ -1,0 +1,326 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926327"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926327",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926327",
+          "name": "Simulacro TAI — Metodología de diseño lógico",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "14",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Cómo se distribuyen los doce pasos?",
+                  "answer1_es": "6 locales y 6 globales",
+                  "answer2_es": "7 locales y 5 globales",
+                  "answer3_es": "5 locales y 7 globales",
+                  "answer4_es": "8 locales y 4 globales",
+                  "solution": "2",
+                  "textClarification_es": "<p>Primero se completan los siete pasos de cada vista, después los cinco globales.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué precede a la validación mediante normalización local?",
+                  "answer1_es": "Revisar con el usuario",
+                  "answer2_es": "Definir integridad",
+                  "answer3_es": "Derivar relaciones",
+                  "answer4_es": "Estudiar crecimiento",
+                  "solution": "3",
+                  "textClarification_es": "<p>Paso 2 es derivar tablas; el paso 3 normaliza.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuál es el último paso local?",
+                  "answer1_es": "Revisar el esquema con el usuario correspondiente",
+                  "answer2_es": "Documentar el esquema global",
+                  "answer3_es": "Definir restricciones de integridad",
+                  "answer4_es": "Validar frente a transacciones",
+                  "solution": "1",
+                  "textClarification_es": "<p>La fase local termina con la revisión de cada vista con su usuario.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué transformación requiere una relación N:N típica?",
+                  "answer1_es": "Una FK en cualquiera de las tablas originales",
+                  "answer2_es": "Una fusión obligatoria de entidades",
+                  "answer3_es": "Una única relación 1:1",
+                  "answer4_es": "Una entidad asociativa y dos relaciones 1:N",
+                  "solution": "4",
+                  "textClarification_es": "<p>La tabla puente representa las asociaciones entre las entidades.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "Al transformar una relación ternaria, ¿cómo se establecen las nuevas cardinalidades?",
+                  "answer1_es": "Siempre 1:1",
+                  "answer2_es": "Dependen de las restricciones de la relación original",
+                  "answer3_es": "Siempre N:N",
+                  "answer4_es": "Siempre 1:N sin excepción",
+                  "solution": "2",
+                  "textClarification_es": "<p>Se introduce una entidad asociativa, pero no se pueden fijar cardinalidades sin analizar el caso.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "En una relación recursiva 1:N de empleados y supervisores, ¿qué solución se aplica?",
+                  "answer1_es": "Duplicar la tabla EMPLEADO",
+                  "answer2_es": "Fusionar todos los empleados en una fila",
+                  "answer3_es": "Una FK de EMPLEADO hacia EMPLEADO",
+                  "answer4_es": "Eliminar la relación recursiva",
+                  "solution": "3",
+                  "textClarification_es": "<p>La autorreferencia representa el supervisor de cada empleado.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué se hace con una relación redundante?",
+                  "answer1_es": "Eliminarla si puede deducirse de otras y no pierde información",
+                  "answer2_es": "Convertirla siempre en entidad fuerte",
+                  "answer3_es": "Añadirla como clave candidata",
+                  "answer4_es": "Convertirla en jerarquía exclusiva",
+                  "solution": "1",
+                  "textClarification_es": "<p>Las relaciones deducibles son candidatas a eliminar tras comprobar su semántica.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Qué ocurre con los atributos compuestos de una entidad fuerte?",
+                  "answer1_es": "Se almacenan únicamente como un atributo opaco",
+                  "answer2_es": "Se descartan junto con los simples",
+                  "answer3_es": "Se convierten en todas las claves alternativas",
+                  "answer4_es": "Se incorporan sus componentes simples",
+                  "solution": "4",
+                  "textClarification_es": "<p>Se descomponen los atributos compuestos en sus componentes.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué sucede con los identificadores de una entidad fuerte?",
+                  "answer1_es": "Todos son claves foráneas",
+                  "answer2_es": "Se consideran candidatas; una es primaria y las demás alternativas",
+                  "answer3_es": "Todos deben formar una única PK compuesta",
+                  "answer4_es": "Se eliminan los no elegidos como primaria",
+                  "solution": "2",
+                  "textClarification_es": "<p>El diseño selecciona una candidata y conserva las restantes como alternativas.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Cómo se deriva una entidad débil?",
+                  "answer1_es": "Sin incluir la clave de su entidad fuerte",
+                  "answer2_es": "Con una tabla global para todas las entidades débiles",
+                  "answer3_es": "Añadiendo la clave de su entidad fuerte como FK y definiendo la PK resultante",
+                  "answer4_es": "Utilizando necesariamente una PK independiente del propietario",
+                  "solution": "3",
+                  "textClarification_es": "<p>La relación conserva su dependencia identificadora.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "En 1:1, el hijo tiene participación total y el padre parcial. ¿Dónde se pone la FK?",
+                  "answer1_es": "En el hijo, referenciando al padre",
+                  "answer2_es": "En el padre, referenciando al hijo",
+                  "answer3_es": "En una tercera tabla obligatoriamente",
+                  "answer4_es": "En ambas tablas obligatoriamente",
+                  "solution": "1",
+                  "textClarification_es": "<p>El hijo debe tener padre; una FK no nula y única conserva la cardinalidad.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "En una relación DEPARTAMENTO 1:N EMPLEADO, ¿dónde va la FK?",
+                  "answer1_es": "En DEPARTAMENTO referenciando EMPLEADO",
+                  "answer2_es": "En ambas tablas como PK independiente",
+                  "answer3_es": "En una tabla asociativa necesariamente",
+                  "answer4_es": "En EMPLEADO referenciando DEPARTAMENTO",
+                  "solution": "4",
+                  "textClarification_es": "<p>La clave del lado 1 pasa al lado N.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Qué caracteriza al método 1 de jerarquías?",
+                  "answer1_es": "Una tabla única con discriminador",
+                  "answer2_es": "Una tabla por entidad; las PK de hijos son también FK al padre",
+                  "answer3_es": "Solo tablas de hijos",
+                  "answer4_es": "Una tabla por relación de asociación",
+                  "solution": "2",
+                  "textClarification_es": "<p>El método 1 puede aplicarse a cualquier jerarquía.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Qué caracteriza al método 2 de jerarquías?",
+                  "answer1_es": "Una tabla por padre e hijo por separado",
+                  "answer2_es": "Solo tablas de hijos con sus atributos propios",
+                  "answer3_es": "Una tabla con atributos de padre e hijos y discriminador",
+                  "answer4_es": "Una tabla por valor del discriminador",
+                  "solution": "3",
+                  "textClarification_es": "<p>En superposición se deben representar múltiples pertenencias.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿En qué caso admite el temario el método 3?",
+                  "answer1_es": "Jerarquía total y exclusiva",
+                  "answer2_es": "Jerarquía parcial y exclusiva",
+                  "answer3_es": "Jerarquía total y superpuesta",
+                  "answer4_es": "Cualquier jerarquía",
+                  "solution": "1",
+                  "textClarification_es": "<p>Solo tablas de hijos, sin tabla padre; debe ser total y exclusiva según el método.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Qué secuencia recomiendan la mayoría de autores según el material?",
+                  "answer1_es": "FNBC → 3FN → 2FN → 1FN",
+                  "answer2_es": "1FN → FNBC → 2FN → 3FN",
+                  "answer3_es": "2FN → 1FN → FNBC → 3FN",
+                  "answer4_es": "1FN → 2FN → 3FN → FNBC",
+                  "solution": "4",
+                  "textClarification_es": "<p>Se alcanzan progresivamente las formas normales hasta FNBC.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿Qué se comprueba con la validación frente a las transacciones?",
+                  "answer1_es": "La distribución física de los bloques",
+                  "answer2_es": "Que se soportan todas las operaciones de los requisitos",
+                  "answer3_es": "Solo la unicidad de la PK",
+                  "answer4_es": "Solo la nomenclatura de tablas",
+                  "solution": "2",
+                  "textClarification_es": "<p>El esquema local debe poder soportar las transacciones previstas.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Cuántos subpasos componen la integración de esquemas locales?",
+                  "answer1_es": "7",
+                  "answer2_es": "12",
+                  "answer3_es": "11",
+                  "answer4_es": "5",
+                  "solution": "3",
+                  "textClarification_es": "<p>Son once subpasos dentro del paso 8 general.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Sobre qué relaciones se aplica la validación global según el temario?",
+                  "answer1_es": "Sobre las que hayan cambiado durante la integración",
+                  "answer2_es": "Sobre las que no hayan cambiado exclusivamente",
+                  "answer3_es": "Solo sobre entidades débiles",
+                  "answer4_es": "Solo sobre las relaciones de grado superior a dos",
+                  "solution": "1",
+                  "textClarification_es": "<p>Se vuelve a normalizar y probar transacciones de las relaciones afectadas.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Qué objetivo tiene estudiar el crecimiento futuro?",
+                  "answer1_es": "Aumentar siempre el grado de las tablas",
+                  "answer2_es": "Eliminar todas las claves alternativas",
+                  "answer3_es": "Desnormalizar todas las relaciones",
+                  "answer4_es": "Incorporar nuevos requisitos con el mínimo impacto",
+                  "solution": "4",
+                  "textClarification_es": "<p>Se busca flexibilidad del esquema global frente a ampliaciones.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926326"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926326",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926326",
+          "name": "Simulacro TAI — Integridad relacional",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "13",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué prohíbe la integridad de entidad?",
+                  "answer1_es": "Nulos en cualquier atributo",
+                  "answer2_es": "Nulos en atributos de clave primaria",
+                  "answer3_es": "Repetición de una FK",
+                  "answer4_es": "Operaciones de actualización",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los atributos de la clave primaria no admiten NULL.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué prohíbe la integridad de unicidad de la PK?",
+                  "answer1_es": "Valores repetidos de la clave primaria",
+                  "answer2_es": "Valores nulos en atributos opcionales",
+                  "answer3_es": "Filas con la misma FK",
+                  "answer4_es": "Claves compuestas",
+                  "solution": "1",
+                  "textClarification_es": "<p>La clave primaria identifica inequívocamente las tuplas.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuándo debe garantizarse la integridad de entidad?",
+                  "answer1_es": "Solo al crear la tabla",
+                  "answer2_es": "Solo en operaciones SELECT",
+                  "answer3_es": "En inserciones y modificaciones que afecten a la PK",
+                  "answer4_es": "Solo al borrar tuplas",
+                  "solution": "3",
+                  "textClarification_es": "<p>La restricción se mantiene cuando se insertan o modifican valores de la PK.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "Si la clave primaria es (A,B), ¿qué se exige?",
+                  "answer1_es": "A y B deben ser individualmente únicos",
+                  "answer2_es": "A puede ser NULL si B es único",
+                  "answer3_es": "Solo B no admite NULL",
+                  "answer4_es": "Ninguno admite NULL y la combinación es única",
+                  "solution": "4",
+                  "textClarification_es": "<p>La unicidad corresponde a la combinación completa y la ausencia de nulos a cada componente.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué valores son admisibles para una FK simple nullable?",
+                  "answer1_es": "Cualquier valor de su tipo",
+                  "answer2_es": "Un valor que coincida con la clave referenciada o NULL",
+                  "answer3_es": "Solo valores únicos",
+                  "answer4_es": "Siempre NULL",
+                  "solution": "2",
+                  "textClarification_es": "<p>Debe existir concordancia salvo que sea NULL y esté permitido.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "Si la participación del hijo es total, ¿cómo es la FK?",
+                  "answer1_es": "No admite nulos",
+                  "answer2_es": "Debe ser siempre una clave primaria",
+                  "answer3_es": "Admite nulos obligatoriamente",
+                  "answer4_es": "No puede repetirse",
+                  "solution": "1",
+                  "textClarification_es": "<p>La participación total exige una referencia para cada hijo.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "Si la participación del hijo es parcial, ¿qué ocurre?",
+                  "answer1_es": "La FK es obligatoriamente única",
+                  "answer2_es": "La FK no puede ser compuesta",
+                  "answer3_es": "Puede existir un hijo sin padre, mediante NULL",
+                  "answer4_es": "La entidad padre no puede tener hijos",
+                  "solution": "3",
+                  "textClarification_es": "<p>La participación parcial permite ausencia de referencia.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Cuáles son las cuatro acciones ante el borrado de un padre referenciado?",
+                  "answer1_es": "Insertar, consultar, modificar y borrar",
+                  "answer2_es": "Restringir, consultar, anular y duplicar",
+                  "answer3_es": "Cascada, unicidad, entidad y dominio",
+                  "answer4_es": "Restringir, propagar, anular y valor por defecto",
+                  "solution": "4",
+                  "textClarification_es": "<p>La mnemotecnia RPAV recoge las cuatro políticas.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué hace RESTRICT al borrar un padre referenciado?",
+                  "answer1_es": "Rechaza el borrado",
+                  "answer2_es": "Borra los hijos",
+                  "answer3_es": "Establece la FK a NULL",
+                  "answer4_es": "Asigna un valor por defecto",
+                  "solution": "1",
+                  "textClarification_es": "<p>La restricción impide una operación que dejaría referencias sin concordancia.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Qué hace CASCADE al borrar un padre?",
+                  "answer1_es": "Impide toda operación",
+                  "answer2_es": "Borra las tuplas hijas que lo referencian según la cascada",
+                  "answer3_es": "Cambia las FK a NULL",
+                  "answer4_es": "Conserva las referencias inexistentes",
+                  "solution": "2",
+                  "textClarification_es": "<p>La eliminación se propaga a las tuplas referenciadoras.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué hace CASCADE al cambiar la PK de un padre?",
+                  "answer1_es": "Borra automáticamente todos los hijos",
+                  "answer2_es": "Establece la FK a NULL",
+                  "answer3_es": "Actualiza las FK que la referencian",
+                  "answer4_es": "No realiza cambios en los hijos",
+                  "solution": "3",
+                  "textClarification_es": "<p>La modificación se propaga a los valores referenciadores.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Cuándo es aplicable SET NULL?",
+                  "answer1_es": "Cuando la clave primaria admite NULL",
+                  "answer2_es": "Cuando la FK es obligatoriamente única",
+                  "answer3_es": "Cuando no hay FK definida",
+                  "answer4_es": "Cuando la FK admite valores nulos",
+                  "solution": "4",
+                  "textClarification_es": "<p>Si la FK no admite NULL, la acción no puede completarse de ese modo.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Qué condición debe satisfacer SET DEFAULT?",
+                  "answer1_es": "El valor por defecto debe estar definido y satisfacer las restricciones aplicables",
+                  "answer2_es": "El valor debe ser siempre cero",
+                  "answer3_es": "El valor debe ser siempre NULL",
+                  "answer4_es": "La referencia debe quedar sin concordancia",
+                  "solution": "1",
+                  "textClarification_es": "<p>El valor asignado no puede vulnerar la integridad referencial ni otras restricciones.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Qué políticas se aplican al modificar una PK referenciada?",
+                  "answer1_es": "Únicamente restricción",
+                  "answer2_es": "Las mismas cuatro que al borrar, adaptadas a la actualización",
+                  "answer3_es": "Exclusivamente anulación",
+                  "answer4_es": "Ninguna política referencial",
+                  "solution": "2",
+                  "textClarification_es": "<p>El temario presenta las mismas cuatro alternativas para modificaciones.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Cuáles son los tres métodos enumerados para mantener la integridad referencial?",
+                  "answer1_es": "Entidad, dominio y negocio",
+                  "answer2_es": "Propagación, valor por defecto y unicidad",
+                  "answer3_es": "Restricción, actualización en cascada y anulación",
+                  "answer4_es": "Restricción, dominio y valor por defecto",
+                  "solution": "3",
+                  "textClarification_es": "<p>RCA: restricción, cascada y anulación.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Qué exige la regla de datos-atributos requeridos?",
+                  "answer1_es": "Todos los campos deben ser únicos",
+                  "answer2_es": "Todos los datos deben ser numéricos",
+                  "answer3_es": "Las FK no pueden existir",
+                  "answer4_es": "Los atributos obligatorios deben contener valores no nulos",
+                  "solution": "4",
+                  "textClarification_es": "<p>La restricción de obligatoriedad puede aplicarse a atributos que no sean claves.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿Cuál es la primera condición de integridad de dominio?",
+                  "answer1_es": "Todo valor no nulo debe pertenecer al dominio del atributo",
+                  "answer2_es": "Todo dominio debe contener NULL",
+                  "answer3_es": "Todos los atributos deben compartir dominio",
+                  "answer4_es": "Los dominios deben contener solo enteros",
+                  "solution": "1",
+                  "textClarification_es": "<p>Los valores no nulos tienen que pertenecer al conjunto permitido.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Cuál es la segunda condición de integridad de dominio?",
+                  "answer1_es": "Se debe usar siempre el operador de igualdad",
+                  "answer2_es": "Los operadores deben ser adecuados a los dominios de los valores",
+                  "answer3_es": "Todos los operadores se aplican a cualquier dominio",
+                  "answer4_es": "Los operadores deben ser independientes de los tipos",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los operadores requieren operandos de dominios adecuados.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Qué tipo de regla representa que un descuento no supere un límite interno de la empresa?",
+                  "answer1_es": "Unicidad de la PK",
+                  "answer2_es": "Integridad de entidad",
+                  "answer3_es": "Regla de negocio",
+                  "answer4_es": "Integridad referencial necesariamente",
+                  "solution": "3",
+                  "textClarification_es": "<p>Se trata de una restricción impuesta por el funcionamiento empresarial.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Cuál es el conjunto de seis reglas según el temario?",
+                  "answer1_es": "Entidad, unicidad, referencial, seguridad, concurrencia y dominio",
+                  "answer2_es": "Entidad, unicidad, normalización, atributos, dominio y negocio",
+                  "answer3_es": "Unicidad, referencia, bloqueo, dominio, vistas y negocio",
+                  "answer4_es": "Entidad, unicidad, referencial, atributos requeridos, dominio y negocio",
+                  "solution": "4",
+                  "textClarification_es": "<p>EU–RA–DN es la lista completa de seis reglas.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

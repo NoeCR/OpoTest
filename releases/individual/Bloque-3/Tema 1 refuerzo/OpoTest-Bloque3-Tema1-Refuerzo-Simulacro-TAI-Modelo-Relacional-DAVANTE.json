@@ -1,0 +1,326 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926328"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926328",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926328",
+          "name": "Simulacro TAI — Modelo relacional",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "15",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué pertenece a la información de la carga?",
+                  "answer1_es": "Tiempo máximo de respuesta",
+                  "answer2_es": "Espacio ocupado",
+                  "answer3_es": "Frecuencia de consultas y transacciones",
+                  "answer4_es": "Utilización de CPU",
+                  "solution": "3",
+                  "textClarification_es": "<p>La carga describe volumen, operaciones y frecuencia; el resto son criterios de rendimiento.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué criterios de rendimiento se acuerdan con el cliente?",
+                  "answer1_es": "Tiempo medio y máximo, espacio y utilización de CPU",
+                  "answer2_es": "Volumen, consultas y transacciones",
+                  "answer3_es": "Grado, cardinalidad y dominio",
+                  "answer4_es": "Clave primaria, clave foránea y frecuencia",
+                  "solution": "1",
+                  "textClarification_es": "<p>La mnemotecnia TEC reúne tiempo, espacio y CPU.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuáles son las entradas del diseño lógico relacional?",
+                  "answer1_es": "Esquema lógico, almacenamiento y frecuencia",
+                  "answer2_es": "Esquema físico, carga y rendimiento",
+                  "answer3_es": "Esquema conceptual y esquema físico",
+                  "answer4_es": "Esquema conceptual, carga y rendimiento",
+                  "solution": "4",
+                  "textClarification_es": "<p>Estas tres entradas producen el esquema lógico.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Cómo organiza los datos el modelo relacional?",
+                  "answer1_es": "En árboles jerárquicos exclusivamente",
+                  "answer2_es": "En tablas o relaciones con nombres exclusivos",
+                  "answer3_es": "En documentos sin estructura tabular",
+                  "answer4_es": "En grafos de nodos y aristas exclusivamente",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los datos se organizan en relaciones con nombre exclusivo.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué caracteriza a una columna?",
+                  "answer1_es": "Es horizontal y contiene todos los valores de una tupla",
+                  "answer2_es": "Es una vista materializada",
+                  "answer3_es": "Es vertical y tiene nombre y tipo de datos",
+                  "answer4_es": "Es el número de registros",
+                  "solution": "3",
+                  "textClarification_es": "<p>La columna es el componente vertical de la tabla.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué es una tupla?",
+                  "answer1_es": "Una fila, instancia o registro",
+                  "answer2_es": "Una columna o campo",
+                  "answer3_es": "Un conjunto de valores permitidos",
+                  "answer4_es": "Una consulta SELECT",
+                  "solution": "1",
+                  "textClarification_es": "<p>Tupla equivale a fila o registro.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Cuál es la cardinalidad de una tabla de 50 filas y 7 columnas?",
+                  "answer1_es": "7",
+                  "answer2_es": "57",
+                  "answer3_es": "350",
+                  "answer4_es": "50",
+                  "solution": "4",
+                  "textClarification_es": "<p>La cardinalidad cuenta las tuplas o filas.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Cuál es el grado de esa tabla de 50 filas y 7 columnas?",
+                  "answer1_es": "50",
+                  "answer2_es": "7",
+                  "answer3_es": "57",
+                  "answer4_es": "350",
+                  "solution": "2",
+                  "textClarification_es": "<p>El grado cuenta los atributos o columnas.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué es un dominio?",
+                  "answer1_es": "El conjunto de tablas del SGBD",
+                  "answer2_es": "El número de atributos de una tabla",
+                  "answer3_es": "La colección de valores permitidos para uno o más atributos",
+                  "answer4_es": "El conjunto de claves primarias",
+                  "solution": "3",
+                  "textClarification_es": "<p>El dominio determina los valores admisibles de los atributos.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Qué sentencia suele definir una vista SQL?",
+                  "answer1_es": "SELECT",
+                  "answer2_es": "INSERT",
+                  "answer3_es": "UPDATE",
+                  "answer4_es": "DELETE",
+                  "solution": "1",
+                  "textClarification_es": "<p>Una vista representa lógicamente el resultado de una consulta SELECT.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué propiedades cumplen las claves candidatas?",
+                  "answer1_es": "Unicidad y redundancia",
+                  "answer2_es": "Minimalidad y nulidad",
+                  "answer3_es": "Cardinalidad y grado",
+                  "answer4_es": "Unicidad y minimalidad",
+                  "solution": "4",
+                  "textClarification_es": "<p>Una candidata identifica unívocamente y no tiene atributos redundantes.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "Si A es único por sí solo, ¿qué ocurre con el conjunto (A,B)?",
+                  "answer1_es": "Es necesariamente una candidata",
+                  "answer2_es": "Es superclave, pero no candidata porque no es minimal",
+                  "answer3_es": "No puede ser único",
+                  "answer4_es": "Es obligatoriamente una clave foránea",
+                  "solution": "2",
+                  "textClarification_es": "<p>B es prescindible para la unicidad, por lo que la combinación no es minimal.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "Una tabla tiene tres claves candidatas. Si se elige una primaria, ¿cuántas alternativas quedan?",
+                  "answer1_es": "Una",
+                  "answer2_es": "Tres",
+                  "answer3_es": "Dos",
+                  "answer4_es": "Ninguna",
+                  "solution": "3",
+                  "textClarification_es": "<p>Las dos candidatas no seleccionadas como primaria pasan a ser alternativas.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Cuál es el propósito de una clave foránea?",
+                  "answer1_es": "Referenciar una tupla a través de una clave admitida",
+                  "answer2_es": "Contar filas de una relación",
+                  "answer3_es": "Definir el dominio de toda la BD",
+                  "answer4_es": "Obligar a que todas las columnas sean únicas",
+                  "solution": "1",
+                  "textClarification_es": "<p>La clave foránea establece una referencia; en los apuntes, a la clave primaria de otra tabla.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Qué son las reglas de integridad?",
+                  "answer1_es": "Operaciones destinadas exclusivamente a recuperar datos",
+                  "answer2_es": "Propiedades del almacenamiento físico",
+                  "answer3_es": "Técnicas de optimización de CPU",
+                  "answer4_es": "Restricciones que debe cumplir la base de datos",
+                  "solution": "4",
+                  "textClarification_es": "<p>Las reglas aseguran que los datos satisfacen las condiciones definidas.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "¿Qué significa A → B?",
+                  "answer1_es": "B determina A necesariamente",
+                  "answer2_es": "A determina unívocamente B",
+                  "answer3_es": "A y B deben ser claves primarias",
+                  "answer4_es": "A y B contienen siempre el mismo valor",
+                  "solution": "2",
+                  "textClarification_es": "<p>Dos tuplas que coinciden en A deben coincidir en B.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿Qué naturaleza tiene una dependencia funcional?",
+                  "answer1_es": "Física, relativa al almacenamiento",
+                  "answer2_es": "Sintáctica, según el nombre de la columna",
+                  "answer3_es": "Semántica, ligada al significado de los datos",
+                  "answer4_es": "Aleatoria, según las filas actuales",
+                  "solution": "3",
+                  "textClarification_es": "<p>La dependencia funcional es una noción semántica y una restricción de integridad.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Puede una dependencia funcional tener varios atributos a cada lado?",
+                  "answer1_es": "Sí, tanto A como B pueden ser conjuntos de atributos",
+                  "answer2_es": "Solo a la izquierda",
+                  "answer3_es": "Solo a la derecha",
+                  "answer4_es": "No, ambos han de ser simples",
+                  "solution": "1",
+                  "textClarification_es": "<p>Los determinantes y determinados pueden ser atributos simples o grupos.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Cuándo debe cumplirse una dependencia funcional del esquema?",
+                  "answer1_es": "Solo con la primera carga",
+                  "answer2_es": "Solo cuando hay una clave primaria",
+                  "answer3_es": "Solo mientras no cambien los datos concretos",
+                  "answer4_es": "En cualquier extensión válida del esquema",
+                  "solution": "4",
+                  "textClarification_es": "<p>La dependencia expresa una restricción semántica para las instancias válidas, no una coincidencia temporal.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Qué implica que A → B sea invariante en el tiempo?",
+                  "answer1_es": "Que B no puede cambiar nunca de valor",
+                  "answer2_es": "Que la regla permanece bajo las mismas condiciones semánticas",
+                  "answer3_es": "Que no pueden añadirse tuplas",
+                  "answer4_es": "Que A y B deben ser atributos numéricos",
+                  "solution": "2",
+                  "textClarification_es": "<p>La invariancia corresponde a la regla, no a la inmutabilidad de los valores.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

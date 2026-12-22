@@ -1,0 +1,206 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926324"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926324",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926324",
+          "name": "Simulacro TAI — Diseño lógico",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "11",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Cuál es la transformación propia del diseño lógico?",
+                  "answer1_es": "Esquema lógico → esquema físico",
+                  "answer2_es": "Esquema conceptual → esquema lógico",
+                  "answer3_es": "Esquema físico → esquema conceptual",
+                  "answer4_es": "Requisitos → esquema físico",
+                  "solution": "2",
+                  "textClarification_es": "<p>Su entrada es el esquema conceptual y su salida es el esquema lógico.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué factores de partida considera?",
+                  "answer1_es": "Volumen y rendimiento",
+                  "answer2_es": "Capacidad de disco y fabricante",
+                  "answer3_es": "Cardinalidad y tipo de índice exclusivamente",
+                  "answer4_es": "Sistema operativo y lenguaje de programación",
+                  "solution": "1",
+                  "textClarification_es": "<p>Los factores de partida indicados son el volumen de datos y los criterios de rendimiento.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿De qué depende el diseño lógico?",
+                  "answer1_es": "De la distribución de sectores del disco",
+                  "answer2_es": "De las rutas de archivos del SGBD",
+                  "answer3_es": "Del modelo de datos del SGBD elegido",
+                  "answer4_es": "De los algoritmos de compresión física",
+                  "solution": "3",
+                  "textClarification_es": "<p>Las estructuras elegidas dependen del modelo de datos que pueda procesar el SGBD.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿De qué es independiente?",
+                  "answer1_es": "Del volumen de datos",
+                  "answer2_es": "Del modelo de datos",
+                  "answer3_es": "De los criterios de rendimiento",
+                  "answer4_es": "De los detalles de implementación física",
+                  "solution": "4",
+                  "textClarification_es": "<p>La independencia física caracteriza el diseño lógico.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué es el modelo lógico?",
+                  "answer1_es": "Un lenguaje para describir esquemas",
+                  "answer2_es": "Un programa de administración de discos",
+                  "answer3_es": "El conjunto de datos almacenados",
+                  "answer4_es": "Un mecanismo de control de concurrencia",
+                  "solution": "1",
+                  "textClarification_es": "<p>El modelo lógico proporciona las estructuras y el lenguaje con que se describen los esquemas.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué modelo lógico es el más utilizado según el temario?",
+                  "answer1_es": "Jerárquico",
+                  "answer2_es": "Relacional",
+                  "answer3_es": "En red",
+                  "answer4_es": "Orientado a objetos",
+                  "solution": "2",
+                  "textClarification_es": "<p>El modelo relacional es el más utilizado según los apuntes.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Cuál es el objetivo del diseño lógico?",
+                  "answer1_es": "Definir únicamente el tamaño del disco",
+                  "answer2_es": "Obtener exclusivamente los requisitos de usuario",
+                  "answer3_es": "Representar las estructuras de datos de la futura base de datos",
+                  "answer4_es": "Configurar las particiones físicas",
+                  "solution": "3",
+                  "textClarification_es": "<p>Se representan las estructuras de datos que se utilizarán en la base de datos.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Qué condición debe cumplir el modelo de datos elegido?",
+                  "answer1_es": "Ser siempre independiente del SGBD",
+                  "answer2_es": "Utilizar necesariamente archivos secuenciales",
+                  "answer3_es": "Coincidir con el modelo conceptual sin transformación",
+                  "answer4_es": "Poder ser procesado por el SGBD escogido",
+                  "solution": "4",
+                  "textClarification_es": "<p>El modelo debe ser compatible con el SGBD escogido.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes decisiones corresponde al diseño lógico relacional?",
+                  "answer1_es": "Representar entidades mediante relaciones o tablas",
+                  "answer2_es": "Elegir la ubicación física de páginas en disco",
+                  "answer3_es": "Configurar el tamaño de los bloques de almacenamiento",
+                  "answer4_es": "Seleccionar el dispositivo de almacenamiento",
+                  "solution": "1",
+                  "textClarification_es": "<p>La representación mediante relaciones es lógica; la organización de páginas, bloques y discos es física.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿Cuál es la combinación correcta?",
+                  "answer1_es": "Entrada lógica, salida conceptual, dependencia física",
+                  "answer2_es": "Entrada conceptual, salida lógica, independencia física",
+                  "answer3_es": "Entrada física, salida lógica, independencia del modelo",
+                  "answer4_es": "Entrada conceptual, salida física, independencia del SGBD",
+                  "solution": "2",
+                  "textClarification_es": "<p>El diseño lógico transforma el esquema conceptual en lógico, depende del modelo del SGBD y no de la implementación física.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
