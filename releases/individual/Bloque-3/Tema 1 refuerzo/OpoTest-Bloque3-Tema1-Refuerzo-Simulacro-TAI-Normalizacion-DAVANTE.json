@@ -1,0 +1,326 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926330"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926330",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926330",
+          "name": "Simulacro TAI — Normalización",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "17",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Cuál es el principal objetivo de la normalización?",
+                  "answer1_es": "Aumentar redundancias",
+                  "answer2_es": "Reducir redundancias y anomalías",
+                  "answer3_es": "Eliminar todas las claves foráneas",
+                  "answer4_es": "Maximizar el número de atributos",
+                  "solution": "2",
+                  "textClarification_es": "<p>Busca consistencia y reducción de redundancias evitables.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Cuáles son las tres formas normales fundamentales según los apuntes?",
+                  "answer1_es": "1FN, 2FN y 3FN",
+                  "answer2_es": "2FN, 3FN y FNBC",
+                  "answer3_es": "FNBC, 4FN y 5FN",
+                  "answer4_es": "1FN, 4FN y 5FN",
+                  "solution": "1",
+                  "textClarification_es": "<p>Las tres primeras se consideran fundamentales.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "Una celda contiene una lista de teléfonos. ¿Qué forma incumple directamente?",
+                  "answer1_es": "3FN",
+                  "answer2_es": "FNBC",
+                  "answer3_es": "1FN",
+                  "answer4_es": "5FN",
+                  "solution": "3",
+                  "textClarification_es": "<p>Los atributos deben contener valores atómicos.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Cuál es la solución más flexible para teléfonos múltiples?",
+                  "answer1_es": "Crear teléfono1 y teléfono2 exclusivamente",
+                  "answer2_es": "Guardar los teléfonos separados por comas",
+                  "answer3_es": "Duplicar la información del alumno para cada teléfono en la tabla original",
+                  "answer4_es": "Crear una tabla de teléfonos con FK al alumno y PK compuesta",
+                  "solution": "4",
+                  "textClarification_es": "<p>La tabla independiente permite cualquier cantidad de teléfonos sin columnas repetidas.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Exige 1FN dividir siempre el nombre completo en nombre y apellidos?",
+                  "answer1_es": "Sí, sin excepción",
+                  "answer2_es": "No; la atomicidad depende del dominio y uso",
+                  "answer3_es": "Solo si la clave es compuesta",
+                  "answer4_es": "Sí, cuando hay una FK",
+                  "solution": "2",
+                  "textClarification_es": "<p>No es obligatorio descomponer un valor que se trata como atómico.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué dependencia trata específicamente 2FN?",
+                  "answer1_es": "Parcial de un atributo no primo respecto a una clave candidata",
+                  "answer2_es": "De reunión",
+                  "answer3_es": "Multivaluada",
+                  "answer4_es": "Transitiva exclusivamente",
+                  "solution": "1",
+                  "textClarification_es": "<p>2FN exige dependencia completa de cada clave candidata.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "NOTAS tiene clave (Alumno,Asignatura). Nombre depende solo de Alumno. ¿Qué ocurre?",
+                  "answer1_es": "Cumple necesariamente 2FN",
+                  "answer2_es": "Incumple únicamente 5FN",
+                  "answer3_es": "Incumple 2FN por dependencia parcial",
+                  "answer4_es": "Incumple 1FN por duplicar nombres",
+                  "solution": "3",
+                  "textClarification_es": "<p>Nombre depende de una parte propia de la clave.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Qué condición garantiza 2FN para una relación en 1FN?",
+                  "answer1_es": "Que exista al menos una clave candidata compuesta",
+                  "answer2_es": "Que todos los atributos sean numéricos",
+                  "answer3_es": "Que la clave primaria sea simple, sin importar las otras candidatas",
+                  "answer4_es": "Que todas las claves candidatas sean simples",
+                  "solution": "4",
+                  "textClarification_es": "<p>Debe considerarse cada clave candidata, no solo la primaria.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué dependencia problemática trata 3FN?",
+                  "answer1_es": "Transitiva de un atributo no primo a través de un determinante que no es superclave",
+                  "answer2_es": "Parcial exclusivamente",
+                  "answer3_es": "Multivaluada exclusivamente",
+                  "answer4_es": "De reunión exclusivamente",
+                  "solution": "1",
+                  "textClarification_es": "<p>La 3FN elimina dependencias transitivas problemáticas de atributos no primos.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "Empleado→Departamento y Departamento→NombreDepartamento; Departamento no es superclave y NombreDepartamento no es primo. ¿Qué forma se incumple?",
+                  "answer1_es": "1FN necesariamente",
+                  "answer2_es": "3FN",
+                  "answer3_es": "2FN necesariamente",
+                  "answer4_es": "4FN pero no 3FN",
+                  "solution": "2",
+                  "textClarification_es": "<p>NombreDepartamento depende transitivamente del empleado.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Cuál es la condición formal de 3FN para X→A no trivial?",
+                  "answer1_es": "X debe ser una FK",
+                  "answer2_es": "A debe ser siempre no primo",
+                  "answer3_es": "X es superclave o A es atributo primo",
+                  "answer4_es": "X y A deben ser disjuntos y simples",
+                  "solution": "3",
+                  "textClarification_es": "<p>La excepción de atributo primo distingue 3FN de FNBC.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Cuál es el requisito de FNBC?",
+                  "answer1_es": "Toda DF debe ser trivial",
+                  "answer2_es": "Toda dependencia de reunión se elimina",
+                  "answer3_es": "Todo determinante debe tener un único atributo",
+                  "answer4_es": "Todo determinante de una DF no trivial es superclave",
+                  "solution": "4",
+                  "textClarification_es": "<p>FNBC exige superclave para el determinante de toda DF no trivial.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Qué diferencia FNBC de 3FN?",
+                  "answer1_es": "FNBC elimina la excepción de que el atributo derecho sea primo",
+                  "answer2_es": "FNBC permite dependencias parciales",
+                  "answer3_es": "3FN es más estricta que FNBC",
+                  "answer4_es": "FNBC solo exige atomicidad",
+                  "solution": "1",
+                  "textClarification_es": "<p>En FNBC no basta con que el atributo dependiente pertenezca a una clave.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "¿Qué implica que no haya claves candidatas compuestas?",
+                  "answer1_es": "Cumple FNBC siempre",
+                  "answer2_es": "Por sí solo no garantiza FNBC",
+                  "answer3_es": "Impide cumplir 2FN",
+                  "answer4_es": "Impide cumplir 3FN",
+                  "solution": "2",
+                  "textClarification_es": "<p>Pueden existir dependencias transitivas que incumplan FNBC.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "¿Qué forma normal se ocupa específicamente de dependencias multivaluadas?",
+                  "answer1_es": "1FN",
+                  "answer2_es": "2FN",
+                  "answer3_es": "4FN",
+                  "answer4_es": "5FN",
+                  "solution": "3",
+                  "textClarification_es": "<p>4FN controla dependencias multivaluadas no triviales con determinante no superclave.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "Un restaurante tiene salsas y zonas independientes. ¿Qué descomposición es adecuada?",
+                  "answer1_es": "SALSA_ZONA exclusivamente",
+                  "answer2_es": "RESTAURANTE sin atributos adicionales",
+                  "answer3_es": "RESTAURANTE_SALSA_ZONA se mantiene siempre",
+                  "answer4_es": "RESTAURANTE_SALSA y RESTAURANTE_ZONA",
+                  "solution": "4",
+                  "textClarification_es": "<p>Se representan los conjuntos independientes en relaciones separadas.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "¿Qué exige 5FN?",
+                  "answer1_es": "Que las dependencias de reunión no triviales estén implicadas por las claves candidatas",
+                  "answer2_es": "Que toda relación tenga cinco atributos",
+                  "answer3_es": "Que ninguna tabla pueda unirse a otra",
+                  "answer4_es": "Que todas las relaciones tengan una clave compuesta",
+                  "solution": "1",
+                  "textClarification_es": "<p>También llamada forma normal de proyección-unión.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "¿Cuándo es válida una descomposición ternaria en tres proyecciones binarias?",
+                  "answer1_es": "Siempre que las tablas tengan una FK",
+                  "answer2_es": "Cuando la dependencia de reunión garantiza reconstrucción sin pérdida ni tuplas espurias",
+                  "answer3_es": "Siempre, con cualquier conjunto de datos",
+                  "answer4_es": "Solo cuando los atributos son enteros",
+                  "solution": "2",
+                  "textClarification_es": "<p>No se pueden dividir arbitrariamente las relaciones en sus pares.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "¿Cuál puede ser el objetivo de desnormalizar?",
+                  "answer1_es": "Impedir toda consulta conjunta",
+                  "answer2_es": "Eliminar los índices",
+                  "answer3_es": "Reducir el coste de uniones frecuentes introduciendo redundancia controlada",
+                  "answer4_es": "Evitar definir restricciones",
+                  "solution": "3",
+                  "textClarification_es": "<p>Se trata de una decisión de diseño para determinados patrones de acceso.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "¿Cuál es la secuencia correcta?",
+                  "answer1_es": "1FN→3FN→2FN→4FN→FNBC→5FN",
+                  "answer2_es": "1FN→2FN→FNBC→3FN→4FN→5FN",
+                  "answer3_es": "1FN→2FN→3FN→5FN→FNBC→4FN",
+                  "answer4_es": "1FN→2FN→3FN→FNBC→4FN→5FN",
+                  "solution": "4",
+                  "textClarification_es": "<p>Cada forma de la secuencia refuerza las restricciones anteriores.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

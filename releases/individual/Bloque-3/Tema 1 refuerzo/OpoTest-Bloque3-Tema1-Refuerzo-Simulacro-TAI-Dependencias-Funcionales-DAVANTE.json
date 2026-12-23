@@ -1,0 +1,206 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926329"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926329",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926329",
+          "name": "Simulacro TAI — Dependencias funcionales (práctica de cálculo)",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "16",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={A→B, B→C}. ¿Cuál es A⁺?",
+                  "answer1_es": "AB",
+                  "answer2_es": "ABC",
+                  "answer3_es": "ABCD",
+                  "answer4_es": "AC",
+                  "solution": "2",
+                  "textClarification_es": "<p>A → B añade B y B → C añade C. D no es alcanzable.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "R(A,B,C,D,E), F={AB→C, C→D, D→E}. ¿Cuál es A⁺?",
+                  "answer1_es": "ABCDE",
+                  "answer2_es": "ACDE",
+                  "answer3_es": "AB",
+                  "answer4_es": "A",
+                  "solution": "4",
+                  "textClarification_es": "<p>AB → C necesita A y B simultáneamente; con A sola no se activa ninguna dependencia.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "R(A,B,C,D,E), F={A→B, C→D, BD→E}. ¿Cuál es la única clave candidata?",
+                  "answer1_es": "AC",
+                  "answer2_es": "AB",
+                  "answer3_es": "CD",
+                  "answer4_es": "AE",
+                  "solution": "1",
+                  "textClarification_es": "<p>A y C no aparecen a la derecha. AC añade B, D y luego E. Ambos son necesarios.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={A→B, B→A, D→C}. ¿Cuáles son todas las claves candidatas?",
+                  "answer1_es": "AB y CD",
+                  "answer2_es": "AD únicamente",
+                  "answer3_es": "AD y BD",
+                  "answer4_es": "AC y BC",
+                  "solution": "3",
+                  "textClarification_es": "<p>D es obligatorio y necesita A o B para obtener ambos; D permite alcanzar C.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={AB→C, B→D}. Suponiendo 1FN, ¿cuál es la forma normal máxima hasta FNBC?",
+                  "answer1_es": "1FN",
+                  "answer2_es": "2FN",
+                  "answer3_es": "3FN",
+                  "answer4_es": "FNBC",
+                  "solution": "1",
+                  "textClarification_es": "<p>AB es la clave; B → D es una dependencia parcial de D, que no es primo.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={A→B, B→C, A→D}. Suponiendo 1FN, ¿cuál es la forma normal máxima hasta FNBC?",
+                  "answer1_es": "1FN",
+                  "answer2_es": "2FN",
+                  "answer3_es": "3FN",
+                  "answer4_es": "FNBC",
+                  "solution": "2",
+                  "textClarification_es": "<p>A es la única clave simple, pero B → C incumple 3FN: B no es superclave y C no es primo.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "R(A,B,C), F={AB→C, C→A}. Suponiendo 1FN, ¿cuál es la forma normal máxima hasta FNBC?",
+                  "answer1_es": "1FN",
+                  "answer2_es": "2FN",
+                  "answer3_es": "FNBC",
+                  "answer4_es": "3FN",
+                  "solution": "4",
+                  "textClarification_es": "<p>AB y BC son claves. Todos los atributos son primos, pero C → A incumple FNBC porque C no es superclave.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={A→B, B→A, A→C, C→D, D→A}. ¿Cuáles son todas las claves candidatas?",
+                  "answer1_es": "AB y CD",
+                  "answer2_es": "A y B",
+                  "answer3_es": "A, B, C y D",
+                  "answer4_es": "A, C y D",
+                  "solution": "3",
+                  "textClarification_es": "<p>Cada atributo alcanza A y desde A se obtienen B, C y D. Cada uno constituye una clave simple.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "Si A→B y BC→D, ¿qué dependencia se puede deducir con seguridad?",
+                  "answer1_es": "C→D",
+                  "answer2_es": "AC→D",
+                  "answer3_es": "A→D",
+                  "answer4_es": "D→A",
+                  "solution": "2",
+                  "textClarification_es": "<p>Por aumento AC→BC, y por transitividad AC→D.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "R(A,B,C), F={A→B, B→C}. ¿Qué descomposición elimina la infracción de FNBC, sin pérdida y conservando las dependencias?",
+                  "answer1_es": "R₁(A,B), R₂(B,C)",
+                  "answer2_es": "R₁(A,C), R₂(B,C)",
+                  "answer3_es": "R₁(A), R₂(B,C)",
+                  "answer4_es": "R₁(A,B), R₂(A,C)",
+                  "solution": "1",
+                  "textClarification_es": "<p>AB conserva A→B y BC conserva B→C. La intersección B determina BC; la reunión no pierde información.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

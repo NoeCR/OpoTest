@@ -1,0 +1,182 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926331"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926331",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926331",
+          "name": "Simulacro TAI — Partición y optimización",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "18",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "Se divide FACTURA en FACTURA_2025 y FACTURA_2026, ambas con los mismos atributos. ¿Qué técnica se utiliza?",
+                  "answer1_es": "Partición vertical",
+                  "answer2_es": "Partición horizontal",
+                  "answer3_es": "Normalización a 2FN",
+                  "answer4_es": "Proyección",
+                  "solution": "2",
+                  "textClarification_es": "<p>Se separan filas por año sin cambiar las estructura de columnas.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué operación reconstruye una tabla a partir de dos particiones horizontales disjuntas que cubren todas sus filas?",
+                  "answer1_es": "JOIN",
+                  "answer2_es": "Intersección",
+                  "answer3_es": "UNION",
+                  "answer4_es": "Producto cartesiano",
+                  "solution": "3",
+                  "textClarification_es": "<p>UNION reúne las filas de ambas relaciones con esquemas compatibles.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "Se separan los datos generales de los empleados de sus salarios, conservando el identificador en ambas tablas. ¿Qué técnica es?",
+                  "answer1_es": "Partición vertical",
+                  "answer2_es": "Partición horizontal",
+                  "answer3_es": "Agrupación por filas",
+                  "answer4_es": "Desnormalización obligatoria",
+                  "solution": "1",
+                  "textClarification_es": "<p>Se distribuyen columnas y se conserva la clave para reconstruir los datos.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "En una partición vertical completa, con una fila por entidad en cada fragmento, ¿qué ocurre con el grado y la cardinalidad?",
+                  "answer1_es": "El grado se mantiene y la cardinalidad disminuye",
+                  "answer2_es": "Ambos se mantienen",
+                  "answer3_es": "Ambos se reducen",
+                  "answer4_es": "El grado disminuye y la cardinalidad se mantiene",
+                  "solution": "4",
+                  "textClarification_es": "<p>Se distribuyen atributos, no filas.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué combinación de operaciones del álgebra relacional genera respectivamente particiones horizontales y verticales?",
+                  "answer1_es": "Proyección y selección",
+                  "answer2_es": "Selección y proyección",
+                  "answer3_es": "Reunión y unión",
+                  "answer4_es": "Unión y diferencia",
+                  "solution": "2",
+                  "textClarification_es": "<p>La selección filtra filas y la proyección selecciona atributos.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué ventaja puede proporcionar almacenar Rector, Vicerrector1, Vicerrector2 y Vicerrector3 en una sola tabla?",
+                  "answer1_es": "Admitir vicerrectores ilimitados",
+                  "answer2_es": "Eliminar valores nulos",
+                  "answer3_es": "Evitar ciertas reuniones al consultar esos datos",
+                  "answer4_es": "Garantizar la FNBC",
+                  "solution": "3",
+                  "textClarification_es": "<p>Al acceder a una tabla única se pueden evitar reuniones, pero no se garantiza una mejora en todos los casos.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Cuál es un inconveniente del diseño con exactamente tres columnas para vicerrectores?",
+                  "answer1_es": "Limita el número que puede registrarse sin modificar el esquema",
+                  "answer2_es": "Impide identificar la universidad",
+                  "answer3_es": "Obliga a realizar más reuniones siempre",
+                  "answer4_es": "Aumenta el grado de normalización necesariamente",
+                  "solution": "1",
+                  "textClarification_es": "<p>Un cuarto vicerrector exigiría cambiar la estructura o usar otra representación.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Cuál de las siguientes afirmaciones sobre la optimización es correcta?",
+                  "answer1_es": "Obliga a incumplir 1FN",
+                  "answer2_es": "Consiste exclusivamente en desnormalizar",
+                  "answer3_es": "Solo se realiza mediante partición horizontal",
+                  "answer4_es": "Busca eficiencia; puede aplicar particiones, índices u otras técnicas",
+                  "solution": "4",
+                  "textClarification_es": "<p>La desnormalización es una técnica posible, no un requisito.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
