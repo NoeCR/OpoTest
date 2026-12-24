@@ -1,0 +1,1624 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926332",
+              "926333",
+              "926334"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926332",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926332",
+          "name": "Simulacro TAI — Diseño físico",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "19",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Cuál es la entrada principal del diseño físico?",
+                  "answer1_es": "Esquema conceptual local",
+                  "answer2_es": "Esquema lógico global",
+                  "answer3_es": "Especificación de requisitos exclusivamente",
+                  "answer4_es": "Esquema físico anterior",
+                  "solution": "2",
+                  "textClarification_es": "<p>El diseño físico parte del esquema lógico global.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué característica distingue el diseño físico del lógico?",
+                  "answer1_es": "El físico no depende del SGBD",
+                  "answer2_es": "El físico es independiente del almacenamiento",
+                  "answer3_es": "El físico define la implementación específica del SGBD",
+                  "answer4_es": "El físico se limita a identificar entidades",
+                  "solution": "3",
+                  "textClarification_es": "<p>La implementación y los métodos de acceso dependen del SGBD concreto.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuál es el orden de las cuatro fases?",
+                  "answer1_es": "Traducción, representación, seguridad, monitorización",
+                  "answer2_es": "Representación, traducción, seguridad, monitorización",
+                  "answer3_es": "Traducción, seguridad, representación, monitorización",
+                  "answer4_es": "Seguridad, traducción, monitorización, representación",
+                  "solution": "1",
+                  "textClarification_es": "<p>TRSM: traducción, representación física, seguridad y monitorización.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué información del diccionario de datos se utiliza al diseñar un atributo derivado?",
+                  "answer1_es": "Únicamente su nombre",
+                  "answer2_es": "Solo el tamaño físico",
+                  "answer3_es": "La frecuencia de consultas y el coste de CPU",
+                  "answer4_es": "Dominio, valor por defecto, nulabilidad y fórmula",
+                  "solution": "4",
+                  "textClarification_es": "<p>La fórmula es necesaria cuando el atributo es derivado, junto con las demás características.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué mecanismos pueden implementar las reglas de negocio?",
+                  "answer1_es": "Exclusivamente índices secundarios",
+                  "answer2_es": "Mecanismos del SGBD, triggers y programas de aplicación",
+                  "answer3_es": "Solo vistas y claves foráneas",
+                  "answer4_es": "Únicamente programas externos",
+                  "solution": "2",
+                  "textClarification_es": "<p>Las reglas se implementan mediante mecanismos del SGBD, disparadores o programas.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué criterios debe equilibrar la representación física?",
+                  "answer1_es": "Nulabilidad, unicidad y minimalidad",
+                  "answer2_es": "CPU, disco y red exclusivamente",
+                  "answer3_es": "Productividad, tiempo de respuesta y espacio en disco",
+                  "answer4_es": "Cardinalidad, grado y dominio",
+                  "solution": "3",
+                  "textClarification_es": "<p>Los tres criterios son productividad, tiempo de respuesta y espacio.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué recursos se consideran en el diseño de la representación física?",
+                  "answer1_es": "Memoria principal, CPU, disco y red",
+                  "answer2_es": "CPU y memoria secundaria exclusivamente",
+                  "answer3_es": "Solo disco y red",
+                  "answer4_es": "Únicamente memoria principal y CPU",
+                  "solution": "1",
+                  "textClarification_es": "<p>Se consideran los cuatro recursos: memoria principal, CPU, disco/E/S y red.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Cuál es el orden de los cinco pasos de representación física?",
+                  "answer1_es": "Ficheros, transacciones, índices, espacio, redundancias",
+                  "answer2_es": "Transacciones, índices, ficheros, redundancias, espacio",
+                  "answer3_es": "Transacciones, ficheros, redundancias, índices, espacio",
+                  "answer4_es": "Transacciones, ficheros, índices, redundancias, espacio",
+                  "solution": "4",
+                  "textClarification_es": "<p>AFIRE: análisis de transacciones, ficheros, índices, redundancias y espacio.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "Al escoger índices secundarios, ¿qué factor debe valorarse especialmente?",
+                  "answer1_es": "Solo el número de atributos de la PK",
+                  "answer2_es": "El coste de mantenimiento frente al beneficio en consultas",
+                  "answer3_es": "Únicamente el tamaño de las vistas",
+                  "answer4_es": "La eliminación de toda redundancia",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los índices agilizan accesos, pero ocupan espacio y se mantienen cuando cambian datos.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿En qué situación resulta especialmente razonable considerar redundancias controladas?",
+                  "answer1_es": "Muchas actualizaciones y ninguna consulta",
+                  "answer2_es": "Cuando no existen datos derivados",
+                  "answer3_es": "Muchas consultas y pocas actualizaciones",
+                  "answer4_es": "Siempre, con independencia de la carga",
+                  "solution": "3",
+                  "textClarification_es": "<p>Las lecturas frecuentes pueden beneficiarse de redundancia controlada, con menor coste de actualización.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué dos tareas comprende el diseño de los mecanismos de seguridad?",
+                  "answer1_es": "Diseñar vistas de usuario y reglas de acceso",
+                  "answer2_es": "Analizar transacciones y estimar disco",
+                  "answer3_es": "Diseñar índices y archivos",
+                  "answer4_es": "Normalizar tablas y seleccionar claves",
+                  "solution": "1",
+                  "textClarification_es": "<p>Se diseñan las vistas de los esquemas locales y los permisos de usuarios o grupos.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Qué debe hacerse si, tras la puesta en marcha, las prestaciones son insatisfactorias?",
+                  "answer1_es": "Regresar siempre al modelo conceptual sin medir",
+                  "answer2_es": "Eliminar automáticamente todos los índices",
+                  "answer3_es": "Prohibir modificaciones del diseño físico",
+                  "answer4_es": "Monitorizar con herramientas del SGBD y ajustar el esquema",
+                  "solution": "4",
+                  "textClarification_es": "<p>La monitorización permite detectar problemas y ajustar el sistema conforme a las prestaciones y requisitos.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "926333",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926333",
+          "name": "Simulacro TAI — Refuerzo de los cinco errores",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "20",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué caracteriza al diagrama de contexto de un DFD?",
+                  "answer1_es": "Representa el sistema como un único proceso y sus intercambios externos",
+                  "answer2_es": "Representa todas las tablas físicas",
+                  "answer3_es": "Muestra las claves candidatas de cada entidad",
+                  "answer4_es": "Desglosa todos los subprocesos internos",
+                  "solution": "1",
+                  "textClarification_es": "<p>El contexto marca la frontera entre el sistema y las entidades externas.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "Al descomponer el proceso de contexto en procesos internos, ¿qué debe mantenerse?",
+                  "answer1_es": "El número de procesos",
+                  "answer2_es": "Los flujos externos coherentes con el contexto",
+                  "answer3_es": "El número de almacenes",
+                  "answer4_es": "Las cardinalidades E/R",
+                  "solution": "2",
+                  "textClarification_es": "<p>El balance conserva las entradas y salidas externas del proceso padre.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "PERSONAL(id, nombre), PROFESOR(id PK/FK, materia), ADMINISTRATIVO(id PK/FK, unidad). ¿Qué método se aplica?",
+                  "answer1_es": "Método 3",
+                  "answer2_es": "Método 2",
+                  "answer3_es": "Método 1",
+                  "answer4_es": "Partición horizontal",
+                  "solution": "3",
+                  "textClarification_es": "<p>Una tabla por entidad; el identificador de cada subtipo es PK y FK hacia el padre.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Cuándo admite el temario el método 3, solo tablas de hijos?",
+                  "answer1_es": "Parcial y exclusiva",
+                  "answer2_es": "Total y superpuesta",
+                  "answer3_es": "Parcial y superpuesta",
+                  "answer4_es": "Total y exclusiva",
+                  "solution": "4",
+                  "textClarification_es": "<p>Toda instancia pertenece a un subtipo y no se repite en varios.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué dependencia se cumple por reflexividad sin ninguna otra información?",
+                  "answer1_es": "BCD→BD",
+                  "answer2_es": "B→CD",
+                  "answer3_es": "CD→B",
+                  "answer4_es": "B→D",
+                  "solution": "1",
+                  "textClarification_es": "<p>BD es subconjunto de BCD.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "Si A→C, ¿qué deducción por aumento con B es correcta?",
+                  "answer1_es": "C→A",
+                  "answer2_es": "AB→BC",
+                  "answer3_es": "B→AC",
+                  "answer4_es": "AC→B",
+                  "solution": "2",
+                  "textClarification_es": "<p>Añadimos B a los dos lados de A→C.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "Si A→B y BD→E, ¿qué dependencia se deduce por pseudotransitividad?",
+                  "answer1_es": "D→E",
+                  "answer2_es": "A→E",
+                  "answer3_es": "AD→E",
+                  "answer4_es": "E→A",
+                  "solution": "3",
+                  "textClarification_es": "<p>AD→BD por aumento, y BD→E por transitividad.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={B→C,C→D}. ¿Cuál es la única clave candidata?",
+                  "answer1_es": "B",
+                  "answer2_es": "BC",
+                  "answer3_es": "BD",
+                  "answer4_es": "AB",
+                  "solution": "4",
+                  "textClarification_es": "<p>AB⁺=ABCD; A y B no se obtienen mediante otras dependencias y ambos son necesarios.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={A→B,B→C,C→D}. ¿Qué conjunto es superclave NO candidata?",
+                  "answer1_es": "AC",
+                  "answer2_es": "B",
+                  "answer3_es": "C",
+                  "answer4_es": "A",
+                  "solution": "1",
+                  "textClarification_es": "<p>A ya determina toda R; AC contiene A como subconjunto suficiente.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "R(A,B,C,D,E), F={AB→C,C→D,D→E}. ¿Cuál es B⁺?",
+                  "answer1_es": "BCDE",
+                  "answer2_es": "B",
+                  "answer3_es": "ABCDE",
+                  "answer4_es": "BD",
+                  "solution": "2",
+                  "textClarification_es": "<p>La dependencia AB→C no se activa sin A.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "R(A,B,C,D,E), F={AB→C,C→D,D→E}. ¿Cuál NO está implicada por F?",
+                  "answer1_es": "AB→E",
+                  "answer2_es": "C→E",
+                  "answer3_es": "A→E",
+                  "answer4_es": "AB→D",
+                  "solution": "3",
+                  "textClarification_es": "<p>A⁺=A; AB y C alcanzan E por transitividad.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={A→B,B→A,CD→A}. ¿Cuáles son todas las claves candidatas?",
+                  "answer1_es": "AC y BC",
+                  "answer2_es": "A y B",
+                  "answer3_es": "AB y CD",
+                  "answer4_es": "CD",
+                  "solution": "4",
+                  "textClarification_es": "<p>C y D son obligatorios; CD añade A y B. CD es mínima y única.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "926334",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926334",
+          "name": "Simulacro final TAI — Diseño de bases de datos",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "21",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "Un diseño satisface todos los requisitos pero resulta muy difícil de modificar. ¿Qué objetivo básico queda comprometido?",
+                  "answer1_es": "Evitar toda consulta",
+                  "answer2_es": "Aumentar redundancia",
+                  "answer3_es": "Definir el SGBD antes de los requisitos",
+                  "answer4_es": "Facilitar el mantenimiento",
+                  "solution": "4",
+                  "textClarification_es": "<p>Los objetivos son satisfacer los requisitos del software y facilitar el mantenimiento.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "El domicilio de un cliente figura distinto en dos copias del mismo dato. ¿Qué problema se manifiesta?",
+                  "answer1_es": "Independencia física",
+                  "answer2_es": "Cardinalidad excesiva",
+                  "answer3_es": "Participación parcial",
+                  "answer4_es": "Inconsistencia",
+                  "solution": "4",
+                  "textClarification_es": "<p>La redundancia es duplicación; la inconsistencia es que las copias contienen valores contradictorios.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "Dos procesos leen el saldo inicial y uno sobrescribe la actualización del otro. ¿Qué anomalía se produce?",
+                  "answer1_es": "Pérdida de actualización",
+                  "answer2_es": "Dependencia transitiva",
+                  "answer3_es": "Fallo de dominio",
+                  "answer4_es": "Lectura de una vista",
+                  "solution": "1",
+                  "textClarification_es": "<p>La concurrencia no controlada puede producir pérdida de actualizaciones, lecturas no confirmadas e inconsistencias.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Cuál de estos objetivos NO corresponde a un buen diseño según Grayson?",
+                  "answer1_es": "Reflejar el problema real",
+                  "answer2_es": "Mantener la integridad en el tiempo",
+                  "answer3_es": "Duplicar sistemáticamente datos para evitar relaciones",
+                  "answer4_es": "Permitir acceso eficaz",
+                  "solution": "3",
+                  "textClarification_es": "<p>Grayson propone reflejar la realidad, representar datos esperados, evitar redundancia, dar acceso eficaz, mantener integridad y facilitar la comprensión.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "Impedir que un usuario no autorizado lea datos salariales es principalmente un requisito de:",
+                  "answer1_es": "Minimalidad",
+                  "answer2_es": "Normalización",
+                  "answer3_es": "Seguridad",
+                  "answer4_es": "Cardinalidad",
+                  "solution": "3",
+                  "textClarification_es": "<p>Seguridad controla accesos autorizados; integridad conserva datos válidos y coherentes.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "El usuario solicita que el sistema permita registrar expedientes; aún no se decide cómo representarlos. ¿En qué actividad estamos?",
+                  "answer1_es": "Creación de índices",
+                  "answer2_es": "Desnormalización",
+                  "answer3_es": "Especificación de requisitos",
+                  "answer4_es": "Diseño físico",
+                  "solution": "3",
+                  "textClarification_es": "<p>Los requisitos describen qué debe hacer el sistema; el diseño decide cómo se resolverá.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "Una necesidad que el usuario no sabe todavía que tiene se denomina:",
+                  "answer1_es": "Explícita",
+                  "answer2_es": "Física",
+                  "answer3_es": "Latente",
+                  "answer4_es": "Tácita",
+                  "solution": "3",
+                  "textClarification_es": "<p>Explícita: comunicada; tácita: difícil de expresar; latente: el usuario aún no es consciente de ella.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "Una BD almacena documentos JSON con estructuras variables. ¿Qué modelo describe mejor esa representación?",
+                  "answer1_es": "Documental NoSQL",
+                  "answer2_es": "Jerárquico de registros con punteros necesariamente",
+                  "answer3_es": "Relacional basado exclusivamente en tablas",
+                  "answer4_es": "Modelo conceptual E/R",
+                  "solution": "1",
+                  "textClarification_es": "<p>El modelo relacional organiza datos en tablas; entre los modelos NoSQL están documental, clave-valor, familias de columnas y grafos.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "¿Qué sucesión de productos es correcta?",
+                  "answer1_es": "Conceptual → físico → requisitos",
+                  "answer2_es": "Esquema físico → conceptual → lógico",
+                  "answer3_es": "Especificación → lógico → conceptual → físico",
+                  "answer4_es": "Especificación → esquema conceptual → lógico → físico",
+                  "solution": "4",
+                  "textClarification_es": "<p>El proceso comienza por requisitos y continúa con diseño conceptual, lógico y físico.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "Se cambia de un SGBD relacional a otro manteniendo el modelo relacional. ¿Qué diseño depende más directamente del cambio de implementación?",
+                  "answer1_es": "Físico",
+                  "answer2_es": "Conceptual local",
+                  "answer3_es": "Conceptual",
+                  "answer4_es": "Especificación de requisitos",
+                  "solution": "1",
+                  "textClarification_es": "<p>Conceptual: independiente de tecnología; lógico: depende del modelo; físico: del SGBD específico.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué afirmación distingue correctamente MER y DER?",
+                  "answer1_es": "DER es el modelo y MER su representación física",
+                  "answer2_es": "MER es el modelo y DER su representación gráfica",
+                  "answer3_es": "MER es una sentencia DDL",
+                  "answer4_es": "DER es un índice lógico",
+                  "solution": "2",
+                  "textClarification_es": "<p>Peter Chen presentó el MER en 1976. El DER representa gráficamente el esquema construido con el modelo.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Qué se obtiene al representar la semántica de los requisitos sin escoger SGBD?",
+                  "answer1_es": "Esquema conceptual",
+                  "answer2_es": "Esquema físico",
+                  "answer3_es": "Índice secundario",
+                  "answer4_es": "Esquema de ficheros",
+                  "solution": "1",
+                  "textClarification_es": "<p>La especificación de requisitos da lugar al esquema conceptual, de alto nivel.</p>"
+                }
+              },
+              {
+                "order": "13",
+                "q": {
+                  "text_es": "¿Qué propiedad evita introducir elementos redundantes en el modelo conceptual?",
+                  "answer1_es": "Minimalidad",
+                  "answer2_es": "Atomicidad física",
+                  "answer3_es": "Expresividad",
+                  "answer4_es": "Formalidad",
+                  "solution": "1",
+                  "textClarification_es": "<p>ESMF: expresividad, simplicidad, minimalidad y formalidad.</p>"
+                }
+              },
+              {
+                "order": "14",
+                "q": {
+                  "text_es": "En un modelo E/R, «Empleado» y «Ana, código 25» son respectivamente:",
+                  "answer1_es": "Atributo y dominio",
+                  "answer2_es": "Tipo de entidad y ocurrencia",
+                  "answer3_es": "Relación ternaria y clave",
+                  "answer4_es": "Instancia y modelo físico",
+                  "solution": "2",
+                  "textClarification_es": "<p>Una entidad tipo describe una clase de objetos; una ocurrencia es un objeto individual.</p>"
+                }
+              },
+              {
+                "order": "15",
+                "q": {
+                  "text_es": "Una dirección formada por calle, número y localidad es un atributo:",
+                  "answer1_es": "Compuesto",
+                  "answer2_es": "Multivaluado necesariamente",
+                  "answer3_es": "Derivado necesariamente",
+                  "answer4_es": "Identificador alternativo",
+                  "solution": "1",
+                  "textClarification_es": "<p>Compuesto se divide en componentes; multivaluado admite varios valores por entidad.</p>"
+                }
+              },
+              {
+                "order": "16",
+                "q": {
+                  "text_es": "Si la edad se calcula a partir de la fecha de nacimiento y la fecha actual, ¿cómo se clasifica la edad?",
+                  "answer1_es": "Recursiva",
+                  "answer2_es": "Identificadora",
+                  "answer3_es": "Multivaluada",
+                  "answer4_es": "Derivada",
+                  "solution": "4",
+                  "textClarification_es": "<p>Un atributo derivado puede obtenerse de otros datos mediante una fórmula o cálculo.</p>"
+                }
+              },
+              {
+                "order": "17",
+                "q": {
+                  "text_es": "Una línea de pedido se identifica por número de pedido y número de línea. ¿Qué tipo de entidad representa la línea si depende de su pedido para identificarse?",
+                  "answer1_es": "Relación recursiva",
+                  "answer2_es": "Fuerte independiente",
+                  "answer3_es": "Débil",
+                  "answer4_es": "Atributo compuesto",
+                  "solution": "3",
+                  "textClarification_es": "<p>Una entidad débil depende de la identificación de una entidad propietaria; suele tener un discriminante parcial.</p>"
+                }
+              },
+              {
+                "order": "18",
+                "q": {
+                  "text_es": "Una relación entre Proveedor, Pieza y Proyecto tiene grado:",
+                  "answer1_es": "N:M",
+                  "answer2_es": "Uno",
+                  "answer3_es": "Dos",
+                  "answer4_es": "Tres",
+                  "solution": "4",
+                  "textClarification_es": "<p>El grado es el número de tipos de entidad participantes; la cardinalidad expresa sus límites de asociación.</p>"
+                }
+              },
+              {
+                "order": "19",
+                "q": {
+                  "text_es": "Todo empleado debe pertenecer a un departamento; un departamento puede no tener empleados. ¿Cuál es la participación de Empleado?",
+                  "answer1_es": "Disjunta",
+                  "answer2_es": "Recursiva",
+                  "answer3_es": "Parcial",
+                  "answer4_es": "Total",
+                  "solution": "4",
+                  "textClarification_es": "<p>Total u obligatoria implica participación mínima uno; parcial permite cero.</p>"
+                }
+              },
+              {
+                "order": "20",
+                "q": {
+                  "text_es": "Un empleado puede ser técnico y docente simultáneamente. ¿Qué propiedad presenta esa especialización?",
+                  "answer1_es": "Total necesariamente",
+                  "answer2_es": "Exclusiva",
+                  "answer3_es": "Superpuesta",
+                  "answer4_es": "Parcial necesariamente",
+                  "solution": "3",
+                  "textClarification_es": "<p>Exclusiva: subtipos disjuntos; superpuesta: pueden coincidir. Total: todo padre pertenece a algún hijo; parcial: puede no pertenecer.</p>"
+                }
+              },
+              {
+                "order": "21",
+                "q": {
+                  "text_es": "Ventas y Compras representan de forma diferente al proveedor. ¿Qué operación permite obtener una visión común?",
+                  "answer1_es": "Integrar esquemas conceptuales locales",
+                  "answer2_es": "Desnormalizar tablas físicas",
+                  "answer3_es": "Aplicar mantenimiento en cascada",
+                  "answer4_es": "Crear un índice secundario",
+                  "solution": "1",
+                  "textClarification_es": "<p>Los esquemas locales son vistas de usuario; el global integra sus necesidades y resuelve conflictos semánticos.</p>"
+                }
+              },
+              {
+                "order": "22",
+                "q": {
+                  "text_es": "¿Qué actividad debe preceder a la elección de claves y restricciones de las entidades?",
+                  "answer1_es": "Estimar espacio físico",
+                  "answer2_es": "Crear tablas con CREATE TABLE",
+                  "answer3_es": "Identificar entidades y relaciones relevantes",
+                  "answer4_es": "Crear permisos por usuario",
+                  "solution": "3",
+                  "textClarification_es": "<p>El diseño conceptual comprende identificar entidades, relaciones, atributos, dominios y candidatos a identificador, además de restricciones.</p>"
+                }
+              },
+              {
+                "order": "23",
+                "q": {
+                  "text_es": "La representación permite registrar clientes, pero impide realizar una operación requerida por el usuario. ¿Qué actividad habría detectado esto?",
+                  "answer1_es": "Validación frente a las transacciones del usuario",
+                  "answer2_es": "Creación de índices",
+                  "answer3_es": "Partición horizontal",
+                  "answer4_es": "Cálculo de tamaño de bloque",
+                  "solution": "1",
+                  "textClarification_es": "<p>Se revisa el modelo y se valida que soporta las operaciones requeridas antes de confirmar con usuarios.</p>"
+                }
+              },
+              {
+                "order": "24",
+                "q": {
+                  "text_es": "La antigüedad de un contrato se obtiene a partir de su fecha de inicio. ¿Dónde se debe documentar su carácter calculado?",
+                  "answer1_es": "Únicamente índice secundario",
+                  "answer2_es": "Diagrama físico de discos",
+                  "answer3_es": "Tabla de permisos",
+                  "answer4_es": "Diccionario de datos",
+                  "solution": "4",
+                  "textClarification_es": "<p>El diccionario describe los atributos, dominios y características, incluidas reglas de cálculo de derivados.</p>"
+                }
+              },
+              {
+                "order": "25",
+                "q": {
+                  "text_es": "Una asociación puede deducirse completamente de otras ya representadas. ¿Qué conviene hacer?",
+                  "answer1_es": "Convertirla siempre en jerarquía",
+                  "answer2_es": "Duplicarla obligatoriamente",
+                  "answer3_es": "Revisar si puede eliminarse sin perder semántica",
+                  "answer4_es": "Cambiarla por atributo multivaluado",
+                  "solution": "3",
+                  "textClarification_es": "<p>Debe comprobarse si es redundante y si la eliminación mantiene la información y restricciones necesarias.</p>"
+                }
+              },
+              {
+                "order": "26",
+                "q": {
+                  "text_es": "¿Qué tipo de diagrama describe el movimiento y transformación de datos en un sistema, más que la secuencia de control?",
+                  "answer1_es": "Diagrama de clases",
+                  "answer2_es": "Diagrama de flujo de datos",
+                  "answer3_es": "DER",
+                  "answer4_es": "Diagrama de índices",
+                  "solution": "2",
+                  "textClarification_es": "<p>El DFD representa flujos de datos entre procesos, almacenes y entidades externas.</p>"
+                }
+              },
+              {
+                "order": "27",
+                "q": {
+                  "text_es": "¿Cuál de estos elementos representa datos persistentes usados por procesos en un DFD?",
+                  "answer1_es": "Entidad débil",
+                  "answer2_es": "Clave candidata",
+                  "answer3_es": "Decisión de control",
+                  "answer4_es": "Almacén de datos",
+                  "solution": "4",
+                  "textClarification_es": "<p>Los elementos básicos son procesos, flujos de datos, almacenes y entidades externas.</p>"
+                }
+              },
+              {
+                "order": "28",
+                "q": {
+                  "text_es": "¿En qué nivel se representa normalmente el sistema completo como un proceso y sus intercambios con el exterior?",
+                  "answer1_es": "DER extendido",
+                  "answer2_es": "Nivel interno de almacenamiento",
+                  "answer3_es": "Diagrama de secuencias",
+                  "answer4_es": "Diagrama de contexto",
+                  "solution": "4",
+                  "textClarification_es": "<p>El contexto delimita el sistema y muestra las entidades externas y flujos que atraviesan la frontera.</p>"
+                }
+              },
+              {
+                "order": "29",
+                "q": {
+                  "text_es": "Al desarrollar un proceso en un DFD de nivel inferior, ¿qué debe conservarse?",
+                  "answer1_es": "Coherencia de los flujos que entran y salen del proceso padre",
+                  "answer2_es": "La organización física de ficheros",
+                  "answer3_es": "El mismo identificador de todas las entidades externas",
+                  "answer4_es": "El mismo número exacto de procesos internos",
+                  "solution": "1",
+                  "textClarification_es": "<p>El balance exige coherencia entre interfaces del proceso padre y las de su descomposición.</p>"
+                }
+              },
+              {
+                "order": "30",
+                "q": {
+                  "text_es": "En un sistema de pedidos, un cliente envía solicitudes desde fuera del sistema. ¿Qué símbolo conceptual le corresponde?",
+                  "answer1_es": "Proceso interno",
+                  "answer2_es": "Entidad externa",
+                  "answer3_es": "Almacén de datos",
+                  "answer4_es": "Flujo de control",
+                  "solution": "2",
+                  "textClarification_es": "<p>La entidad externa es fuente o destino fuera del sistema; el proceso transforma datos.</p>"
+                }
+              },
+              {
+                "order": "31",
+                "q": {
+                  "text_es": "¿Qué diagrama se utiliza para mostrar pasos de un algoritmo y caminos de ejecución?",
+                  "answer1_es": "Esquema relacional",
+                  "answer2_es": "DFD exclusivamente",
+                  "answer3_es": "Flujograma",
+                  "answer4_es": "Modelo E/R",
+                  "solution": "3",
+                  "textClarification_es": "<p>El flujograma expresa control y orden de ejecución; el DFD describe circulación y transformación de datos.</p>"
+                }
+              },
+              {
+                "order": "32",
+                "q": {
+                  "text_es": "Un diagrama sitúa los departamentos en cabeceras y sus tareas debajo. ¿Qué tipo es?",
+                  "answer1_es": "Matricial",
+                  "answer2_es": "Relacional",
+                  "answer3_es": "Recursivo",
+                  "answer4_es": "Lineal",
+                  "solution": "1",
+                  "textClarification_es": "<p>El matricial asigna actividades a agentes; el lineal ordena actividades según ejecución.</p>"
+                }
+              },
+              {
+                "order": "33",
+                "q": {
+                  "text_es": "¿Qué etiqueta es apropiada para un rombo de decisión?",
+                  "answer1_es": "¿Está aprobado el pedido?",
+                  "answer2_es": "Documento recibido",
+                  "answer3_es": "Inicio del proceso",
+                  "answer4_es": "Registrar pedido",
+                  "solution": "1",
+                  "textClarification_es": "<p>Las decisiones se nombran mediante preguntas; las tareas mediante verbos de acción.</p>"
+                }
+              },
+              {
+                "order": "34",
+                "q": {
+                  "text_es": "Una caja «Validar datos» tiene tres flechas de salida según el resultado. ¿Qué modificación procede según las reglas del temario?",
+                  "answer1_es": "Permitir tres flechas si están etiquetadas",
+                  "answer2_es": "Eliminar las flechas de entrada",
+                  "answer3_es": "Añadir una decisión que separe las rutas",
+                  "answer4_es": "Convertir la caja en conector sin decisión",
+                  "solution": "3",
+                  "textClarification_es": "<p>De un símbolo de proceso sale una sola línea; para varias rutas se usa decisión.</p>"
+                }
+              },
+              {
+                "order": "35",
+                "q": {
+                  "text_es": "¿Cuál es una regla de construcción correcta?",
+                  "answer1_es": "Notación específica para cada lenguaje",
+                  "answer2_es": "Construcción siempre de abajo arriba",
+                  "answer3_es": "Flujos rectos horizontales o verticales y conectados a símbolos",
+                  "answer4_es": "Flechas diagonales libres y sin conexión",
+                  "solution": "3",
+                  "textClarification_es": "<p>Las líneas rectas y conectadas se organizan normalmente de arriba abajo y de izquierda a derecha.</p>"
+                }
+              },
+              {
+                "order": "36",
+                "q": {
+                  "text_es": "Un flujograma ocupa varias páginas. ¿Qué debe utilizarse para marcar su continuación?",
+                  "answer1_es": "Cajas de proceso sin salida",
+                  "answer2_es": "Conectores adecuados y páginas numeradas",
+                  "answer3_es": "Rombos en cada cambio de página",
+                  "answer4_es": "Claves foráneas",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los conectores enlazan lugares de una misma página o distintas; los subprocesos detallan procesos internos aparte.</p>"
+                }
+              },
+              {
+                "order": "37",
+                "q": {
+                  "text_es": "¿Qué afirmación sobre inicio y final es correcta según el temario?",
+                  "answer1_es": "Los flujos no necesitan final",
+                  "answer2_es": "Solo puede haber exactamente un final",
+                  "answer3_es": "Todo diagrama necesita inicio y final; puede haber varios",
+                  "answer4_es": "Un conector sustituye siempre al inicio",
+                  "solution": "3",
+                  "textClarification_es": "<p>La regla exige inicio y fin; se admiten múltiples puntos de inicio o final si procede.</p>"
+                }
+              },
+              {
+                "order": "38",
+                "q": {
+                  "text_es": "¿Qué dato corresponde a información de carga y no a un criterio de rendimiento acordado?",
+                  "answer1_es": "Espacio de almacenamiento objetivo",
+                  "answer2_es": "Tiempo de respuesta máximo",
+                  "answer3_es": "Frecuencia de las transacciones",
+                  "answer4_es": "Utilización de CPU objetivo",
+                  "solution": "3",
+                  "textClarification_es": "<p>La carga incluye volumen de datos, consultas y transacciones y su frecuencia.</p>"
+                }
+              },
+              {
+                "order": "39",
+                "q": {
+                  "text_es": "¿Cuál es el conjunto correcto de criterios de rendimiento del diseño lógico?",
+                  "answer1_es": "Entidades, relaciones y participación",
+                  "answer2_es": "Tiempo de respuesta medio/máximo, espacio y CPU",
+                  "answer3_es": "Número de claves candidatas, nulos y atributos",
+                  "answer4_es": "Grado, dominio y cardinalidad",
+                  "solution": "2",
+                  "textClarification_es": "<p>Se consideran tiempo de respuesta medio y máximo, espacio de almacenamiento y utilización de CPU.</p>"
+                }
+              },
+              {
+                "order": "40",
+                "q": {
+                  "text_es": "¿Qué utilidad corresponde a un flujograma matricial al documentar un proceso nuevo?",
+                  "answer1_es": "Determinar automáticamente claves primarias",
+                  "answer2_es": "Aclarar responsabilidades y coordinar acciones",
+                  "answer3_es": "Demostrar que todas las tablas cumplen FNBC",
+                  "answer4_es": "Calcular la ocupación exacta de disco",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los flujogramas mejoran comprensión, acuerdos, responsabilidades, indicadores, formación y gestión.</p>"
+                }
+              },
+              {
+                "order": "41",
+                "q": {
+                  "text_es": "Una relación representa una colección de registros de un tema. ¿Qué término equivale a una fila?",
+                  "answer1_es": "Tupla",
+                  "answer2_es": "Dominio",
+                  "answer3_es": "Atributo",
+                  "answer4_es": "Grado",
+                  "solution": "1",
+                  "textClarification_es": "<p>Una tabla es una relación; fila es tupla o registro; columna es atributo.</p>"
+                }
+              },
+              {
+                "order": "42",
+                "q": {
+                  "text_es": "Una tabla tiene 60 filas y 7 columnas. ¿Cuál es su cardinalidad y grado?",
+                  "answer1_es": "420 y 7",
+                  "answer2_es": "7 y 60",
+                  "answer3_es": "60 y 7",
+                  "answer4_es": "67 y 0",
+                  "solution": "3",
+                  "textClarification_es": "<p>Cardinalidad es número de tuplas; grado, número de atributos.</p>"
+                }
+              },
+              {
+                "order": "43",
+                "q": {
+                  "text_es": "Se exige que el estado de un pedido sea pendiente, enviado o cancelado. ¿Qué define ese conjunto?",
+                  "answer1_es": "Vista",
+                  "answer2_es": "Dominio",
+                  "answer3_es": "Cardinalidad",
+                  "answer4_es": "Clave alternativa",
+                  "solution": "2",
+                  "textClarification_es": "<p>El dominio define los valores válidos de un atributo.</p>"
+                }
+              },
+              {
+                "order": "44",
+                "q": {
+                  "text_es": "¿Qué objeto lógico se define habitualmente por una consulta SELECT y presenta datos de tablas subyacentes?",
+                  "answer1_es": "Disparador",
+                  "answer2_es": "Vista",
+                  "answer3_es": "Clave compuesta",
+                  "answer4_es": "Índice secundario",
+                  "solution": "2",
+                  "textClarification_es": "<p>Una vista representa una consulta como tabla lógica; puede basarse en una o varias tablas.</p>"
+                }
+              },
+              {
+                "order": "45",
+                "q": {
+                  "text_es": "Un identificador compuesto es único, pero uno de sus componentes ya identifica todas las filas por sí solo. ¿Qué propiedad incumple?",
+                  "answer1_es": "Minimalidad",
+                  "answer2_es": "Unicidad",
+                  "answer3_es": "Dominio",
+                  "answer4_es": "Integridad referencial",
+                  "solution": "1",
+                  "textClarification_es": "<p>Una clave candidata es una superclave mínima: no contiene atributos innecesarios.</p>"
+                }
+              },
+              {
+                "order": "46",
+                "q": {
+                  "text_es": "Una tabla admite DNI y código interno como claves candidatas; se elige el código como PK. ¿Qué es DNI?",
+                  "answer1_es": "Atributo no primo",
+                  "answer2_es": "Clave alternativa",
+                  "answer3_es": "Clave parcial",
+                  "answer4_es": "Clave foránea necesariamente",
+                  "solution": "2",
+                  "textClarification_es": "<p>Una clave candidata se elige como primaria y las restantes son alternativas; ambas son identificadores.</p>"
+                }
+              },
+              {
+                "order": "47",
+                "q": {
+                  "text_es": "Si A identifica toda la tabla, ¿qué es AB cuando B no es necesario?",
+                  "answer1_es": "Clave foránea",
+                  "answer2_es": "Dependencia multivaluada",
+                  "answer3_es": "Superclave no mínima",
+                  "answer4_es": "Clave candidata necesariamente",
+                  "solution": "3",
+                  "textClarification_es": "<p>Superclave determina todos los atributos; candidata es mínima.</p>"
+                }
+              },
+              {
+                "order": "48",
+                "q": {
+                  "text_es": "PEDIDO.idCliente referencia el identificador de CLIENTE. ¿Qué papel cumple en PEDIDO?",
+                  "answer1_es": "Clave candidata necesariamente",
+                  "answer2_es": "Clave alternativa necesariamente",
+                  "answer3_es": "Clave foránea",
+                  "answer4_es": "Dominio compuesto",
+                  "solution": "3",
+                  "textClarification_es": "<p>Una FK referencia una clave de otra relación o de la misma relación; no tiene que identificar al hijo.</p>"
+                }
+              },
+              {
+                "order": "49",
+                "q": {
+                  "text_es": "Si las claves candidatas son AB y AC, ¿qué atributos son primos?",
+                  "answer1_es": "Solo AB",
+                  "answer2_es": "A, B y C",
+                  "answer3_es": "Solo B y C",
+                  "answer4_es": "Solo A",
+                  "solution": "2",
+                  "textClarification_es": "<p>Primo significa pertenecer a alguna clave candidata, no únicamente a la primaria.</p>"
+                }
+              },
+              {
+                "order": "50",
+                "q": {
+                  "text_es": "Dos filas comparten el valor de X pero difieren en Y. ¿Qué implica para X → Y?",
+                  "answer1_es": "X es siempre superclave",
+                  "answer2_es": "Se confirma la dependencia",
+                  "answer3_es": "La instancia viola esa dependencia",
+                  "answer4_es": "Se confirma Y → X necesariamente",
+                  "solution": "3",
+                  "textClarification_es": "<p>Una dependencia exige que valores iguales de X impliquen valores iguales de Y en todas las instancias válidas.</p>"
+                }
+              },
+              {
+                "order": "51",
+                "q": {
+                  "text_es": "Una fila se inserta con la clave primaria NULL. ¿Qué regla específica se incumple?",
+                  "answer1_es": "Regla de negocio únicamente",
+                  "answer2_es": "Integridad referencial",
+                  "answer3_es": "Integridad de dominio exclusivamente",
+                  "answer4_es": "Integridad de entidad",
+                  "solution": "4",
+                  "textClarification_es": "<p>Entidad exige ausencia de nulos en la PK; unicidad prohíbe claves primarias repetidas.</p>"
+                }
+              },
+              {
+                "order": "52",
+                "q": {
+                  "text_es": "Dos empleados tienen el mismo código definido como PK. ¿Qué regla se incumple?",
+                  "answer1_es": "Atributo derivado",
+                  "answer2_es": "Participación parcial",
+                  "answer3_es": "Unicidad de la clave primaria",
+                  "answer4_es": "Integridad referencial",
+                  "solution": "3",
+                  "textClarification_es": "<p>La PK debe identificar de forma única cada tupla.</p>"
+                }
+              },
+              {
+                "order": "53",
+                "q": {
+                  "text_es": "Una FK no nula contiene un código de departamento inexistente. ¿Qué regla se viola?",
+                  "answer1_es": "Integridad referencial",
+                  "answer2_es": "Integridad de entidad de PK",
+                  "answer3_es": "Minimalidad",
+                  "answer4_es": "Normalización 1FN",
+                  "solution": "1",
+                  "textClarification_es": "<p>Una FK no nula debe concordar con la clave referenciada.</p>"
+                }
+              },
+              {
+                "order": "54",
+                "q": {
+                  "text_es": "Si todos los pedidos deben pertenecer a un cliente, ¿cómo se representa la FK idCliente?",
+                  "answer1_es": "NULL obligatorio",
+                  "answer2_es": "NOT NULL",
+                  "answer3_es": "Sin restricción referencial",
+                  "answer4_es": "UNIQUE obligatorio",
+                  "solution": "2",
+                  "textClarification_es": "<p>Participación total del hijo exige FK no nula; participación parcial permite ausencia.</p>"
+                }
+              },
+              {
+                "order": "55",
+                "q": {
+                  "text_es": "Se intenta borrar una categoría referenciada por varios productos; se desea impedir el borrado. ¿Qué política procede?",
+                  "answer1_es": "Restringir",
+                  "answer2_es": "Propagar",
+                  "answer3_es": "Valor por defecto",
+                  "answer4_es": "Anular",
+                  "solution": "1",
+                  "textClarification_es": "<p>RESTRICT impide eliminar la fila padre referenciada.</p>"
+                }
+              },
+              {
+                "order": "56",
+                "q": {
+                  "text_es": "Se borra un pedido y automáticamente se eliminan sus líneas dependientes. ¿Qué política se aplica?",
+                  "answer1_es": "SET NULL",
+                  "answer2_es": "SET DEFAULT",
+                  "answer3_es": "Restricción",
+                  "answer4_es": "Borrado en cascada",
+                  "solution": "4",
+                  "textClarification_es": "<p>La propagación ejecuta operaciones compensatorias sobre las filas dependientes.</p>"
+                }
+              },
+              {
+                "order": "57",
+                "q": {
+                  "text_es": "Para conservar los hijos pero eliminar la asociación al padre al borrarlo, ¿qué se necesita?",
+                  "answer1_es": "FK obligatoria NOT NULL",
+                  "answer2_es": "Borrado en cascada",
+                  "answer3_es": "PK nula del padre",
+                  "answer4_es": "FK que admita NULL y política de anulación",
+                  "solution": "4",
+                  "textClarification_es": "<p>SET NULL solo puede aplicarse si el atributo referenciante admite nulos.</p>"
+                }
+              },
+              {
+                "order": "58",
+                "q": {
+                  "text_es": "Al borrar un padre se asigna a sus hijos un valor por defecto de FK. ¿Qué condición mantiene integridad?",
+                  "answer1_es": "Debe identificar al padre ya borrado",
+                  "answer2_es": "El valor debe satisfacer la FK y demás restricciones",
+                  "answer3_es": "Debe ser necesariamente NULL",
+                  "answer4_es": "Debe ser siempre cero",
+                  "solution": "2",
+                  "textClarification_es": "<p>El valor por defecto debe estar definido y ser válido respecto de la restricción referencial (o NULL permitido).</p>"
+                }
+              },
+              {
+                "order": "59",
+                "q": {
+                  "text_es": "Un atributo teléfono es obligatorio pero la aplicación guarda NULL. ¿Qué regla específica del temario se incumple?",
+                  "answer1_es": "Propagación referencial",
+                  "answer2_es": "Unicidad de PK",
+                  "answer3_es": "Dependencia multivaluada",
+                  "answer4_es": "Datos-atributos requeridos",
+                  "solution": "4",
+                  "textClarification_es": "<p>Los atributos requeridos son no nulos; el dominio limita valores y operadores adecuados.</p>"
+                }
+              },
+              {
+                "order": "60",
+                "q": {
+                  "text_es": "Una empresa prohíbe aprobar una factura si su importe supera el límite de autorización del empleado. ¿Qué tipo de restricción es?",
+                  "answer1_es": "Regla de negocio",
+                  "answer2_es": "Integridad de entidad exclusivamente",
+                  "answer3_es": "Cardinalidad de una tabla",
+                  "answer4_es": "Organización de fichero",
+                  "solution": "1",
+                  "textClarification_es": "<p>La regla depende del funcionamiento empresarial y relaciona datos según restricciones del negocio.</p>"
+                }
+              },
+              {
+                "order": "61",
+                "q": {
+                  "text_es": "¿Qué condición se exige antes de integrar esquemas lógicos locales?",
+                  "answer1_es": "Crear todos los índices físicos",
+                  "answer2_es": "Elegir un sistema operativo",
+                  "answer3_es": "Desnormalizar los esquemas locales",
+                  "answer4_es": "Haber construido y validado todos los esquemas locales",
+                  "solution": "4",
+                  "textClarification_es": "<p>Primero se construyen y validan esquemas locales; después el global.</p>"
+                }
+              },
+              {
+                "order": "62",
+                "q": {
+                  "text_es": "En EMPLEADO, Dirección tiene calle y localidad. ¿Qué se lleva a la tabla al transformar el atributo compuesto según la metodología?",
+                  "answer1_es": "Solo el nombre Dirección sin componentes necesariamente",
+                  "answer2_es": "Una FK al propio empleado",
+                  "answer3_es": "Sus componentes simples",
+                  "answer4_es": "Una relación ternaria",
+                  "solution": "3",
+                  "textClarification_es": "<p>Los atributos de una entidad fuerte se trasladan a la tabla; de los compuestos se usan sus componentes.</p>"
+                }
+              },
+              {
+                "order": "63",
+                "q": {
+                  "text_es": "La entidad LÍNEA depende de PEDIDO y su número solo es único dentro de un pedido. ¿Cuál es la PK resultante?",
+                  "answer1_es": "númeroLínea únicamente",
+                  "answer2_es": "idPedido y númeroLínea",
+                  "answer3_es": "idPedido únicamente",
+                  "answer4_es": "Una clave alternativa sin idPedido",
+                  "solution": "2",
+                  "textClarification_es": "<p>La PK de la entidad propietaria se incluye como FK y, con el discriminante, identifica la débil.</p>"
+                }
+              },
+              {
+                "order": "64",
+                "q": {
+                  "text_es": "Un departamento tiene muchos empleados y cada empleado pertenece a un departamento. ¿Dónde se añade la FK?",
+                  "answer1_es": "En una nueva tabla siempre",
+                  "answer2_es": "En EMPLEADO",
+                  "answer3_es": "En las dos tablas obligatoriamente",
+                  "answer4_es": "En DEPARTAMENTO",
+                  "solution": "2",
+                  "textClarification_es": "<p>La PK del lado uno se añade como FK del lado muchos.</p>"
+                }
+              },
+              {
+                "order": "65",
+                "q": {
+                  "text_es": "Alumno cursa asignaturas y se registra fecha de matrícula; la relación permite una matrícula por pareja. ¿Qué esquema es adecuado?",
+                  "answer1_es": "ALUMNO(idAlumno, idAsignatura1, idAsignatura2)",
+                  "answer2_es": "MATRÍCULA(idAlumno, idAsignatura, fecha)",
+                  "answer3_es": "MATRÍCULA(fecha) solamente",
+                  "answer4_es": "ASIGNATURA(idAsignatura, idAlumno único)",
+                  "solution": "2",
+                  "textClarification_es": "<p>La entidad asociativa contiene las claves de ambos extremos y los atributos de la relación.</p>"
+                }
+              },
+              {
+                "order": "66",
+                "q": {
+                  "text_es": "Un empleado puede supervisar a varios y tiene como máximo un supervisor. ¿Qué estructura es adecuada?",
+                  "answer1_es": "FK hacia una tabla de departamentos necesariamente",
+                  "answer2_es": "Columna multivaluada de subordinados",
+                  "answer3_es": "FK idSupervisor hacia la PK de EMPLEADO",
+                  "answer4_es": "PK duplicada para supervisores",
+                  "solution": "3",
+                  "textClarification_es": "<p>Una relación recursiva 1:N se implementa habitualmente con FK autorreferente.</p>"
+                }
+              },
+              {
+                "order": "67",
+                "q": {
+                  "text_es": "Toda credencial pertenece a un empleado y algún empleado puede no tener credencial. ¿Dónde conviene situar la FK única del empleado?",
+                  "answer1_es": "En CREDENCIAL, lado de participación total",
+                  "answer2_es": "En EMPLEADO siempre",
+                  "answer3_es": "En una tabla N:N obligatoria",
+                  "answer4_es": "En ambas sin restricción de unicidad",
+                  "solution": "1",
+                  "textClarification_es": "<p>En 1:1, colocar la FK en el lado obligatorio evita nulos; UNIQUE asegura el máximo uno.</p>"
+                }
+              },
+              {
+                "order": "68",
+                "q": {
+                  "text_es": "Se crea tabla Persona y tabla Técnico con PK heredada de Persona. ¿Qué método es?",
+                  "answer1_es": "Desnormalización de relación N:N",
+                  "answer2_es": "Una tabla única con todos los atributos",
+                  "answer3_es": "Solo tablas de subtipos sin padre",
+                  "answer4_es": "Una tabla por tipo de entidad; PK del hijo también FK",
+                  "solution": "4",
+                  "textClarification_es": "<p>El método 1 admite cualquier jerarquía; el hijo hereda PK y referencia al padre.</p>"
+                }
+              },
+              {
+                "order": "69",
+                "q": {
+                  "text_es": "¿Qué condición debe reunir la jerarquía para usar ese método?",
+                  "answer1_es": "Parcial y exclusiva",
+                  "answer2_es": "Total y exclusiva",
+                  "answer3_es": "Total y superpuesta",
+                  "answer4_es": "Parcial y superpuesta",
+                  "solution": "2",
+                  "textClarification_es": "<p>El método 3 exige que toda instancia esté en un subtipo y que no se duplique entre subtipos.</p>"
+                }
+              },
+              {
+                "order": "70",
+                "q": {
+                  "text_es": "Tras fusionar vistas locales, ¿qué relaciones se vuelven a normalizar y validar frente a transacciones según la metodología?",
+                  "answer1_es": "Solo las tablas que ya tenían índices",
+                  "answer2_es": "Ninguna porque ya eran locales",
+                  "answer3_es": "Todas las tablas sin excepción según el temario",
+                  "answer4_es": "Las modificadas durante la integración",
+                  "solution": "4",
+                  "textClarification_es": "<p>La integración resuelve conflictos de nombres, dominios y estructuras; normaliza y prueba relaciones cambiadas y estudia crecimiento futuro.</p>"
+                }
+              },
+              {
+                "order": "71",
+                "q": {
+                  "text_es": "De AB → A, sin ninguna otra dependencia, ¿qué axioma justifica la conclusión?",
+                  "answer1_es": "Transitividad",
+                  "answer2_es": "Reflexividad",
+                  "answer3_es": "Pseudotransitividad",
+                  "answer4_es": "Aumento",
+                  "solution": "2",
+                  "textClarification_es": "<p>RAT: reflexividad (subconjunto), aumento y transitividad.</p>"
+                }
+              },
+              {
+                "order": "72",
+                "q": {
+                  "text_es": "Si P → Q, ¿qué dependencia se obtiene añadiendo R a ambos lados?",
+                  "answer1_es": "PQ → R",
+                  "answer2_es": "PR → QR",
+                  "answer3_es": "Q → P",
+                  "answer4_es": "R → PQ",
+                  "solution": "2",
+                  "textClarification_es": "<p>El aumento añade los mismos atributos a ambos lados.</p>"
+                }
+              },
+              {
+                "order": "73",
+                "q": {
+                  "text_es": "Si X → YZ, ¿qué conclusión es segura?",
+                  "answer1_es": "Y → Z necesariamente",
+                  "answer2_es": "X → Y y X → Z",
+                  "answer3_es": "Y → X y Z → X",
+                  "answer4_es": "X → Y implica Y → Z",
+                  "solution": "2",
+                  "textClarification_es": "<p>La descomposición separa el lado derecho; la unión combina derechos con igual determinante.</p>"
+                }
+              },
+              {
+                "order": "74",
+                "q": {
+                  "text_es": "En R(A,B,C,D), F={A→B,B→C}, ¿cuál es A⁺?",
+                  "answer1_es": "AB",
+                  "answer2_es": "ABCD",
+                  "answer3_es": "ABC",
+                  "answer4_es": "AC",
+                  "solution": "3",
+                  "textClarification_es": "<p>A⁺ contiene A, luego B y C; D no es alcanzable. F⁺ incluye todas las dependencias deducibles.</p>"
+                }
+              },
+              {
+                "order": "75",
+                "q": {
+                  "text_es": "R(A,B,C,D,E), F={A→C, BC→D, D→E}. ¿Cuál es (AB)⁺?",
+                  "answer1_es": "ABCD",
+                  "answer2_es": "ABC",
+                  "answer3_es": "ABCDE",
+                  "answer4_es": "ABE",
+                  "solution": "3",
+                  "textClarification_es": "<p>Con AB se añade C; BC permite obtener D y D determina E.</p>"
+                }
+              },
+              {
+                "order": "76",
+                "q": {
+                  "text_es": "R(A,B,C,D,E), F={A→C,B→D,D→E}. ¿Cuál es la única candidata?",
+                  "answer1_es": "CD",
+                  "answer2_es": "AB",
+                  "answer3_es": "AC",
+                  "answer4_es": "BE",
+                  "solution": "2",
+                  "textClarification_es": "<p>A y B no aparecen a la derecha y son obligatorios; AB⁺=ABCDE. Ningún subconjunto propio basta.</p>"
+                }
+              },
+              {
+                "order": "77",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={A→B,B→A,C→D}. ¿Cuáles son todas las claves candidatas?",
+                  "answer1_es": "A y B",
+                  "answer2_es": "AD y BD",
+                  "answer3_es": "AC y BC",
+                  "answer4_es": "AB y CD",
+                  "solution": "3",
+                  "textClarification_es": "<p>C es obligatorio; A o B produce el otro. AC y BC alcanzan todos y son mínimas.</p>"
+                }
+              },
+              {
+                "order": "78",
+                "q": {
+                  "text_es": "R(A,B,C), F={A→B,B→C}. ¿Cuál de estas es superclave pero no candidata?",
+                  "answer1_es": "C",
+                  "answer2_es": "B",
+                  "answer3_es": "A",
+                  "answer4_es": "AB",
+                  "solution": "4",
+                  "textClarification_es": "<p>A⁺=ABC; AB también determina todo, pero contiene A como subconjunto suficiente.</p>"
+                }
+              },
+              {
+                "order": "79",
+                "q": {
+                  "text_es": "Si A→B y BD→E, ¿qué consecuencia está garantizada?",
+                  "answer1_es": "AD→E",
+                  "answer2_es": "A→E",
+                  "answer3_es": "D→E",
+                  "answer4_es": "E→AB",
+                  "solution": "1",
+                  "textClarification_es": "<p>Aumento de A→B con D produce AD→BD; transitividad con BD→E produce AD→E.</p>"
+                }
+              },
+              {
+                "order": "80",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={AB→C,C→D}. ¿Cuál NO se deduce de F?",
+                  "answer1_es": "CD→C",
+                  "answer2_es": "ABC→D",
+                  "answer3_es": "AB→D",
+                  "answer4_es": "A→D",
+                  "solution": "4",
+                  "textClarification_es": "<p>A⁺=A; AB→D por transitividad, ABC→D por tener C, y CD→C es trivial.</p>"
+                }
+              },
+              {
+                "order": "81",
+                "q": {
+                  "text_es": "Una tabla almacena el nombre del departamento repetido para cada empleado. Al cambiarlo se olvidan algunas filas. ¿Qué anomalía se produce?",
+                  "answer1_es": "Borrado exclusivamente",
+                  "answer2_es": "Inserción exclusivamente",
+                  "answer3_es": "Acceso secuencial",
+                  "answer4_es": "Actualización",
+                  "solution": "4",
+                  "textClarification_es": "<p>La normalización reduce redundancia y anomalías de actualización, inserción y eliminación.</p>"
+                }
+              },
+              {
+                "order": "82",
+                "q": {
+                  "text_es": "¿Cómo representar un cliente con número arbitrario de teléfonos sin listas dentro de una celda?",
+                  "answer1_es": "Tabla TELÉFONO(idCliente, teléfono) con clave adecuada",
+                  "answer2_es": "Tres columnas fijas obligatorias para todos",
+                  "answer3_es": "Crear un único teléfono para toda la base",
+                  "answer4_es": "Columna con todos los teléfonos separados por comas",
+                  "solution": "1",
+                  "textClarification_es": "<p>1FN exige valores atómicos según los dominios. Una tabla relacionada evita grupos repetitivos y límites artificiales.</p>"
+                }
+              },
+              {
+                "order": "83",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={AB→C,A→D}, con valores atómicos. ¿Máxima forma normal hasta FNBC?",
+                  "answer1_es": "FNBC",
+                  "answer2_es": "2FN",
+                  "answer3_es": "3FN",
+                  "answer4_es": "1FN",
+                  "solution": "4",
+                  "textClarification_es": "<p>La clave AB tiene una dependencia parcial A→D de atributo no primo. Incumple 2FN.</p>"
+                }
+              },
+              {
+                "order": "84",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={AB→C,B→D}. ¿Qué descomposición elimina la dependencia parcial conservando esas dependencias?",
+                  "answer1_es": "R1(A,C) y R2(B,D)",
+                  "answer2_es": "R1(A,B,C) y R2(B,D)",
+                  "answer3_es": "R1(A,B) y R2(C,D)",
+                  "answer4_es": "R1(A,B,D) y R2(C)",
+                  "solution": "2",
+                  "textClarification_es": "<p>Se separa B→D en R2 y se conserva AB→C en R1; ambas comparten B.</p>"
+                }
+              },
+              {
+                "order": "85",
+                "q": {
+                  "text_es": "R(A,B,C), F={A→B,B→C}. ¿Cuál es la máxima forma normal hasta FNBC suponiendo 1FN?",
+                  "answer1_es": "2FN",
+                  "answer2_es": "FNBC",
+                  "answer3_es": "1FN",
+                  "answer4_es": "3FN",
+                  "solution": "1",
+                  "textClarification_es": "<p>A es única candidata simple, pero B→C infringe 3FN: B no es superclave y C no es primo.</p>"
+                }
+              },
+              {
+                "order": "86",
+                "q": {
+                  "text_es": "R(A,B,C), F={AB→C,C→B}. ¿Cuál es la máxima forma normal hasta FNBC suponiendo 1FN?",
+                  "answer1_es": "2FN",
+                  "answer2_es": "FNBC",
+                  "answer3_es": "1FN",
+                  "answer4_es": "3FN",
+                  "solution": "4",
+                  "textClarification_es": "<p>AB y AC son candidatas; C→B cumple 3FN porque B es primo, pero C no es superclave, por lo que infringe FNBC.</p>"
+                }
+              },
+              {
+                "order": "87",
+                "q": {
+                  "text_es": "R(A,B,C), F={A→B,B→C}. ¿Qué descomposición es sin pérdida y conserva A→B y B→C?",
+                  "answer1_es": "R1(A,B) y R2(A,C)",
+                  "answer2_es": "R1(A) y R2(B,C)",
+                  "answer3_es": "R1(A,C) y R2(B,C)",
+                  "answer4_es": "R1(A,B) y R2(B,C)",
+                  "solution": "4",
+                  "textClarification_es": "<p>La intersección B determina BC; cada dependencia se conserva en un fragmento.</p>"
+                }
+              },
+              {
+                "order": "88",
+                "q": {
+                  "text_es": "Una tabla registra idiomas y certificaciones independientes por empleado. ¿Qué forma normal aborda las dependencias multivaluadas no triviales?",
+                  "answer1_es": "5FN como primera regla",
+                  "answer2_es": "3FN",
+                  "answer3_es": "2FN",
+                  "answer4_es": "4FN",
+                  "solution": "4",
+                  "textClarification_es": "<p>En 4FN, toda dependencia multivaluada no trivial tiene un determinante superclave; se separan conjuntos independientes.</p>"
+                }
+              },
+              {
+                "order": "89",
+                "q": {
+                  "text_es": "¿Qué forma normal aborda las dependencias de reunión no triviales que no están implicadas por las claves candidatas?",
+                  "answer1_es": "5FN",
+                  "answer2_es": "2FN",
+                  "answer3_es": "1FN",
+                  "answer4_es": "3FN",
+                  "solution": "1",
+                  "textClarification_es": "<p>La quinta forma normal o PJ/NF trata dependencias de reunión, garantizando descomposiciones justificadas sin tuplas espurias.</p>"
+                }
+              },
+              {
+                "order": "90",
+                "q": {
+                  "text_es": "Una tabla normalizada se fusiona con otra consultada constantemente para reducir joins. ¿Qué riesgo se debe controlar?",
+                  "answer1_es": "Redundancia e inconsistencias al actualizar",
+                  "answer2_es": "Eliminación obligatoria de índices",
+                  "answer3_es": "Pérdida automática de todas las claves",
+                  "answer4_es": "Incapacidad de ejecutar SELECT",
+                  "solution": "1",
+                  "textClarification_es": "<p>Desnormalizar puede mejorar lecturas a cambio de redundancia y costes de mantenimiento; se deben controlar inconsistencias.</p>"
+                }
+              },
+              {
+                "order": "91",
+                "q": {
+                  "text_es": "Se archivan pedidos de cada año en tablas con los mismos atributos. ¿Qué técnica y operación de reconstrucción se corresponden?",
+                  "answer1_es": "Vertical y UNION",
+                  "answer2_es": "Vertical y JOIN",
+                  "answer3_es": "Horizontal y JOIN",
+                  "answer4_es": "Horizontal y UNION",
+                  "solution": "4",
+                  "textClarification_es": "<p>Horizontal divide filas y reconstruye mediante unión; vertical divide columnas y reúne mediante JOIN.</p>"
+                }
+              },
+              {
+                "order": "92",
+                "q": {
+                  "text_es": "Una tabla EMPLEADO se divide en datos de contacto y salariales, con una fila por trabajador. ¿Qué hace posible una reunión sin pérdida?",
+                  "answer1_es": "Conservar el identificador del empleado en ambos fragmentos",
+                  "answer2_es": "Ocultar el identificador en ambos",
+                  "answer3_es": "Eliminar la clave primaria original",
+                  "answer4_es": "Copiar solo el salario en ambos",
+                  "solution": "1",
+                  "textClarification_es": "<p>El identificador común permite reconstruir la relación; ayuda a aislar información sensible.</p>"
+                }
+              },
+              {
+                "order": "93",
+                "q": {
+                  "text_es": "¿Qué orden de fases del diseño físico es correcto?",
+                  "answer1_es": "Traducción, representación, seguridad, monitorización",
+                  "answer2_es": "Traducción, seguridad, monitorización, representación",
+                  "answer3_es": "Representación, monitorización, traducción, seguridad",
+                  "answer4_es": "Seguridad, traducción, representación, monitorización",
+                  "solution": "1",
+                  "textClarification_es": "<p>TRSM: traducción al SGBD, representación física, mecanismos de seguridad y monitorización/optimización.</p>"
+                }
+              },
+              {
+                "order": "94",
+                "q": {
+                  "text_es": "¿Cuál de estos datos procede del diccionario de datos de atributos?",
+                  "answer1_es": "Carga de CPU exclusivamente",
+                  "answer2_es": "Dominio, valor por defecto, nulabilidad y fórmula de derivados",
+                  "answer3_es": "Número de accesos a disco",
+                  "answer4_es": "Frecuencia de consultas exclusivamente",
+                  "solution": "2",
+                  "textClarification_es": "<p>Se traduce mediante DDL (CREATE DATABASE, CREATE TABLE, CREATE SCHEMA, CREATE VIEW, CREATE INDEX). Se usan nombres, atributos, PK, FK y restricciones del esquema y características del diccionario.</p>"
+                }
+              },
+              {
+                "order": "95",
+                "q": {
+                  "text_es": "Si una regla compleja debe evaluarse automáticamente tras una modificación de tabla, ¿qué mecanismo del SGBD puede utilizarse?",
+                  "answer1_es": "Conector de flujograma",
+                  "answer2_es": "Trigger",
+                  "answer3_es": "Índice secundario exclusivamente",
+                  "answer4_es": "UNION exclusivamente",
+                  "solution": "2",
+                  "textClarification_es": "<p>Reglas de negocio se implementan con mecanismos del SGBD, disparadores o programas de aplicación.</p>"
+                }
+              },
+              {
+                "order": "96",
+                "q": {
+                  "text_es": "¿Cuál es el conjunto de recursos que considera la representación física?",
+                  "answer1_es": "Solo disco y CPU",
+                  "answer2_es": "Memoria principal y red únicamente",
+                  "answer3_es": "Solo memoria secundaria",
+                  "answer4_es": "Memoria principal, CPU, disco y red",
+                  "solution": "4",
+                  "textClarification_es": "<p>La representación equilibra productividad, tiempo de respuesta y espacio, considerando memoria, CPU, E/S y red.</p>"
+                }
+              },
+              {
+                "order": "97",
+                "q": {
+                  "text_es": "Después de analizar las transacciones y escoger organización de ficheros, ¿qué paso corresponde según el temario?",
+                  "answer1_es": "Monitorizar el sistema puesto en marcha",
+                  "answer2_es": "Diseñar vistas del usuario",
+                  "answer3_es": "Escoger y documentar índices secundarios",
+                  "answer4_es": "Crear usuarios y contraseñas",
+                  "solution": "3",
+                  "textClarification_es": "<p>AFIRE: transacciones, ficheros, índices, redundancias y espacio en disco.</p>"
+                }
+              },
+              {
+                "order": "98",
+                "q": {
+                  "text_es": "¿Por qué no conviene crear un índice para cada atributo automáticamente?",
+                  "answer1_es": "Todos los índices violan 1FN",
+                  "answer2_es": "Cada índice añade almacenamiento y coste de mantenimiento",
+                  "answer3_es": "Los índices impiden inserciones por definición",
+                  "answer4_es": "Un índice siempre empeora SELECT",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los índices pueden acelerar ciertas consultas, pero su mantenimiento y espacio deben compensarse con el beneficio.</p>"
+                }
+              },
+              {
+                "order": "99",
+                "q": {
+                  "text_es": "Un grupo solo debe consultar datos públicos de una tabla. ¿Qué técnica encaja con la fase de seguridad?",
+                  "answer1_es": "Diseñar una vista y asignar permisos al grupo",
+                  "answer2_es": "Crear índices de todos los campos",
+                  "answer3_es": "Transformar la relación en ternaria",
+                  "answer4_es": "Duplicar las tablas sin permisos",
+                  "solution": "1",
+                  "textClarification_es": "<p>Seguridad: vistas de usuario de esquemas locales y reglas de acceso mediante identificadores, contraseñas y permisos.</p>"
+                }
+              },
+              {
+                "order": "100",
+                "q": {
+                  "text_es": "Tras detectar tiempos de respuesta elevados y muchas lecturas respecto a escrituras, ¿qué procede?",
+                  "answer1_es": "Desnormalizar siempre sin medir",
+                  "answer2_es": "Volver siempre a especificar todas las entidades",
+                  "answer3_es": "Medir y evaluar ajustes, incluida redundancia controlada si compensa",
+                  "answer4_es": "Eliminar todas las restricciones de integridad",
+                  "solution": "3",
+                  "textClarification_es": "<p>La monitorización comprueba prestaciones; se ajusta el sistema. Redundancia controlada es posible cuando predominan consultas y se garantiza consistencia.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

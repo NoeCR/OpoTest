@@ -1,0 +1,230 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926332"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926332",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926332",
+          "name": "Simulacro TAI — Diseño físico",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "19",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Cuál es la entrada principal del diseño físico?",
+                  "answer1_es": "Esquema conceptual local",
+                  "answer2_es": "Esquema lógico global",
+                  "answer3_es": "Especificación de requisitos exclusivamente",
+                  "answer4_es": "Esquema físico anterior",
+                  "solution": "2",
+                  "textClarification_es": "<p>El diseño físico parte del esquema lógico global.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "¿Qué característica distingue el diseño físico del lógico?",
+                  "answer1_es": "El físico no depende del SGBD",
+                  "answer2_es": "El físico es independiente del almacenamiento",
+                  "answer3_es": "El físico define la implementación específica del SGBD",
+                  "answer4_es": "El físico se limita a identificar entidades",
+                  "solution": "3",
+                  "textClarification_es": "<p>La implementación y los métodos de acceso dependen del SGBD concreto.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "¿Cuál es el orden de las cuatro fases?",
+                  "answer1_es": "Traducción, representación, seguridad, monitorización",
+                  "answer2_es": "Representación, traducción, seguridad, monitorización",
+                  "answer3_es": "Traducción, seguridad, representación, monitorización",
+                  "answer4_es": "Seguridad, traducción, monitorización, representación",
+                  "solution": "1",
+                  "textClarification_es": "<p>TRSM: traducción, representación física, seguridad y monitorización.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Qué información del diccionario de datos se utiliza al diseñar un atributo derivado?",
+                  "answer1_es": "Únicamente su nombre",
+                  "answer2_es": "Solo el tamaño físico",
+                  "answer3_es": "La frecuencia de consultas y el coste de CPU",
+                  "answer4_es": "Dominio, valor por defecto, nulabilidad y fórmula",
+                  "solution": "4",
+                  "textClarification_es": "<p>La fórmula es necesaria cuando el atributo es derivado, junto con las demás características.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué mecanismos pueden implementar las reglas de negocio?",
+                  "answer1_es": "Exclusivamente índices secundarios",
+                  "answer2_es": "Mecanismos del SGBD, triggers y programas de aplicación",
+                  "answer3_es": "Solo vistas y claves foráneas",
+                  "answer4_es": "Únicamente programas externos",
+                  "solution": "2",
+                  "textClarification_es": "<p>Las reglas se implementan mediante mecanismos del SGBD, disparadores o programas.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "¿Qué criterios debe equilibrar la representación física?",
+                  "answer1_es": "Nulabilidad, unicidad y minimalidad",
+                  "answer2_es": "CPU, disco y red exclusivamente",
+                  "answer3_es": "Productividad, tiempo de respuesta y espacio en disco",
+                  "answer4_es": "Cardinalidad, grado y dominio",
+                  "solution": "3",
+                  "textClarification_es": "<p>Los tres criterios son productividad, tiempo de respuesta y espacio.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "¿Qué recursos se consideran en el diseño de la representación física?",
+                  "answer1_es": "Memoria principal, CPU, disco y red",
+                  "answer2_es": "CPU y memoria secundaria exclusivamente",
+                  "answer3_es": "Solo disco y red",
+                  "answer4_es": "Únicamente memoria principal y CPU",
+                  "solution": "1",
+                  "textClarification_es": "<p>Se consideran los cuatro recursos: memoria principal, CPU, disco/E/S y red.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "¿Cuál es el orden de los cinco pasos de representación física?",
+                  "answer1_es": "Ficheros, transacciones, índices, espacio, redundancias",
+                  "answer2_es": "Transacciones, índices, ficheros, redundancias, espacio",
+                  "answer3_es": "Transacciones, ficheros, redundancias, índices, espacio",
+                  "answer4_es": "Transacciones, ficheros, índices, redundancias, espacio",
+                  "solution": "4",
+                  "textClarification_es": "<p>AFIRE: análisis de transacciones, ficheros, índices, redundancias y espacio.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "Al escoger índices secundarios, ¿qué factor debe valorarse especialmente?",
+                  "answer1_es": "Solo el número de atributos de la PK",
+                  "answer2_es": "El coste de mantenimiento frente al beneficio en consultas",
+                  "answer3_es": "Únicamente el tamaño de las vistas",
+                  "answer4_es": "La eliminación de toda redundancia",
+                  "solution": "2",
+                  "textClarification_es": "<p>Los índices agilizan accesos, pero ocupan espacio y se mantienen cuando cambian datos.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "¿En qué situación resulta especialmente razonable considerar redundancias controladas?",
+                  "answer1_es": "Muchas actualizaciones y ninguna consulta",
+                  "answer2_es": "Cuando no existen datos derivados",
+                  "answer3_es": "Muchas consultas y pocas actualizaciones",
+                  "answer4_es": "Siempre, con independencia de la carga",
+                  "solution": "3",
+                  "textClarification_es": "<p>Las lecturas frecuentes pueden beneficiarse de redundancia controlada, con menor coste de actualización.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "¿Qué dos tareas comprende el diseño de los mecanismos de seguridad?",
+                  "answer1_es": "Diseñar vistas de usuario y reglas de acceso",
+                  "answer2_es": "Analizar transacciones y estimar disco",
+                  "answer3_es": "Diseñar índices y archivos",
+                  "answer4_es": "Normalizar tablas y seleccionar claves",
+                  "solution": "1",
+                  "textClarification_es": "<p>Se diseñan las vistas de los esquemas locales y los permisos de usuarios o grupos.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "¿Qué debe hacerse si, tras la puesta en marcha, las prestaciones son insatisfactorias?",
+                  "answer1_es": "Regresar siempre al modelo conceptual sin medir",
+                  "answer2_es": "Eliminar automáticamente todos los índices",
+                  "answer3_es": "Prohibir modificaciones del diseño físico",
+                  "answer4_es": "Monitorizar con herramientas del SGBD y ajustar el esquema",
+                  "solution": "4",
+                  "textClarification_es": "<p>La monitorización permite detectar problemas y ajustar el sistema conforme a las prestaciones y requisitos.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

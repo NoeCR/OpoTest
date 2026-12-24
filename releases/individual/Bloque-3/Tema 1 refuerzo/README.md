@@ -7,6 +7,7 @@ Packs OpoTest (`content_backup`, `merge: true`). Refuerzo del tema Diseño de ba
 | `OpoTest-Bloque3-Tema1-Refuerzo-todos-DAVANTE.json` | **Lote 1:** los 3 primeros tests en un solo import |
 | `OpoTest-Bloque3-Tema1-Refuerzo-lote2-todos-DAVANTE.json` | **Lote 2:** simulacros DFD + E/R (import incremental) |
 | `OpoTest-Bloque3-Tema1-Refuerzo-lote3-todos-DAVANTE.json` | **Lote 3:** conceptual, esquema, E/R fundamentos, metodología, TAI 2 |
+| `OpoTest-Bloque3-Tema1-Refuerzo-lote6-todos-DAVANTE.json` | **Lote 6:** diseño físico, cinco errores, repaso final 100 preg. (import incremental) |
 | `OpoTest-Bloque3-Tema1-Refuerzo-Fases-Diseno-BD-DAVANTE.json` | Solo test de fases y esquematización |
 | `OpoTest-Bloque3-Tema1-Refuerzo-Objetivos-Cualidades-DAVANTE.json` | Solo objetivos y cualidades |
 | `OpoTest-Bloque3-Tema1-Refuerzo-Simulacro-TAI-Tipos-BD-DAVANTE.json` | Solo simulacro tipos de BD |

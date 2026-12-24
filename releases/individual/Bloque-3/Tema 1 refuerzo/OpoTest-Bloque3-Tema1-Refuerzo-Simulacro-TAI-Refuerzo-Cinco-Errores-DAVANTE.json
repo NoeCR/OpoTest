@@ -1,0 +1,230 @@
+{
+  "app": "opotest",
+  "kind": "content_backup",
+  "version": 1,
+  "merge": true,
+  "laws": [
+    {
+      "id": "62",
+      "law_id": "62",
+      "code": "DAVANTE",
+      "name": "DAVANTE",
+      "order_idx": 32,
+      "payload": {
+        "id": "62",
+        "code": "DAVANTE"
+      }
+    }
+  ],
+  "titles": [
+    {
+      "id": "9152",
+      "law_id": "62",
+      "code": "Bloque 3",
+      "name": "Bloque 3",
+      "order_idx": 12,
+      "payload": {
+        "title": {
+          "id": "9152",
+          "idLaw": "62",
+          "code": "Bloque 3",
+          "name_es": "Bloque 3",
+          "order": "12"
+        },
+        "arChapters": [
+          {
+            "id": "9302",
+            "idTitle": "9152",
+            "code": "Tema 1 refuerzo",
+            "name_es": "Tema 1 refuerzo",
+            "order": "2"
+          }
+        ],
+        "qByTitle": {
+          "9152": {
+            "mainLevel": [],
+            "subLevel": []
+          }
+        },
+        "qByChapter": {
+          "9302": {
+            "mainLevel": [
+              "926333"
+            ],
+            "subLevel": []
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "926333",
+      "law_id": "62",
+      "title_id": "9152",
+      "chapter_id": "9302",
+      "source": "official",
+      "payload": {
+        "test": {
+          "id": "926333",
+          "name": "Simulacro TAI — Refuerzo de los cinco errores",
+          "type": "exam",
+          "idLaw": "62",
+          "idTitle": "9152",
+          "idChapter": "9302",
+          "idSection": "",
+          "idArticle": "",
+          "index": "20",
+          "q": {
+            "1": [
+              {
+                "order": "1",
+                "q": {
+                  "text_es": "¿Qué caracteriza al diagrama de contexto de un DFD?",
+                  "answer1_es": "Representa el sistema como un único proceso y sus intercambios externos",
+                  "answer2_es": "Representa todas las tablas físicas",
+                  "answer3_es": "Muestra las claves candidatas de cada entidad",
+                  "answer4_es": "Desglosa todos los subprocesos internos",
+                  "solution": "1",
+                  "textClarification_es": "<p>El contexto marca la frontera entre el sistema y las entidades externas.</p>"
+                }
+              },
+              {
+                "order": "2",
+                "q": {
+                  "text_es": "Al descomponer el proceso de contexto en procesos internos, ¿qué debe mantenerse?",
+                  "answer1_es": "El número de procesos",
+                  "answer2_es": "Los flujos externos coherentes con el contexto",
+                  "answer3_es": "El número de almacenes",
+                  "answer4_es": "Las cardinalidades E/R",
+                  "solution": "2",
+                  "textClarification_es": "<p>El balance conserva las entradas y salidas externas del proceso padre.</p>"
+                }
+              },
+              {
+                "order": "3",
+                "q": {
+                  "text_es": "PERSONAL(id, nombre), PROFESOR(id PK/FK, materia), ADMINISTRATIVO(id PK/FK, unidad). ¿Qué método se aplica?",
+                  "answer1_es": "Método 3",
+                  "answer2_es": "Método 2",
+                  "answer3_es": "Método 1",
+                  "answer4_es": "Partición horizontal",
+                  "solution": "3",
+                  "textClarification_es": "<p>Una tabla por entidad; el identificador de cada subtipo es PK y FK hacia el padre.</p>"
+                }
+              },
+              {
+                "order": "4",
+                "q": {
+                  "text_es": "¿Cuándo admite el temario el método 3, solo tablas de hijos?",
+                  "answer1_es": "Parcial y exclusiva",
+                  "answer2_es": "Total y superpuesta",
+                  "answer3_es": "Parcial y superpuesta",
+                  "answer4_es": "Total y exclusiva",
+                  "solution": "4",
+                  "textClarification_es": "<p>Toda instancia pertenece a un subtipo y no se repite en varios.</p>"
+                }
+              },
+              {
+                "order": "5",
+                "q": {
+                  "text_es": "¿Qué dependencia se cumple por reflexividad sin ninguna otra información?",
+                  "answer1_es": "BCD→BD",
+                  "answer2_es": "B→CD",
+                  "answer3_es": "CD→B",
+                  "answer4_es": "B→D",
+                  "solution": "1",
+                  "textClarification_es": "<p>BD es subconjunto de BCD.</p>"
+                }
+              },
+              {
+                "order": "6",
+                "q": {
+                  "text_es": "Si A→C, ¿qué deducción por aumento con B es correcta?",
+                  "answer1_es": "C→A",
+                  "answer2_es": "AB→BC",
+                  "answer3_es": "B→AC",
+                  "answer4_es": "AC→B",
+                  "solution": "2",
+                  "textClarification_es": "<p>Añadimos B a los dos lados de A→C.</p>"
+                }
+              },
+              {
+                "order": "7",
+                "q": {
+                  "text_es": "Si A→B y BD→E, ¿qué dependencia se deduce por pseudotransitividad?",
+                  "answer1_es": "D→E",
+                  "answer2_es": "A→E",
+                  "answer3_es": "AD→E",
+                  "answer4_es": "E→A",
+                  "solution": "3",
+                  "textClarification_es": "<p>AD→BD por aumento, y BD→E por transitividad.</p>"
+                }
+              },
+              {
+                "order": "8",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={B→C,C→D}. ¿Cuál es la única clave candidata?",
+                  "answer1_es": "B",
+                  "answer2_es": "BC",
+                  "answer3_es": "BD",
+                  "answer4_es": "AB",
+                  "solution": "4",
+                  "textClarification_es": "<p>AB⁺=ABCD; A y B no se obtienen mediante otras dependencias y ambos son necesarios.</p>"
+                }
+              },
+              {
+                "order": "9",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={A→B,B→C,C→D}. ¿Qué conjunto es superclave NO candidata?",
+                  "answer1_es": "AC",
+                  "answer2_es": "B",
+                  "answer3_es": "C",
+                  "answer4_es": "A",
+                  "solution": "1",
+                  "textClarification_es": "<p>A ya determina toda R; AC contiene A como subconjunto suficiente.</p>"
+                }
+              },
+              {
+                "order": "10",
+                "q": {
+                  "text_es": "R(A,B,C,D,E), F={AB→C,C→D,D→E}. ¿Cuál es B⁺?",
+                  "answer1_es": "BCDE",
+                  "answer2_es": "B",
+                  "answer3_es": "ABCDE",
+                  "answer4_es": "BD",
+                  "solution": "2",
+                  "textClarification_es": "<p>La dependencia AB→C no se activa sin A.</p>"
+                }
+              },
+              {
+                "order": "11",
+                "q": {
+                  "text_es": "R(A,B,C,D,E), F={AB→C,C→D,D→E}. ¿Cuál NO está implicada por F?",
+                  "answer1_es": "AB→E",
+                  "answer2_es": "C→E",
+                  "answer3_es": "A→E",
+                  "answer4_es": "AB→D",
+                  "solution": "3",
+                  "textClarification_es": "<p>A⁺=A; AB y C alcanzan E por transitividad.</p>"
+                }
+              },
+              {
+                "order": "12",
+                "q": {
+                  "text_es": "R(A,B,C,D), F={A→B,B→A,CD→A}. ¿Cuáles son todas las claves candidatas?",
+                  "answer1_es": "AC y BC",
+                  "answer2_es": "A y B",
+                  "answer3_es": "AB y CD",
+                  "answer4_es": "CD",
+                  "solution": "4",
+                  "textClarification_es": "<p>C y D son obligatorios; CD añade A y B. CD es mínima y única.</p>"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
