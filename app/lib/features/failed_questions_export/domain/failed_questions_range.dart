@@ -1,4 +1,6 @@
 enum FailedQuestionsPreset {
+  /// Todos los fallos que siguen sin recuperar (sin límite de antigüedad del intento).
+  allPending,
   sinceLastExport,
   lastDay,
   last7Days,
@@ -15,6 +17,15 @@ class FailedQuestionsRange {
   final DateTime from;
   final DateTime to;
   final FailedQuestionsPreset preset;
+
+  factory FailedQuestionsRange.allPending({DateTime? now}) {
+    final n = now ?? DateTime.now();
+    return FailedQuestionsRange(
+      from: DateTime(2000, 1, 1),
+      to: n,
+      preset: FailedQuestionsPreset.allPending,
+    );
+  }
 
   factory FailedQuestionsRange.lastDay({DateTime? now}) {
     final n = now ?? DateTime.now();
