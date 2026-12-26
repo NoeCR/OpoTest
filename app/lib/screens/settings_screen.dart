@@ -21,6 +21,7 @@ import '../theme/app_theme.dart';
 import '../utils/app_version.dart';
 import '../utils/user_facing_error.dart';
 import '../widgets/app_decorations.dart';
+import '../widgets/daily_goal_picker.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -217,15 +218,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     children: [
                       Text('Preguntas al día', style: AppDecorations.sectionLabel(context)),
                       const SizedBox(height: 8),
-                      OptionChipRow<int>(
-                        options: TestPreferences.dailyGoalOptions,
-                        selected: prefs.dailyGoal,
-                        onSelected: prefs.setDailyGoal,
-                        labelBuilder: (v) => '$v',
+                      DailyGoalPicker(
+                        dailyGoal: prefs.dailyGoal,
+                        onDailyGoalChanged: prefs.setDailyGoal,
                       ),
                       const SizedBox(height: 8),
                       const Text(
-                        'En Inicio verás cuántas preguntas has respondido hoy y los días seguidos con al menos un test terminado. No hay avisos push.',
+                        'En Inicio verás cuántas preguntas has respondido hoy y los días seguidos con al menos un test terminado. '
+                        'Con Personalizado puedes fijar un cupo mayor (hasta 500) para sesiones largas. No hay avisos push.',
                         style: TextStyle(fontSize: 12, color: Colors.black54, height: 1.35),
                       ),
                     ],

@@ -87,5 +87,30 @@ void main() {
       await reloaded.load();
       expect(reloaded.dailyGoal, 60);
     });
+
+    test('cupo personalizado persiste y respeta límites', () async {
+      await prefs.setDailyGoal(150);
+      expect(prefs.dailyGoal, 150);
+
+      await prefs.setDailyGoal(999);
+      expect(prefs.dailyGoal, TestPreferences.dailyGoalMax);
+
+      await prefs.setDailyGoal(0);
+      expect(prefs.dailyGoal, TestPreferences.dailyGoalMin);
+
+      var reloaded = TestPreferences();
+      await reloaded.load();
+      expect(reloaded.dailyGoal, TestPreferences.dailyGoalMin);
+
+      await prefs.setDailyGoal(120);
+      reloaded = TestPreferences();
+      await reloaded.load();
+      expect(reloaded.dailyGoal, 120);
+    });
+
+    test('isPresetDailyGoal distingue presets y personalizado', () {
+      expect(TestPreferences.isPresetDailyGoal(40), isTrue);
+      expect(TestPreferences.isPresetDailyGoal(100), isFalse);
+    });
   });
 }
