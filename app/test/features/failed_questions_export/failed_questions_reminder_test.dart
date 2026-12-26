@@ -105,6 +105,7 @@ void main() {
     expect(FailedQuestionsReminderInterval.none.label, 'Ninguno');
     expect(FailedQuestionsReminderInterval.daily.label, 'Diario');
     expect(FailedQuestionsReminderInterval.weekly.label, 'Semanal');
+    expect(FailedQuestionsReminderInterval.none.exportPreset, FailedQuestionsPreset.allPending);
     expect(FailedQuestionsReminderInterval.daily.exportPreset, FailedQuestionsPreset.lastDay);
     expect(FailedQuestionsReminderInterval.weekly.exportPreset, FailedQuestionsPreset.last7Days);
     expect(failedQuestionsReminderIntervalFromStorage(null), FailedQuestionsReminderInterval.none);

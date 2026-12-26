@@ -8,6 +8,7 @@ import '../features/backup/presentation/backup_section.dart';
 import '../features/failed_questions_export/application/failed_questions_export_service.dart';
 import '../features/failed_questions_export/domain/failed_questions_reminder.dart';
 import '../features/failed_questions_export/presentation/clear_failed_questions_dialog.dart';
+import '../features/failed_questions_export/presentation/failed_questions_export_screen.dart';
 import '../features/profile_sync/application/profile_sync_service.dart';
 import '../features/scheduled_backup/presentation/scheduled_backup_section.dart';
 import '../features/test_actions/presentation/hidden_tests_screen.dart';
@@ -248,13 +249,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       Text(
                         switch (_reminderInterval) {
                           FailedQuestionsReminderInterval.none =>
-                            'No se mostrará ningún aviso. Puedes exportar fallos cuando quieras desde Inicio.',
+                            'No se mostrará ningún aviso al abrir la app.',
                           FailedQuestionsReminderInterval.daily =>
                             'Al día siguiente de abrir la app, si hay fallos nuevos, te preguntará si generar el informe.',
                           FailedQuestionsReminderInterval.weekly =>
                             'Pasados 7 días, si hay fallos, te preguntará si generar el informe.',
                         },
                         style: const TextStyle(fontSize: 12, color: Colors.black54, height: 1.35),
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: () => context.pushPage(
+                          FailedQuestionsExportScreen(
+                            initialPreset: _reminderInterval.exportPreset,
+                          ),
+                        ),
+                        icon: const Icon(Icons.description_outlined),
+                        label: const Text('Exportar informe'),
+                        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Genera el informe HTML de fallos del periodo que elijas y ábrelo en el navegador.',
+                        style: TextStyle(fontSize: 12, color: Colors.black54, height: 1.35),
                       ),
                       const SizedBox(height: 12),
                       OutlinedButton.icon(

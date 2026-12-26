@@ -16,7 +16,7 @@ extension FailedQuestionsReminderIntervalX on FailedQuestionsReminderInterval {
   String get storageKey => name;
 
   FailedQuestionsPreset get exportPreset => switch (this) {
-        FailedQuestionsReminderInterval.none => FailedQuestionsPreset.lastDay,
+        FailedQuestionsReminderInterval.none => FailedQuestionsPreset.allPending,
         FailedQuestionsReminderInterval.daily => FailedQuestionsPreset.lastDay,
         FailedQuestionsReminderInterval.weekly => FailedQuestionsPreset.last7Days,
       };

@@ -21,7 +21,7 @@ class FailedQuestionsExportScreen extends StatefulWidget {
 }
 
 class _FailedQuestionsExportScreenState extends State<FailedQuestionsExportScreen> {
-  late FailedQuestionsPreset _preset = widget.initialPreset ?? FailedQuestionsPreset.lastDay;
+  late FailedQuestionsPreset _preset = widget.initialPreset ?? FailedQuestionsPreset.allPending;
   DateTime _customStart = DateTime.now().subtract(const Duration(days: 1));
   DateTime _customEnd = DateTime.now();
   DateTime? _lastExportAt;
@@ -46,6 +46,8 @@ class _FailedQuestionsExportScreenState extends State<FailedQuestionsExportScree
 
   FailedQuestionsRange? _rangeFor() {
     switch (_preset) {
+      case FailedQuestionsPreset.allPending:
+        return FailedQuestionsRange.allPending();
       case FailedQuestionsPreset.lastDay:
         return FailedQuestionsRange.lastDay();
       case FailedQuestionsPreset.last7Days:
@@ -193,6 +195,14 @@ class _FailedQuestionsExportScreenState extends State<FailedQuestionsExportScree
                         spacing: 8,
                         runSpacing: 8,
                         children: [
+                          _PresetChip(
+                            label: 'Pendientes',
+                            selected: _preset == FailedQuestionsPreset.allPending,
+                            onSelected: () {
+                              setState(() => _preset = FailedQuestionsPreset.allPending);
+                              _refreshPreview();
+                            },
+                          ),
                           _PresetChip(
                             label: 'Último día',
                             selected: _preset == FailedQuestionsPreset.lastDay,

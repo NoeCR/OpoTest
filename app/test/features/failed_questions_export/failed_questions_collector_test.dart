@@ -88,6 +88,25 @@ void main() {
       expect(result.items.single.titleName, 'Derechos fundamentales');
     });
 
+    test('pendientes incluye fallos antiguos; último día no', () async {
+      await saveAttempt(
+        id: 'att-old',
+        finishedAt: DateTime.parse('2026-08-01T12:00:00'),
+        answers: const {0: 2},
+      );
+      final now = DateTime.parse('2026-08-20T12:00:00');
+      final lastDay = await collector.collect(
+        userId: user.id,
+        range: FailedQuestionsRange.lastDay(now: now),
+      );
+      expect(lastDay.items, isEmpty);
+      final pending = await collector.collect(
+        userId: user.id,
+        range: FailedQuestionsRange.allPending(now: now),
+      );
+      expect(pending.items, hasLength(1));
+    });
+
     test('el rango de fechas excluye intentos antiguos', () async {
       await saveAttempt(
         id: 'att-old',
