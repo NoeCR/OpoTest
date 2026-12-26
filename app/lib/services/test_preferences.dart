@@ -9,6 +9,7 @@ class TestPreferences extends ChangeNotifier {
   static const _keySimulacrumMinutes = 'simulacrum_minutes';
   static const _keySimulacrumExcluded = 'simulacrum_excluded_test_ids';
   static const _keyDailyGoal = 'daily_question_goal';
+  static const _keyDoubleOrNothing = 'streak_double_or_nothing_enabled';
   static const dailyGoalOptions = [20, 40, 60, 80];
   static const dailyGoalMin = 1;
   static const dailyGoalMax = 500;
@@ -25,6 +26,7 @@ class TestPreferences extends ChangeNotifier {
   int simulacrumMinutes = 90;
   Set<String> simulacrumExcludedTestIds = {};
   int dailyGoal = 40;
+  bool streakDoubleOrNothingEnabled = true;
 
   Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
@@ -35,7 +37,16 @@ class TestPreferences extends ChangeNotifier {
     simulacrumMinutes = prefs.getInt(_keySimulacrumMinutes) ?? 90;
     simulacrumExcludedTestIds = {...prefs.getStringList(_keySimulacrumExcluded) ?? const <String>[]};
     dailyGoal = clampDailyGoal(prefs.getInt(_keyDailyGoal) ?? 40);
+    streakDoubleOrNothingEnabled =
+        prefs.getBool(_keyDoubleOrNothing) ?? true;
     notifyListeners();
+  }
+
+  Future<void> setStreakDoubleOrNothingEnabled(bool value) async {
+    streakDoubleOrNothingEnabled = value;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_keyDoubleOrNothing, value);
   }
 
   Future<void> setDailyGoal(int value) async {

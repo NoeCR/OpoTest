@@ -26,6 +26,8 @@ void main() {
     tearDown(tearDownTestDatabase);
 
     test('suma respuestas de los intentos de hoy', () async {
+      final todayAnswers = {for (var i = 0; i < 40; i++) i: 1};
+      final yesterdayAnswers = {for (var i = 0; i < 45; i++) i: 1};
       await db.saveAttempt(TestAttempt(
         id: 'a1',
         userId: user.id,
@@ -35,7 +37,7 @@ void main() {
         durationSeconds: 60,
         netScore: 5,
         percentScore: 80,
-        answers: const {0: 1, 1: 2, 2: 1},
+        answers: todayAnswers,
         examSimulation: false,
         errorFormat: 100,
       ));
@@ -48,13 +50,13 @@ void main() {
         durationSeconds: 60,
         netScore: 5,
         percentScore: 50,
-        answers: const {0: 1, 1: 1, 2: 1, 3: 1, 4: 1},
+        answers: yesterdayAnswers,
         examSimulation: false,
         errorFormat: 100,
       ));
 
       final snap = await service.snapshotFor(userId: user.id, dailyGoal: 40, now: now);
-      expect(snap.questionsToday, 3);
+      expect(snap.questionsToday, 40);
       expect(snap.testsToday, 1);
       expect(snap.streakDays, 2);
     });

@@ -150,10 +150,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           contentReady: state.contentReady,
         );
     if (!mounted) return;
-    final dailyGoal = context.read<TestPreferences>().dailyGoal;
+    final prefs = context.read<TestPreferences>();
     final dailyStreak = await context.read<DailyStreakService>().snapshotFor(
           userId: user.id,
-          dailyGoal: dailyGoal,
+          dailyGoal: prefs.dailyGoal,
+          doubleOrNothingEnabled: prefs.streakDoubleOrNothingEnabled,
         );
     if (mounted) {
       setState(() {

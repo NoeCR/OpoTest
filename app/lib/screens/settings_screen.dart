@@ -222,10 +222,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         dailyGoal: prefs.dailyGoal,
                         onDailyGoalChanged: prefs.setDailyGoal,
                       ),
+                      const SizedBox(height: 4),
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text(
+                          'Recuperación «doble o nada»',
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        subtitle: const Text(
+                          'Si fallas el cupo un día y al siguiente no entrenas, al tercer día puedes hacer el doble para no perder la racha.',
+                          style: TextStyle(fontSize: 12),
+                        ),
+                        value: prefs.streakDoubleOrNothingEnabled,
+                        onChanged: prefs.setStreakDoubleOrNothingEnabled,
+                      ),
                       const SizedBox(height: 8),
                       const Text(
-                        'En Inicio verás cuántas preguntas has respondido hoy y los días seguidos con al menos un test terminado. '
-                        'Con Personalizado puedes fijar un cupo mayor (hasta 500) para sesiones largas. No hay avisos push.',
+                        'La racha cuenta días seguidos en los que cumples el cupo. '
+                        'Con Personalizado puedes fijar un objetivo entre 1 y 500 preguntas. No hay avisos push.',
                         style: TextStyle(fontSize: 12, color: Colors.black54, height: 1.35),
                       ),
                     ],
