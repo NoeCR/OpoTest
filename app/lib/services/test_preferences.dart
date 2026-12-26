@@ -10,6 +10,13 @@ class TestPreferences extends ChangeNotifier {
   static const _keySimulacrumExcluded = 'simulacrum_excluded_test_ids';
   static const _keyDailyGoal = 'daily_question_goal';
   static const dailyGoalOptions = [20, 40, 60, 80];
+  static const dailyGoalMin = 1;
+  static const dailyGoalMax = 500;
+
+  static bool isPresetDailyGoal(int value) => dailyGoalOptions.contains(value);
+
+  static int clampDailyGoal(int value) =>
+      value.clamp(dailyGoalMin, dailyGoalMax).toInt();
 
   int errorFormat = 100;
   int durationMinutes = 0;
@@ -27,15 +34,15 @@ class TestPreferences extends ChangeNotifier {
     simulacrumQuestions = prefs.getInt(_keySimulacrumQuestions) ?? 100;
     simulacrumMinutes = prefs.getInt(_keySimulacrumMinutes) ?? 90;
     simulacrumExcludedTestIds = {...prefs.getStringList(_keySimulacrumExcluded) ?? const <String>[]};
-    dailyGoal = prefs.getInt(_keyDailyGoal) ?? 40;
+    dailyGoal = clampDailyGoal(prefs.getInt(_keyDailyGoal) ?? 40);
     notifyListeners();
   }
 
   Future<void> setDailyGoal(int value) async {
-    dailyGoal = value;
+    dailyGoal = clampDailyGoal(value);
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(_keyDailyGoal, value);
+    await prefs.setInt(_keyDailyGoal, dailyGoal);
   }
 
   Future<void> setErrorFormat(int value) async {
