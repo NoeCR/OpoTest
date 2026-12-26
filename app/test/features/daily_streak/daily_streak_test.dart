@@ -32,6 +32,7 @@ void main() {
       expect(snap.testsToday, 2);
       expect(snap.progress, 0.5);
       expect(snap.goalMet, isFalse);
+      expect(snap.streakDays, 1);
     });
 
     test('cupo cumplido si se llega al objetivo', () {
@@ -44,13 +45,13 @@ void main() {
       expect(snap.progress, 1);
     });
 
-    test('racha de días consecutivos hasta hoy', () {
+    test('racha de días consecutivos con cupo cumplido', () {
       final snap = buildDailyStreak(
         attempts: [
-          point(DateTime(2026, 8, 31, 8)),
-          point(DateTime(2026, 8, 30, 8)),
-          point(DateTime(2026, 8, 29, 8)),
-          point(DateTime(2026, 8, 27, 8)),
+          point(DateTime(2026, 8, 31, 8), 40),
+          point(DateTime(2026, 8, 30, 8), 40),
+          point(DateTime(2026, 8, 29, 8), 40),
+          point(DateTime(2026, 8, 27, 8), 40),
         ],
         dailyGoal: 40,
         now: now,
@@ -59,11 +60,11 @@ void main() {
       expect(snap.streakLabel, '3 días seguidos');
     });
 
-    test('si hoy no hay test, la racha sigue si ayer sí hubo', () {
+    test('si hoy no hay test, la racha sigue si ayer se cumplió el cupo', () {
       final snap = buildDailyStreak(
         attempts: [
-          point(DateTime(2026, 8, 30, 21)),
-          point(DateTime(2026, 8, 29, 21)),
+          point(DateTime(2026, 8, 30, 21), 40),
+          point(DateTime(2026, 8, 29, 21), 40),
         ],
         dailyGoal: 40,
         now: now,
@@ -72,11 +73,11 @@ void main() {
       expect(snap.questionsToday, 0);
     });
 
-    test('racha se rompe si el último día activo fue anteayer', () {
+    test('racha se rompe si el último cupo cumplido fue anteayer', () {
       final snap = buildDailyStreak(
         attempts: [
-          point(DateTime(2026, 8, 29, 12)),
-          point(DateTime(2026, 8, 28, 12)),
+          point(DateTime(2026, 8, 29, 12), 40),
+          point(DateTime(2026, 8, 28, 12), 40),
         ],
         dailyGoal: 40,
         now: now,
@@ -84,14 +85,14 @@ void main() {
       expect(snap.streakDays, 0);
     });
 
-    test('un solo test hoy es 1 día seguido', () {
+    test('entrenar hoy sin llegar al cupo no inicia racha', () {
       final snap = buildDailyStreak(
         attempts: [point(now, 5)],
         dailyGoal: 40,
         now: now,
       );
-      expect(snap.streakDays, 1);
-      expect(snap.streakLabel, '1 día seguido');
+      expect(snap.streakDays, 0);
+      expect(snap.streakLabel, 'Sin racha');
     });
   });
 }

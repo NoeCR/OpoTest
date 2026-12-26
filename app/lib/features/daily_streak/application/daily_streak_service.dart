@@ -10,6 +10,7 @@ class DailyStreakService {
   Future<DailyStreakSnapshot> snapshotFor({
     required String userId,
     required int dailyGoal,
+    bool doubleOrNothingEnabled = true,
     DateTime? now,
   }) async {
     final rows = await _db.attemptsForUser(userId);
@@ -24,6 +25,7 @@ class DailyStreakService {
       attempts: points,
       dailyGoal: dailyGoal,
       now: now ?? DateTime.now(),
+      doubleOrNothingEnabled: doubleOrNothingEnabled,
     );
   }
 }

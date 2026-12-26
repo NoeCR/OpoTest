@@ -21,6 +21,7 @@ void main() {
       expect(prefs.simulacrumQuestions, 100);
       expect(prefs.simulacrumMinutes, 90);
       expect(prefs.dailyGoal, 40);
+      expect(prefs.streakDoubleOrNothingEnabled, isTrue);
     });
 
     test('setErrorFormat persiste y notifica', () async {
@@ -106,6 +107,11 @@ void main() {
       reloaded = TestPreferences();
       await reloaded.load();
       expect(reloaded.dailyGoal, 120);
+
+      await prefs.setStreakDoubleOrNothingEnabled(false);
+      expect(prefs.streakDoubleOrNothingEnabled, isFalse);
+      await prefs.load();
+      expect(prefs.streakDoubleOrNothingEnabled, isFalse);
     });
 
     test('isPresetDailyGoal distingue presets y personalizado', () {

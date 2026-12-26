@@ -54,6 +54,30 @@ void main() {
     expect(find.byType(LinearProgressIndicator), findsNothing);
   });
 
+  testWidgets('muestra aviso de doble o nada y progreso al doble', (tester) async {
+    const snapshot = DailyStreakSnapshot(
+      streakDays: 3,
+      questionsToday: 30,
+      testsToday: 1,
+      dailyGoal: 40,
+      doubleOrNothingActive: true,
+      effectiveDailyGoal: 80,
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: DailyStreakChip(snapshot: snapshot),
+        ),
+      ),
+    );
+
+    expect(find.textContaining('Doble o nada'), findsOneWidget);
+    expect(find.text('30 / 80 preguntas hoy'), findsOneWidget);
+    expect(find.text('3 días seguidos'), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+  });
+
   testWidgets('al superar el cupo no muestra el ratio ni la barra', (tester) async {
     const snapshot = DailyStreakSnapshot(
       streakDays: 3,
